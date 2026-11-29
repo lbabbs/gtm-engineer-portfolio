@@ -18,7 +18,7 @@ Date run: 2026-11-27
 | invalid-03 | | same as invalid-01 | same as invalid-01 | did not run | 400 | none |
 | **fail-401 (full detail)** |38 |jane.doe@acme.com, website |true |401 | 500 Error in workflow |Authentication credentials not found |
 | **fail-429, simulated (full detail)** |39 |jane.doe@acme.com, website |true |429 | 500 Error in workflow |Try spacing you requests out |
-| **fail-timeout (full detail)** |41 |jane.doe@acme.com,website |true |timeout exceeded 5000ms | 500 Error in workflow |timeout of 5000s exceeded |
+| **fail-timeout (full detail)** |41 |jane.doe@acme.com,website |true |timeout exceeded 5000ms | 500 Error in workflow |timeout of 5000ms exceeded |
 | fail-malformed | no execution | did not run | did not run | did not run | 422 Failed to parse request body | n8n webhook front door, before any node |
 | restored-valid-01 | | same as valid-04 (source: website) | same as valid-04 | same as valid-04 | 200 | none |
 
@@ -39,5 +39,5 @@ It failed at n8n's webhook front door, before any node ran. The body was missing
 
 ## Other findings
 
-- **valid-05:** The payload had no event_id, but it was accepted with event_id `34`. That value comes from the event_id fallback in Edit Fields, most likely the n8n execution ID (`$execution.id`), since 34 lines up with that run's execution number. This is a dedupe risk: if the same event is sent twice, each run gets a different ID, so duplicates can't be caught. The If node also doesn't check event_id, so missing IDs pass validation. Fix in L06: validate the raw event_id in the If node.
+- **valid-05:** The payload had no event_id, but it was accepted with event_id `34`. That value comes from the event_id fallback in Edit Fields, confirmed: it is the n8n execution ID (`$execution.id`), because valid-05 was execution 34. This is a dedupe risk: if the same event is sent twice, each run gets a different ID, so duplicates can't be caught. The If node also doesn't check event_id, so missing IDs pass validation. Fix in L06: validate the raw event_id in the If node.
 - **Test URL 404 (webhook not registered):** My first test call returned a 404 because the test URL only listens after you click "Execute workflow", and only for one request. n8n produced the 404 at its front door, and no execution appeared because no workflow started. Same category as malformed JSON: a front-door failure the workflow never sees.
