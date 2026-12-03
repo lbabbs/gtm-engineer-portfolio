@@ -1,0 +1,121 @@
+{
+  "name": "L07 Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e6af73e9-606e-4cb1-b72c-17f212a4d7f8",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f66f7e20-3d0f-4bc3-b6a1-562d4efc7cb1",
+              "name": "workflow_name",
+              "value": "={{ $json.workflow.name }}",
+              "type": "string"
+            },
+            {
+              "id": "d14b3895-5887-41e2-a435-d1f0b62feec1",
+              "name": "execution_id",
+              "value": "={{ $json.execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "f47a056a-bd9c-4a95-ba6e-9f935066fb9f",
+              "name": "execution_url",
+              "value": "={{ $json.execution.url }}",
+              "type": "string"
+            },
+            {
+              "id": "bba26bef-8cf5-44ae-b4a2-a9636d931d6a",
+              "name": "last_node",
+              "value": "={{ $json.execution.lastNodeExecuted }}",
+              "type": "string"
+            },
+            {
+              "id": "46b1f8df-2482-44e5-9ec9-27f3b600cdb6",
+              "name": "error_message",
+              "value": "={{ $json.execution.error.message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "03591693-7cf1-495d-a0a2-3978c68ee835",
+      "name": "Shape error_log row"
+    },
+    {
+      "parameters": {
+        "tableId": "error_log",
+        "dataToSend": "autoMapInputData"
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "7604b2c5-a131-4091-a75b-0515fb9fb115",
+      "name": "Create a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "UugLZsBMFH9vwgan",
+          "name": "Supabase account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Shape error_log row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shape error_log row": {
+      "main": [
+        [
+          {
+            "node": "Create a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9a7f2536-be13-4b44-b67c-1418a0d8f813",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "57738e6d7cb0540d1bb04bdbd30b87a70cde70d391a7036306925d8c2af95180"
+  },
+  "nodeGroups": [],
+  "id": "pwrjr8ncDzE9XUel",
+  "tags": []
+}

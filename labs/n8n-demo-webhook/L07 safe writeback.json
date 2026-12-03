@@ -1,0 +1,930 @@
+{
+  "name": "L06 safe writeback",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "l06-demo-request",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -128,
+        -272
+      ],
+      "id": "f5e36fc3-dd09-45d3-a77b-9ed9d7778b28",
+      "name": "Webhook",
+      "webhookId": "9b4badfe-82b2-49fe-8868-7860960b726a"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "183bf684-1d5d-40c1-a9e9-8d14a15b2ad8",
+              "name": "email",
+              "value": "={{ ($json.body.email ?? '').trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "2ca79c2f-54f6-4d87-8ed2-631118458ded",
+              "name": "event_id",
+              "value": "={{ ($json.body.event_id ?? '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "486d7fd2-993d-445c-a93b-71ac331861ad",
+              "name": "external_id",
+              "value": "={{ ($json.body.external_id ?? '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "1910030f-7058-4f94-859f-b6f6c6b9c1aa",
+              "name": "name",
+              "value": "={{ ($json.body.name ?? '').trim()}}",
+              "type": "string"
+            },
+            {
+              "id": "947749f0-f691-4a05-90a3-3e1a6207ff78",
+              "name": "domain",
+              "value": "={{ ($json.body.email ?? \"\").trim().toLowerCase().split('@')[1] }}",
+              "type": "string"
+            },
+            {
+              "id": "5bc934ba-1b0d-4adf-b3ac-5862feec4146",
+              "name": "intent",
+              "value": "={{ ($json.body.intent ?? '').trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "0a78fa6f-99a4-453b-be5c-94a98aa4ee62",
+              "name": "source",
+              "value": "={{ ($json.body.source ?? '').trim().toLowerCase() || 'unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "5c365acc-3ae6-4ce3-8768-7a765ebcf1b7",
+              "name": "task_subject",
+              "value": "=L06 follow-up {{ ($json.body.event_id ?? '').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        320,
+        -272
+      ],
+      "id": "f3abc184-69e6-4cf9-8cc3-de792a9a6a54",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "d6105785-5085-45e2-8f8e-024583602412",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "3f8b4e18-b0ad-4046-95c3-2f7a4613794f",
+              "leftValue": "={{ $json.name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "f913405a-7f3f-4219-9308-b6d7e27d5e41",
+              "leftValue": "={{ $json.intent }}",
+              "rightValue": "^(demo|pricing|trial)$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "4cf18be2-55e4-4317-9552-321ba28032e6",
+              "leftValue": "={{ $('Parse JSON').item.json.body.event_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "9073fdc0-d8ce-4161-8bb4-31f778305a0b",
+              "leftValue": "={{ $json.event_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "5430813a-6d77-4dad-8eb8-cf1a7b31ecad",
+              "leftValue": "={{ $json.external_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "b84dc742-aa74-4ce1-8408-06f17eb1f2af",
+              "leftValue": "={{ $json.external_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        544,
+        -272
+      ],
+      "id": "0918ee1b-8566-4f84-b294-5627c0591d9e",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"status\": \"accepted\",\n  \"event_id\": \"{{ $('Edit Fields').item.json.event_id }}\",\n  \"external_id\": \"{{ $('Edit Fields').item.json.external_id }}\",\n  \"contact_id\": \"{{ $('Upsert Contact').item.json.results[0].id }}\",\n  \"contact_new\": {{ $('Upsert Contact').item.json.results[0].new }},\n  \"task_action\": \"{{ $('Create Task').isExecuted ? 'created' : 'skipped_exists' }}\"\n}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1760,
+        -656
+      ],
+      "id": "86150697-2b90-4bff-a992-7f8e6cc34e66",
+      "name": "Respond 200 Accepted"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"status\": \"rejected\",\n  \"message\": \"Need event_id, external_id, valid email address, non-empty name, and intent of demo, pricing, or trial\",\n  \"event_id\": \"{{ $('Edit Fields').item.json.event_id }}\"\n}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        768,
+        -176
+      ],
+      "id": "5da2245c-604d-4556-84e3-11faad7ddc6f",
+      "name": "Response 400 Rejected"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts/batch/upsert",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"inputs\": [{\n    \"idProperty\": \"external_id\",\n    \"id\": \"{{ $('Edit Fields').item.json.external_id }}\",\n    \"properties\": {\n      \"external_id\": \"{{ $('Edit Fields').item.json.external_id }}\",\n      \"email\": \"{{ $('Edit Fields').item.json.email }}\",\n      \"firstname\": \"{{ ($('Edit Fields').item.json.name ?? '').split(' ')[0] }}\",\n      \"lastname\": \"{{ ($('Edit Fields').item.json.name ?? '').split(' ').slice(1).join(' ') }}\"\n    }\n  }]\n}",
+        "options": {
+          "timeout": 5000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        768,
+        -368
+      ],
+      "id": "4b4ceb53-8a6c-4627-b06b-9dd65fd93dd1",
+      "name": "Upsert Contact",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "oWoTNO58Wi7SPvEX",
+          "name": "HubSpot Service Key (Test)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/tasks/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"filterGroups\": [{ \"filters\": [{\n    \"propertyName\": \"hs_task_subject\",\n    \"operator\": \"EQ\",\n    \"value\": \"{{ $('Edit Fields').item.json.task_subject }}\"\n  }]}],\n  \"properties\": [\"hs_task_subject\"],\n  \"limit\": 1\n}",
+        "options": {
+          "timeout": 5000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        992,
+        -464
+      ],
+      "id": "a09014c4-0ef2-4a2d-ad33-e97bcdda69dd",
+      "name": "Search Task",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "oWoTNO58Wi7SPvEX",
+          "name": "HubSpot Service Key (Test)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/tasks",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"properties\": {\n    \"hs_timestamp\": \"{{ $now.toISO() }}\",\n    \"hs_task_subject\": \"{{ $('Edit Fields').item.json.task_subject }}\",\n    \"hs_task_body\": \"Demo request from {{ $('Edit Fields').item.json.name }} (intent: {{ $('Edit Fields').item.json.intent }}, source: {{ $('Edit Fields').item.json.source }})\",\n    \"hs_task_status\": \"NOT_STARTED\",\n    \"hs_task_priority\": \"MEDIUM\",\n    \"hs_task_type\": \"TODO\"\n  },\n  \"associations\": [{\n    \"to\": { \"id\": \"{{ $('Upsert Contact').item.json.results[0].id }}\" },\n    \"types\": [{ \"associationCategory\": \"HUBSPOT_DEFINED\", \"associationTypeId\": 204 }]\n  }]\n}",
+        "options": {
+          "timeout": 5000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1424,
+        -800
+      ],
+      "id": "3fe7418d-a889-4557-8b98-372f9a3c8758",
+      "name": "Create Task",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "oWoTNO58Wi7SPvEX",
+          "name": "HubSpot Service Key (Test)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "0658b633-122b-4547-8283-5ad6f32be795",
+              "leftValue": "={{ $json.total }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1216,
+        -560
+      ],
+      "id": "0bbf1929-dedf-4ae3-b384-c63c5d04ddc7",
+      "name": "No Task Yet?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9e3f8aff-3ee8-4b87-b2b6-297d26041531",
+              "name": "event_id",
+              "value": "={{ $('Edit Fields').item.json.event_id }}",
+              "type": "string"
+            },
+            {
+              "id": "1fd6a0a0-1c80-4fc0-bda2-ff171f39dbab",
+              "name": "failure_type",
+              "value": "api_error",
+              "type": "string"
+            },
+            {
+              "id": "5c8201f6-a0b8-4fa2-9aa6-99eed3c5f1f7",
+              "name": "failed_node",
+              "value": "Create Task",
+              "type": "string"
+            },
+            {
+              "id": "5d1bb7b6-3857-434a-82b3-b3d343e3114b",
+              "name": "input_json",
+              "value": "={{ JSON.stringify($('Parse JSON').item.json.body) }}",
+              "type": "string"
+            },
+            {
+              "id": "82190cf3-e673-4b81-8fa9-d8f4fa0f25a3",
+              "name": "execution_id",
+              "value": "={{ $execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "f08e4a13-8d17-449b-908c-512c8a4f8cf6",
+              "name": "write_outcome",
+              "value": "unknown",
+              "type": "string"
+            },
+            {
+              "id": "dc0f0b92-4d7a-4f85-ab10-8916eec88368",
+              "name": "http_code",
+              "value": "={{ $json.details.httpCode }}",
+              "type": "string"
+            },
+            {
+              "id": "0dd31030-2709-4c9c-a251-df3d68148b62",
+              "name": "error_message",
+              "value": "={{ $json.error.message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1664,
+        -464
+      ],
+      "id": "5add82e6-00e0-4ae0-b1e5-fbefbc82e8fb",
+      "name": "Queue: Create Task"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9e3f8aff-3ee8-4b87-b2b6-297d26041531",
+              "name": "event_id",
+              "value": "={{ $('Edit Fields').item.json.event_id }}",
+              "type": "string"
+            },
+            {
+              "id": "1fd6a0a0-1c80-4fc0-bda2-ff171f39dbab",
+              "name": "failure_type",
+              "value": "api_error",
+              "type": "string"
+            },
+            {
+              "id": "5c8201f6-a0b8-4fa2-9aa6-99eed3c5f1f7",
+              "name": "failed_node",
+              "value": "Search Task",
+              "type": "string"
+            },
+            {
+              "id": "5d1bb7b6-3857-434a-82b3-b3d343e3114b",
+              "name": "input_json",
+              "value": "={{ JSON.stringify($('Parse JSON').item.json.body) }}",
+              "type": "string"
+            },
+            {
+              "id": "82190cf3-e673-4b81-8fa9-d8f4fa0f25a3",
+              "name": "execution_id",
+              "value": "={{ $execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "f08e4a13-8d17-449b-908c-512c8a4f8cf6",
+              "name": "write_outcome",
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "id": "bdd17e49-63bf-4263-b8dd-ec070e45be5c",
+              "name": "http_code",
+              "value": "={{ $json.details.httpCode }}",
+              "type": "string"
+            },
+            {
+              "id": "ed3a1296-8f35-4569-9df6-1c20635e94e1",
+              "name": "error_message",
+              "value": "={{ $json.error.message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1664,
+        -272
+      ],
+      "id": "72234414-c3a2-48b9-8769-22b486d8801d",
+      "name": "Queue: Search Task"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9e3f8aff-3ee8-4b87-b2b6-297d26041531",
+              "name": "event_id",
+              "value": "={{ $('Edit Fields').item.json.event_id }}",
+              "type": "string"
+            },
+            {
+              "id": "1fd6a0a0-1c80-4fc0-bda2-ff171f39dbab",
+              "name": "failure_type",
+              "value": "api_error",
+              "type": "string"
+            },
+            {
+              "id": "5c8201f6-a0b8-4fa2-9aa6-99eed3c5f1f7",
+              "name": "failed_node",
+              "value": "Upsert Contact",
+              "type": "string"
+            },
+            {
+              "id": "5d1bb7b6-3857-434a-82b3-b3d343e3114b",
+              "name": "input_json",
+              "value": "={{ JSON.stringify($('Parse JSON').item.json.body) }}",
+              "type": "string"
+            },
+            {
+              "id": "82190cf3-e673-4b81-8fa9-d8f4fa0f25a3",
+              "name": "execution_id",
+              "value": "={{ $execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "f08e4a13-8d17-449b-908c-512c8a4f8cf6",
+              "name": "write_outcome",
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "id": "a25e17f8-8090-4be5-9665-8b1edcffd4d8",
+              "name": "http_code",
+              "value": "={{ $json.details.httpCode }}",
+              "type": "string"
+            },
+            {
+              "id": "703ebc82-d9d6-4dde-8a06-8e29f986d056",
+              "name": "error_message",
+              "value": "={{ $json.error.message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1664,
+        -80
+      ],
+      "id": "c58845af-90b4-48e5-b276-917087c6af60",
+      "name": "Queue: Upsert Contact"
+    },
+    {
+      "parameters": {
+        "tableId": "review_queue",
+        "dataToSend": "autoMapInputData"
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2080,
+        -176
+      ],
+      "id": "1d84de05-26c4-4ab8-a3cd-e8ef65109473",
+      "name": "Write review_queue",
+      "credentials": {
+        "supabaseApi": {
+          "id": "UugLZsBMFH9vwgan",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "errorMessage": "Event sent to review_queue"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        2256,
+        -272
+      ],
+      "id": "8cc75100-af12-4ffd-b485-7dd0cf4cc034",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "operation": "fromJson",
+        "destinationKey": "body",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        -272
+      ],
+      "id": "5e71851b-80c3-497b-a122-ad918b9ded48",
+      "name": "Parse JSON",
+      "retryOnFail": false,
+      "maxTries": 2,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2955d457-9ae7-47bb-8d33-f9e657dc57ca",
+              "name": "event_id",
+              "value": "unparsed",
+              "type": "string"
+            },
+            {
+              "id": "e537060d-7369-4f94-9c8a-df49390288cc",
+              "name": "failure_type",
+              "value": "malformed_json",
+              "type": "string"
+            },
+            {
+              "id": "95c386f3-81b1-4138-89c1-269169a0f390",
+              "name": "failed_node",
+              "value": "Parse JSON",
+              "type": "string"
+            },
+            {
+              "id": "8405bf7f-d78b-409a-9f18-0b7619b549c0",
+              "name": "http_code",
+              "value": "400",
+              "type": "string"
+            },
+            {
+              "id": "7a0bb38d-1722-4a4a-acd2-57e096eb75ac",
+              "name": "error_message",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "2fb2ebfe-bd07-413a-998b-4d0519a431af",
+              "name": "input_json",
+              "value": "=raw body in execution {{ $execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "c520a077-19d1-4865-ab67-8efa5e5a6073",
+              "name": "execution_id",
+              "value": "={{ $execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "8054ab78-c8fc-4e55-8a8c-12087825ebce",
+              "name": "write_outcome",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        288,
+        32
+      ],
+      "id": "bcc6ee92-9051-48a2-8454-5300f2fa6223",
+      "name": "Queue: Parse JSON"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"status\":\"rejected\",\"reason\":\"malformed_json\"}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        512,
+        32
+      ],
+      "id": "32147461-6d8e-408b-8d67-d0048d673b27",
+      "name": "Respond 400 Malformed"
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "lbabbs.app.n8n.cloud",
+            "user-agent": "curl/8.7.1",
+            "content-length": "144",
+            "accept": "*/*",
+            "accept-encoding": "gzip, br",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "207.62.246.80",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "US",
+            "cf-ray": "a63f5c4a0cbb57a9-SJC",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "x-forwarded-for": "207.62.246.80, 104.22.17.67",
+            "x-forwarded-host": "lbabbs.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-swc-23-64bd7cf6f-5d8d5",
+            "x-is-trusted": "yes",
+            "x-real-ip": "207.62.246.80"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "event_id": "l07-bad-token-002",
+            "external_id": "l07-ext-bad",
+            "name": "Bad Token",
+            "email": "l07-bad@example.com",
+            "source": "website",
+            "intent": "demo"
+          },
+          "webhookUrl": "https://lbabbs.app.n8n.cloud/webhook/l06-demo-request",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Parse JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Upsert Contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Response 400 Rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert Contact": {
+      "main": [
+        [
+          {
+            "node": "Search Task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Queue: Upsert Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Task": {
+      "main": [
+        [
+          {
+            "node": "No Task Yet?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Queue: Search Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Task": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Accepted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Queue: Create Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Task Yet?": {
+      "main": [
+        [
+          {
+            "node": "Create Task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 200 Accepted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue: Create Task": {
+      "main": [
+        [
+          {
+            "node": "Write review_queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue: Search Task": {
+      "main": [
+        [
+          {
+            "node": "Write review_queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue: Upsert Contact": {
+      "main": [
+        [
+          {
+            "node": "Write review_queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write review_queue": {
+      "main": [
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse JSON": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Queue: Parse JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue: Parse JSON": {
+      "main": [
+        [
+          {
+            "node": "Respond 400 Malformed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond 400 Malformed": {
+      "main": [
+        [
+          {
+            "node": "Write review_queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "errorWorkflow": "pwrjr8ncDzE9XUel"
+  },
+  "versionId": "0d2e091f-f520-474b-89e3-a468dcc4276e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "57738e6d7cb0540d1bb04bdbd30b87a70cde70d391a7036306925d8c2af95180"
+  },
+  "nodeGroups": [],
+  "id": "KK33MfmLdeuVRFJl",
+  "tags": []
+}

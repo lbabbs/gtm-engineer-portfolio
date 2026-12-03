@@ -118,6 +118,8 @@ Workflow exports: `labs/n8n-demo-webhook/l06-safe-writeback.json`, `labs/n8n-dem
 | Step 2 | 400 property not unique | HubSpot (validation error) | Create the property in the right portal with unique values |
 | Step 5 | Duplicate task created | Me: Execute step on Create Task skipped the search guard | Delete duplicate, test writes through the full workflow |
 
+L07 follow-up: these were joined by the 4 injected failures (401, malformed JSON, duplicate race, timeout) in [docs/lesson-07/failures.md](../lesson-07/failures.md).
+
 401 vs 403: 401 = "who are you?" (bad or missing token). 403 = "you are not allowed to do this" (valid token, missing scope).
 
 ## Concept notes (Part 1)
