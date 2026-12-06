@@ -1,0 +1,164 @@
+{
+  "events": [
+    {
+      "event_id": "l08-evt-001",
+      "external_id": "l08-ext-001",
+      "name": "Maria Lopez",
+      "email": "l08-001@example.com",
+      "source": "website",
+      "intent": "demo"
+    },
+    {
+      "event_id": "l08-evt-002",
+      "external_id": "l08-ext-002",
+      "name": "James Chen",
+      "email": "l08-002@example.com",
+      "source": "linkedin",
+      "intent": "pricing"
+    },
+    {
+      "event_id": "l08-evt-003",
+      "external_id": "l08-ext-003",
+      "name": "Priya Patel",
+      "email": "l08-003@example.com",
+      "source": "webinar",
+      "intent": "trial"
+    },
+    {
+      "event_id": "l08-evt-004",
+      "external_id": "l08-ext-004",
+      "name": "Tom Becker",
+      "email": "l08-004@example.com",
+      "source": "website",
+      "intent": "demo"
+    },
+    {
+      "event_id": "l08-evt-005",
+      "external_id": "l08-ext-005",
+      "name": "Aisha Khan",
+      "email": "l08-005@example.com",
+      "source": "linkedin",
+      "intent": "pricing"
+    },
+    {
+      "event_id": "l08-evt-006",
+      "external_id": "l08-ext-006",
+      "name": "Lucas Silva",
+      "email": "l08-006@example.com",
+      "source": "webinar",
+      "intent": "trial"
+    },
+    {
+      "event_id": "l08-evt-007",
+      "external_id": "l08-ext-007",
+      "name": "Emma Novak",
+      "email": "l08-007@example.com",
+      "source": "website",
+      "intent": "demo"
+    },
+    {
+      "event_id": "l08-evt-008",
+      "external_id": "l08-ext-008",
+      "name": "Omar Haddad",
+      "email": "l08-008@example.com",
+      "source": "linkedin",
+      "intent": "pricing"
+    },
+    {
+      "event_id": "l08-evt-009",
+      "external_id": "l08-ext-009",
+      "name": "Sofia Rossi",
+      "email": "l08-009@example.com",
+      "source": "webinar",
+      "intent": "trial"
+    },
+    {
+      "event_id": "l08-evt-010",
+      "external_id": "l08-ext-010",
+      "name": "Daniel Kim",
+      "email": "l08-010@example.com",
+      "source": "website",
+      "intent": "demo"
+    },
+    {
+      "event_id": "l08-evt-011",
+      "external_id": "l08-ext-011",
+      "name": "Hana Sato",
+      "email": "l08-011@example.com",
+      "source": "linkedin",
+      "intent": "pricing"
+    },
+    {
+      "event_id": "l08-evt-012",
+      "external_id": "l08-ext-012",
+      "name": "Leo Martin",
+      "email": "l08-012@example.com",
+      "source": "webinar",
+      "intent": "trial"
+    },
+    {
+      "event_id": "l08-evt-013",
+      "external_id": "l08-ext-013",
+      "name": "Nina Ivanova",
+      "email": "l08-013@example.com",
+      "source": "website",
+      "intent": "demo"
+    },
+    {
+      "event_id": "l08-evt-014",
+      "external_id": "l08-ext-014",
+      "name": "Carlos Ruiz",
+      "email": "l08-014@example.com",
+      "source": "linkedin",
+      "intent": "pricing"
+    },
+    {
+      "event_id": "l08-evt-015",
+      "external_id": "l08-ext-015",
+      "name": "Grace Okafor",
+      "email": "l08-015@example.com",
+      "source": "webinar",
+      "intent": "trial"
+    },
+    {
+      "event_id": "l08-evt-016",
+      "external_id": "l08-ext-016",
+      "name": "Ben Walsh",
+      "email": "l08-016@example.com",
+      "source": "website",
+      "intent": "demo"
+    },
+    {
+      "event_id": "l08-evt-017",
+      "external_id": "l08-ext-017",
+      "name": "Mei Lin",
+      "email": "l08-017@example.com",
+      "source": "linkedin",
+      "intent": "pricing"
+    },
+    {
+      "event_id": "l08-evt-018",
+      "external_id": "l08-ext-018",
+      "name": "Jonas Berg",
+      "email": "l08-018@example.com",
+      "source": "webinar",
+      "intent": "trial"
+    },
+    {
+      "event_id": "l08-evt-019",
+      "external_id": "l08-ext-001",
+      "name": "Maria Lopez",
+      "email": "l08-001@example.com",
+      "source": "website",
+      "intent": "pricing"
+    },
+    {
+      "event_id": "l08-evt-020",
+      "external_id": "l08-ext-002",
+      "name": "James Chen",
+      "email": "l08-002@example.com",
+      "source": "website",
+      "intent": "trial"
+    }
+  ]
+}

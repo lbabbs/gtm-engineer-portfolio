@@ -1,0 +1,123 @@
+{
+  "name": "L08  Replayer",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "662deafe-16a1-4ed5-aaca-6379e0af1baa",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"events\": [\n    {\n      \"event_id\": \"l08-evt-001\",\n      \"external_id\": \"l08-ext-001\",\n      \"name\": \"Maria Lopez\",\n      \"email\": \"l08-001@example.com\",\n      \"source\": \"website\",\n      \"intent\": \"demo\"\n    },\n    {\n      \"event_id\": \"l08-evt-002\",\n      \"external_id\": \"l08-ext-002\",\n      \"name\": \"James Chen\",\n      \"email\": \"l08-002@example.com\",\n      \"source\": \"linkedin\",\n      \"intent\": \"pricing\"\n    },\n    {\n      \"event_id\": \"l08-evt-003\",\n      \"external_id\": \"l08-ext-003\",\n      \"name\": \"Priya Patel\",\n      \"email\": \"l08-003@example.com\",\n      \"source\": \"webinar\",\n      \"intent\": \"trial\"\n    },\n    {\n      \"event_id\": \"l08-evt-004\",\n      \"external_id\": \"l08-ext-004\",\n      \"name\": \"Tom Becker\",\n      \"email\": \"l08-004@example.com\",\n      \"source\": \"website\",\n      \"intent\": \"demo\"\n    },\n    {\n      \"event_id\": \"l08-evt-005\",\n      \"external_id\": \"l08-ext-005\",\n      \"name\": \"Aisha Khan\",\n      \"email\": \"l08-005@example.com\",\n      \"source\": \"linkedin\",\n      \"intent\": \"pricing\"\n    },\n    {\n      \"event_id\": \"l08-evt-006\",\n      \"external_id\": \"l08-ext-006\",\n      \"name\": \"Lucas Silva\",\n      \"email\": \"l08-006@example.com\",\n      \"source\": \"webinar\",\n      \"intent\": \"trial\"\n    },\n    {\n      \"event_id\": \"l08-evt-007\",\n      \"external_id\": \"l08-ext-007\",\n      \"name\": \"Emma Novak\",\n      \"email\": \"l08-007@example.com\",\n      \"source\": \"website\",\n      \"intent\": \"demo\"\n    },\n    {\n      \"event_id\": \"l08-evt-008\",\n      \"external_id\": \"l08-ext-008\",\n      \"name\": \"Omar Haddad\",\n      \"email\": \"l08-008@example.com\",\n      \"source\": \"linkedin\",\n      \"intent\": \"pricing\"\n    },\n    {\n      \"event_id\": \"l08-evt-009\",\n      \"external_id\": \"l08-ext-009\",\n      \"name\": \"Sofia Rossi\",\n      \"email\": \"l08-009@example.com\",\n      \"source\": \"webinar\",\n      \"intent\": \"trial\"\n    },\n    {\n      \"event_id\": \"l08-evt-010\",\n      \"external_id\": \"l08-ext-010\",\n      \"name\": \"Daniel Kim\",\n      \"email\": \"l08-010@example.com\",\n      \"source\": \"website\",\n      \"intent\": \"demo\"\n    },\n    {\n      \"event_id\": \"l08-evt-011\",\n      \"external_id\": \"l08-ext-011\",\n      \"name\": \"Hana Sato\",\n      \"email\": \"l08-011@example.com\",\n      \"source\": \"linkedin\",\n      \"intent\": \"pricing\"\n    },\n    {\n      \"event_id\": \"l08-evt-012\",\n      \"external_id\": \"l08-ext-012\",\n      \"name\": \"Leo Martin\",\n      \"email\": \"l08-012@example.com\",\n      \"source\": \"webinar\",\n      \"intent\": \"trial\"\n    },\n    {\n      \"event_id\": \"l08-evt-013\",\n      \"external_id\": \"l08-ext-013\",\n      \"name\": \"Nina Ivanova\",\n      \"email\": \"l08-013@example.com\",\n      \"source\": \"website\",\n      \"intent\": \"demo\"\n    },\n    {\n      \"event_id\": \"l08-evt-014\",\n      \"external_id\": \"l08-ext-014\",\n      \"name\": \"Carlos Ruiz\",\n      \"email\": \"l08-014@example.com\",\n      \"source\": \"linkedin\",\n      \"intent\": \"pricing\"\n    },\n    {\n      \"event_id\": \"l08-evt-015\",\n      \"external_id\": \"l08-ext-015\",\n      \"name\": \"Grace Okafor\",\n      \"email\": \"l08-015@example.com\",\n      \"source\": \"webinar\",\n      \"intent\": \"trial\"\n    },\n    {\n      \"event_id\": \"l08-evt-016\",\n      \"external_id\": \"l08-ext-016\",\n      \"name\": \"Ben Walsh\",\n      \"email\": \"l08-016@example.com\",\n      \"source\": \"website\",\n      \"intent\": \"demo\"\n    },\n    {\n      \"event_id\": \"l08-evt-017\",\n      \"external_id\": \"l08-ext-017\",\n      \"name\": \"Mei Lin\",\n      \"email\": \"l08-017@example.com\",\n      \"source\": \"linkedin\",\n      \"intent\": \"pricing\"\n    },\n    {\n      \"event_id\": \"l08-evt-018\",\n      \"external_id\": \"l08-ext-018\",\n      \"name\": \"Jonas Berg\",\n      \"email\": \"l08-018@example.com\",\n      \"source\": \"webinar\",\n      \"intent\": \"trial\"\n    },\n    {\n      \"event_id\": \"l08-evt-019\",\n      \"external_id\": \"l08-ext-001\",\n      \"name\": \"Maria Lopez\",\n      \"email\": \"l08-001@example.com\",\n      \"source\": \"website\",\n      \"intent\": \"pricing\"\n    },\n    {\n      \"event_id\": \"l08-evt-020\",\n      \"external_id\": \"l08-ext-002\",\n      \"name\": \"James Chen\",\n      \"email\": \"l08-002@example.com\",\n      \"source\": \"website\",\n      \"intent\": \"trial\"\n    }\n  ]\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "ccfeba08-0e35-4c5e-90a9-b9adfb60767c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "events",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "ed9319aa-cb6c-4923-b53c-453c8c8f2522",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://lbabbs.app.n8n.cloud/webhook/l08-demo-request",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          },
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        672,
+        0
+      ],
+      "id": "28b42e26-2643-4c5c-850a-bc0da8a3aa74",
+      "name": "Send Event"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Send Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8247a06b-8ebc-476b-beba-23ed9528fc33",
+  "meta": {
+    "instanceId": "57738e6d7cb0540d1bb04bdbd30b87a70cde70d391a7036306925d8c2af95180"
+  },
+  "nodeGroups": [],
+  "id": "jWpm9dE86sagHoDy",
+  "tags": []
+}
