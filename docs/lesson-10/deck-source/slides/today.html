@@ -1,0 +1,38 @@
+<section id="today" data-transition="fade">
+<h2 class="title">Today I’d build it as a request-to-sequence workflow with approval, duplicate protection and alerts.</h2>
+<!-- nodes: c1 0,0 c2 282,0 c3 564,0 c4 846,0 c5 1128,0 c6 1410,0 (all 246x250); fail 846,300,810,110; notes 0,300,780,110 -->
+<div class="host">
+<div class="node c1 plain"><p class="tag">1 · REQUEST</p><p class="txt">Form submits with a unique request ID</p></div>
+<div class="node c2 plain"><p class="tag">2 · VALIDATE</p><p class="txt">n8n checks fields and email count; bad ones go back</p></div>
+<div class="node c3 built"><p class="tag">3 · APPROVE</p><p class="txt">SDR manager or ops approves in Slack, before the build</p></div>
+<div class="node c4 built"><p class="tag">4 · LEDGER</p><p class="txt">Request ID already built? Return the existing link</p></div>
+<div class="node c5 plain"><p class="tag">5 · BUILD</p><p class="txt">Outreach API calls; sequence ID saved right away</p></div>
+<div class="node c6 plain"><p class="tag">6 · LOG</p><p class="txt">Ledger updated; link sent to requester; tracker updated</p></div>
+<div class="failbox"><p class="txt"><b>If a step fails:</b> review queue plus an ops alert. A retry checks the ledger first, so it never builds twice.</p></div>
+<div class="legend">
+<p><b>Still manual:</b> turning the sequence on.</p>
+<p><b>Fits the AI platform plan:</b> AI drafts the copy, a person approves, this workflow builds and logs.</p>
+</div>
+<x-connector class="conn" x1="246" y1="125" x2="282" y2="125"></x-connector>
+<x-connector class="conn" x1="528" y1="125" x2="564" y2="125"></x-connector>
+<x-connector class="conn" x1="810" y1="125" x2="846" y2="125"></x-connector>
+<x-connector class="conn" x1="1092" y1="125" x2="1128" y2="125"></x-connector>
+<x-connector class="conn" x1="1374" y1="125" x2="1410" y2="125"></x-connector>
+<x-connector class="conn-dash" x1="1251" y1="250" x2="1251" y2="300"></x-connector>
+</div>
+<div class="below">
+<div>
+<h3>What this design prevents</h3>
+<div class="fix"><x-icon name="Check" class="ic"></x-icon><p>Duplicate sequences</p></div>
+<div class="fix"><x-icon name="Check" class="ic"></x-icon><p>Unapproved copy in Outreach</p></div>
+<div class="fix"><x-icon name="Check" class="ic"></x-icon><p>Requesters left without status</p></div>
+<div class="fix"><x-icon name="Check" class="ic"></x-icon><p>Dependence on one laptop</p></div>
+</div>
+<div class="proof">
+<h3>I’ve built this pattern since</h3>
+<p>In a lead-to-CRM workflow (web form → n8n → HubSpot), I used the same parts: validation, an ID-keyed ledger, an error workflow and a review queue. In sandbox tests, replaying 20 events created zero duplicates.</p>
+</div>
+</div>
+<div class="footer"><p>Okta case study · Outreach sequence automation</p><p class="pnum"></p></div>
+<aside>Walk the six boxes. Stress the two in blue: approval before the build, so unapproved copy never exists in Outreach, and the ledger check, so a double submit or a retry can’t create a second sequence. Then the proof: I’ve since built and tested this same pattern in a lead-to-CRM workflow. Turning sequences on stays manual.</aside>
+</section>

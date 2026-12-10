@@ -1,0 +1,24 @@
+<section id="limits" data-transition="fade">
+<h2 class="title">It worked, but it depended on me and couldn’t protect itself.</h2>
+<div class="grid2">
+<div class="card">
+<h3>Ran on my laptop only</h3>
+<p>Cloud hosting needed Google Cloud permissions my account didn’t have. I scoped that during the build and found a path through the director: his engineers took on setting up cloud access. My own cloud version with an upload form was tested but never deployed (prototype).</p>
+</div>
+<div class="card">
+<h3>A person in every run</h3>
+<p>I started every build and turned every sequence on. Outreach doesn’t allow turning a sequence on through the API, so that stayed a manual click.</p>
+</div>
+<div class="card">
+<h3>No protection against duplicates</h3>
+<p>Rerunning a build created a second sequence (it happened in testing). It failed fast: stopped on the first error and logged Outreach’s message, with no automatic retry or rollback. Partial builds were cleaned up by hand.</p>
+</div>
+<div class="card">
+<h3>Some mistakes only showed up in Outreach</h3>
+<p>A login pointed at the wrong account, a misconfigured owner setting, or formatting problems surfaced only on review. The plain-text export dropped hyperlinks, and tags and the tracking sheet were still handled by hand.</p>
+</div>
+</div>
+<p class="bridge">These gaps became the design brief for how I’d build it today.</p>
+<div class="footer"><p>Okta case study · Outreach sequence automation</p><p class="pnum"></p></div>
+<aside>Three limits to say out loud: it ran on my laptop, a person was in every run, and a rerun could create a duplicate sequence. Then bridge: these gaps became my design brief for the next slide.</aside>
+</section>

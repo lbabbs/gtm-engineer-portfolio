@@ -6,7 +6,7 @@ Structure: Headline, Situation, Task, Action, Result, Today. Lead with the core 
 
 ## Q1: "Tell me about something you built that automated a manual process."
 
-**Headline:** I built a tool that cut Outreach sequence builds from about 30 minutes to 10 by automating them through the Outreach API, then got it adopted by the team building Okta's internal AI platform.
+**Headline:** I built a tool that cut Outreach sequence builds from about 30 minutes to 10 by automating them through the Outreach API, then got it sponsored for integration into Okta's internal AI platform.
 
 **Situation:** At Okta, reps couldn't build their own sequences, so about 150 requests a month came to a small ops team. Each was built by hand in Outreach, often in bursts around events that pulled us off other work.
 
@@ -26,7 +26,7 @@ Structure: Headline, Situation, Task, Action, Result, Today. Lead with the core 
 - **Where the 10 minutes went:** preparing the copy and checking the finished sequence. I started a second script to format the copy automatically
 - **Why automate a 20-minute step under a 2-week SLA:** requests came in bursts that forced us to drop other projects, the work was repetitive, and it was the foundation for the AI platform, which would also automate copy and review
 - **Limits:** ran on my laptop only; rerunning a build could create a duplicate sequence
-- **Why not the cloud at first:** Okta blocked creating Google Cloud projects on work accounts
+- **Why not the cloud at first:** my account didn't have Google Cloud permissions. I scoped that while building and solved it through the director: his engineers were setting up the cloud access when I left
 
 ---
 

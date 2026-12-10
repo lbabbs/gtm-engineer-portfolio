@@ -1,0 +1,41 @@
+<section id="architecture" data-transition="fade">
+<h2 class="title">A Python script builds the full sequence through the Outreach API in one run.</h2>
+<!-- nodes: c1 0,0,246,250 c2 282,0 c3 564,0 c4 846,0 c5 1128,0 c6 1410,0 (all 246x250); fail 846,300,810,110; legend 0,300,780,110 -->
+<div class="host">
+<div class="node c1 built"><p class="tag">TRIGGER</p><p class="txt">Drag a text file onto a Mac app</p></div>
+<div class="node c2 others"><p class="tag">INPUT</p><p class="txt">Google Doc export: name, subject line, email copy</p></div>
+<div class="node c3 built"><p class="tag">AUTH</p><p class="txt">Logs in to Outreach on its own every run (OAuth)</p></div>
+<div class="node c4 built"><p class="tag">API CALLS</p><p class="txt">Sequence → step, template, link per step → sharing</p></div>
+<div class="node c5 built"><p class="tag">OUTPUT</p><p class="txt">Shared sequence, ready to launch; alert and run log</p></div>
+<div class="node c6 ran"><p class="tag">MANUAL</p><p class="txt">QA in Outreach, then turn it on</p></div>
+<div class="failbox"><p class="txt"><b>If a call fails:</b> the script stops, writes the error to the log and shows “Build failed.” A partial sequence stays in Outreach.</p></div>
+<div class="legend">
+<div class="legrow">
+<div class="legitem"><div class="sw built"></div><p>Built by me</p></div>
+<div class="legitem"><div class="sw ran"></div><p>Ran by me</p></div>
+<div class="legitem"><div class="sw others"></div><p>Others owned (email copy)</p></div>
+</div>
+<p>Dashed line: failure path</p>
+</div>
+<x-connector class="conn" x1="246" y1="125" x2="282" y2="125"></x-connector>
+<x-connector class="conn" x1="528" y1="125" x2="564" y2="125"></x-connector>
+<x-connector class="conn" x1="810" y1="125" x2="846" y2="125"></x-connector>
+<x-connector class="conn" x1="1092" y1="125" x2="1128" y2="125"></x-connector>
+<x-connector class="conn" x1="1374" y1="125" x2="1410" y2="125"></x-connector>
+<x-connector class="conn-dash" x1="969" y1="250" x2="969" y2="300"></x-connector>
+</div>
+<div class="two details">
+<ul class="dl">
+<li>3 formats: 3, 4 or 5 emails = 7, 8 or 10 steps = 16, 19 or 23 API calls</li>
+<li>Each call uses the ID Outreach returned from the one before</li>
+<li>Sets owner, sending rules, schedule and reply threading automatically</li>
+</ul>
+<ul class="dl">
+<li>Checks the email count first, so a bad file builds nothing</li>
+<li>Built using Claude over ~12 versions; every call tested by hand in Postman first</li>
+<li>LinkedIn step type confirmed with Outreach support; turning a sequence on can’t be done through the API</li>
+</ul>
+</div>
+<div class="footer"><p>Okta case study · Outreach sequence automation</p><p class="pnum"></p></div>
+<aside>Walk it left to right: trigger, input, auth, API calls, output, manual step. Blue is what I built, orange is what I ran, gray is what others owned. Point out the dashed failure path: it stopped, logged and alerted me, but it left a partial sequence behind.</aside>
+</section>

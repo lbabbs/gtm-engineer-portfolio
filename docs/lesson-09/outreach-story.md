@@ -29,7 +29,7 @@ Labels: **Okta production, measured** (from a report), **Okta production, estima
 | Manual steps | Activate in the Outreach UI (`enabled` is read-only via API). Re-run auth setup when the token breaks or points at the wrong account |
 | Failure handling | Fail fast: status-code check raises an error with method, path, status and Outreach's error body. No retry, no timeout, no rollback, no idempotency key. Partial sequences stay and are cleaned up by hand. A rerun always creates a new sequence (happened in testing) |
 | Not detected | Success in the wrong Outreach account, a wrong owner ID matching another user, email formatting problems. Found only by checking the UI |
-| Limits | Local only (GCP project creation blocked at the org level); Mac must be on; hyperlinks dropped by Google Docs plain-text export; tags and collections not set; no write to the tracking sheet |
+| Limits | Local only (my account lacked Google Cloud project permissions; solved through the director's sponsorship, with his engineers providing cloud access, in progress when I left); Mac must be on; hyperlinks dropped by Google Docs plain-text export; tags and collections not set; no write to the tracking sheet |
 | Built how | Prototyped every call by hand in Postman against the sandbox, then built the script with Claude over about 12 versions, then moved to production |
 
 ## Ownership

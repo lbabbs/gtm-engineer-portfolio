@@ -16,7 +16,7 @@ Files:
 |---|---|---|
 | n8n trial ends ~Dec 6 | Pending | Starter or self-hosted; both workflows exported |
 | Mini 1 demo link | Pending | Add to `docs/mini-01/README.md` |
-| HubSpot 2FA | Due Dec 23 | Later |
+| HubSpot 2FA | Done Dec 9 | Closed |
 
 ## Step 1: Files
 Created `docs/lesson-09/` and the private `notes/` folder (added to `.gitignore`).
