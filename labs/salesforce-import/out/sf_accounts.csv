@@ -1,0 +1,51 @@
+Northstar Account ID,Account Name,Canonical Domain,Industry,Employees,Size Band,Region,Northstar Owner ID,Northstar SDR ID
+ACC-0001,Beacon Labs,beaconlabs.example,Life Sciences,15035,Enterprise,EMEA,USR-08,USR-04
+ACC-0002,Crescent Retail,crescentretail.example,Retail,240,Mid-Market,APAC,USR-08,USR-05
+ACC-0003,Beacon Systems,beaconsystems.example,Technology,6036,Enterprise,AMER-East,USR-06,USR-02
+ACC-0004,Ridge Systems,ridgesystems.example,Technology,2513,Enterprise,AMER-West,USR-07,USR-01
+ACC-0005,Pioneer Health,pioneerhealth.example,Healthcare,15000,Enterprise,AMER-West,USR-06,USR-01
+ACC-0006,Falcon Health,falconhealth.example,Healthcare,2548,Enterprise,AMER-West,USR-07,USR-01
+ACC-0007,Vector Foods,vectorfoods.example,Consumer Goods,15025,Enterprise,APAC,USR-08,USR-05
+ACC-0008,Vector Media,vectormedia.example,Media,911,Mid-Market,AMER-Central,USR-07,USR-03
+ACC-0009,Pioneer Bank,pioneerbank.example,Financial Services,167,Mid-Market,EMEA,USR-08,USR-04
+ACC-0010,Atlas Bank,atlasbank.example,Financial Services,157,Mid-Market,AMER-West,USR-07,USR-01
+ACC-0011,Meridian Bank,meridianbank.example,Financial Services,15071,Enterprise,AMER-East,USR-06,USR-02
+ACC-0012,Falcon Media,falconmedia.example,Media,15098,Enterprise,AMER-East,USR-06,USR-02
+ACC-0013,Ridge Logistics,ridgelogistics.example,Transportation,200,Mid-Market,EMEA,USR-08,USR-04
+ACC-0014,Summit Energy,summitenergy.example,Energy,184,Mid-Market,AMER-East,USR-07,USR-02
+ACC-0015,Beacon Energy,beaconenergy.example,Energy,423,Mid-Market,AMER-West,USR-07,USR-01
+ACC-0016,Lumen Media,lumenmedia.example,Media,15073,Enterprise,APAC,USR-08,USR-05
+ACC-0017,Harbor Insurance,harborinsurance.example,Insurance,456,Mid-Market,AMER-East,USR-07,USR-02
+ACC-0018,Summit Retail,summitretail.example,Retail,937,Mid-Market,APAC,USR-08,USR-05
+ACC-0019,Pioneer Media,pioneermedia.example,Media,176,Mid-Market,AMER-West,USR-06,USR-01
+ACC-0020,Orbit Media,orbitmedia.example,Media,979,Mid-Market,AMER-Central,USR-07,USR-03
+ACC-0021,Meridian Logistics,meridianlogistics.example,Transportation,2573,Enterprise,APAC,USR-08,USR-05
+ACC-0022,Iron Health,ironhealth.example,Healthcare,480,Mid-Market,EMEA,USR-08,USR-04
+ACC-0023,Falcon Logistics,falconlogistics.example,Transportation,6031,Enterprise,AMER-East,USR-06,USR-02
+ACC-0024,Silver Bank,silverbank.example,Financial Services,487,Mid-Market,APAC,USR-08,USR-05
+ACC-0025,Ridge Insurance,ridgeinsurance.example,Insurance,6010,Enterprise,EMEA,USR-08,USR-04
+ACC-0026,Meridian Media,meridianmedia.example,Media,154,Mid-Market,AMER-West,USR-07,USR-01
+ACC-0027,Quarry Foods,quarryfoods.example,Consumer Goods,953,Mid-Market,EMEA,USR-08,USR-04
+ACC-0028,Meridian Insurance,meridianinsurance.example,Insurance,2537,Enterprise,APAC,USR-08,USR-05
+ACC-0029,Vector Health,vectorhealth.example,Healthcare,429,Mid-Market,AMER-West,USR-07,USR-01
+ACC-0030,Falcon Systems,falconsystems.example,Technology,6009,Enterprise,APAC,USR-08,USR-05
+ACC-0031,Blue Retail,blueretail.example,Retail,15002,Enterprise,AMER-East,USR-06,USR-02
+ACC-0032,Pioneer Labs,pioneerlabs.example,Life Sciences,407,Mid-Market,EMEA,USR-08,USR-04
+ACC-0033,Iron Insurance,ironinsurance.example,Insurance,967,Mid-Market,AMER-Central,USR-06,USR-03
+ACC-0034,Iron Labs,ironlabs.example,Life Sciences,2542,Enterprise,AMER-East,USR-06,USR-02
+ACC-0035,Blue Systems,bluesystems.example,Technology,2545,Enterprise,AMER-West,USR-07,USR-01
+ACC-0036,Ridge Retail,ridgeretail.example,Retail,6081,Enterprise,AMER-West,USR-06,USR-01
+ACC-0037,Apex Bank,apexbank.example,Financial Services,917,Mid-Market,AMER-Central,USR-06,USR-03
+ACC-0038,Falcon Retail,falconretail.example,Retail,994,Mid-Market,APAC,USR-08,USR-05
+ACC-0039,Blue Media,bluemedia.example,Media,945,Mid-Market,AMER-East,USR-06,USR-02
+ACC-0040,Beacon Foods,beaconfoods.example,Consumer Goods,2503,Enterprise,AMER-West,USR-07,USR-01
+ACC-0041,North Retail,northretail.example,Retail,15048,Enterprise,APAC,USR-08,USR-05
+ACC-0042,Beacon Logistics,beaconlogistics.example,Transportation,6009,Enterprise,AMER-West,USR-06,USR-01
+ACC-0043,Falcon Bank,falconbank.example,Financial Services,953,Mid-Market,AMER-West,USR-07,USR-01
+ACC-0044,Cedar Health,cedarhealth.example,Healthcare,2556,Enterprise,APAC,USR-08,USR-05
+ACC-0045,Pioneer Logistics,pioneerlogistics.example,Transportation,216,Mid-Market,APAC,USR-08,USR-05
+ACC-0046,Cedar Systems,cedarsystems.example,Technology,976,Mid-Market,AMER-West,USR-06,USR-01
+ACC-0047,Lumen Labs,lumenlabs.example,Life Sciences,15014,Enterprise,AMER-East,USR-07,USR-02
+ACC-0048,Atlas Media,atlasmedia.example,Media,901,Mid-Market,EMEA,USR-08,USR-04
+ACC-0049,Blue Bank,bluebank.example,Financial Services,15078,Enterprise,AMER-East,USR-06,USR-02
+ACC-0050,Summit Bank,summitbank.example,Financial Services,15056,Enterprise,AMER-Central,USR-07,USR-03
