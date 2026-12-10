@@ -35,4 +35,13 @@ Committed by Lukas as `8bb17cc` (13 files, includes the CLAUDE.md layout update)
 - Lukas wrote the "one row is / why its own table" line for every table. Revised account_domains (first draft copied the accounts reason) and inbound_events ("from a person" became "a submission with an email": the person isn't known yet).
 - Users reason supplied by Claude: many tables point at the same rep, so store them once by ID (one edit on a change, no name mix-ups).
 - Claude wrote the column tables from the generator: type, key, target table, meaning and allowed values for all 8 tables.
-### Step 6: acceptance tests - pending
+### Step 6: acceptance tests - done
+| # | Test | Result |
+|---|---|---|
+| 1 | Generator is repeatable (`--check`) | PASS on Mac and cloud, same hashes |
+| 2 | All three evidence files in the repo | PASS |
+| 3 | Every diagram line matches a real column | PASS (12 of 12 in v2) |
+| 4 | Explain the model without notes | PASS with fixes: the funnel chain was correct, and the signals vs events distinction was strong ("events are what prospects do, signals are what we notice"). Fixes: call them tables, not fields; list all 8, since people and inbound_events were missing; the hub is the record everything points to, not the one with the most data. |
+| 5 | "How do you stop duplicate accounts?" | PASS with fixes: covered stable account ID, domains mapped to accounts, signals as linked rows, normalizing emails. Missing: match before create, `event_id` replay skip, a review queue for unmatched records. Model answer below. |
+
+Model answer (Test 5): "Every company gets one stable account ID, and nothing else is allowed to create an account. Before any write, I match first: normalize the email (lowercase, trim), take the domain, and look it up in a domains table where aliases point to the existing account. Signals and inbound events are stored as their own rows linked by account ID, so a new signal or a new form fill adds a row and never a new account. Every inbound event carries the sender's event ID, so a webhook replay is recognized and skipped. Anything that doesn't match confidently goes to a review queue instead of auto-creating a record."
