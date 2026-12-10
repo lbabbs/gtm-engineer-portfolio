@@ -1,0 +1,13 @@
+opp_id,account_id,stage,amount,ae_id,source,source_meeting_id,created_at,next_step
+OPP-0001,ACC-0031,Discovery,120000,USR-06,contact_us,MTG-0002,2026-08-26T06:42:15Z,Technical deep dive
+OPP-0002,ACC-0047,Closed Won,80000,USR-07,demo_request,MTG-0004,2026-08-27T16:27:44Z,
+OPP-0003,ACC-0044,Evaluation,45000,USR-08,demo_request,MTG-0006,2026-09-02T12:43:04Z,Pricing call
+OPP-0004,ACC-0012,Proposal,80000,USR-06,demo_request,MTG-0007,2026-09-09T12:12:30Z,Technical deep dive
+OPP-0005,ACC-0017,Evaluation,120000,USR-07,demo_request,MTG-0011,2026-10-10T06:31:10Z,Pricing call
+OPP-0006,ACC-0007,Discovery,400000,USR-08,contact_us,MTG-0013,2026-10-12T16:29:12Z,Security review
+OPP-0007,ACC-0037,Evaluation,250000,USR-06,demo_request,MTG-0014,2026-10-18T09:57:29Z,Technical deep dive
+OPP-0008,ACC-0035,Evaluation,80000,USR-07,demo_request,MTG-0016,2026-11-03T07:06:18Z,Exec sponsor meeting
+OPP-0009,ACC-0006,Proposal,45000,USR-07,demo_request,MTG-0018,2026-11-02T01:07:19Z,Pricing call
+OPP-0010,ACC-0033,Proposal,120000,USR-06,contact_us,MTG-0022,2026-11-16T16:09:17Z,Security review
+OPP-0011,ACC-0001,Discovery,250000,USR-08,outbound,MTG-0026,2026-09-18T10:40:31Z,Pricing call
+OPP-0012,ACC-0046,Discovery,120000,USR-06,outbound,MTG-0028,2026-10-25T02:51:22Z,Pricing call

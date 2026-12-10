@@ -1,10 +1,11 @@
 # gtm-engineer-portfolio
 
-My GTM Engineer training work, program v12.1 (builder track).
+My GTM Engineer training work, program v12.3 (builder track, 64 Core lessons).
 
 ## Layout
 - docs/lesson-NN/   notes, diagrams and evidence for each lesson
 - labs/             hands-on builds (labs/hubspot-client is Lessons 2-3)
+- labs/northstar-data/  synthetic Northstar seed data (seed 11) and its generator; Lessons 11-15 and the projects use it. Never hand-edit the CSVs: change the generator and rerun with --check.
 - projects/         flagship work until each project gets its own repo
 - README.md         index of everything in the repo
 
