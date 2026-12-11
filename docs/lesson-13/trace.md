@@ -1,0 +1,55 @@
+# Lesson 13 trace: SQL basics (Supabase) and SOQL (Salesforce)
+
+Program v12.3, Module 3. Synthetic data, seed 11. Supabase Postgres and Salesforce Developer Edition (sandbox-tested).
+
+Evidence required: 10 SQL and 3 SOQL queries, each with a one-line purpose.
+Queries: [labs/northstar-sql/queries.sql](../../labs/northstar-sql/queries.sql), [labs/northstar-sql/queries.soql](../../labs/northstar-sql/queries.soql)
+
+## Build log
+| Step | Status | Notes |
+|---|---|---|
+| 1. Load seed into Supabase | | |
+| 2. Explore in Table Editor | | |
+| 3. SELECT and WHERE (Q1-Q2) | | |
+| 4. ORDER BY and LIMIT (Q3) | | |
+| 5. COUNT (Q4-Q6) | | |
+| 6. Messy data: duplicates, NULLs, dates (Q7-Q10) | | |
+| 7. SOQL in Developer Console (S1-S3) | | |
+| 8. Compare SQL vs Salesforce | | |
+
+## Expected results (check yours against these)
+Checked by Claude on a local Postgres 16 load of the same seed.sql.
+
+| # | Expected |
+|---|---|
+| Load | users 10, accounts 50, account_domains 69, people 206, inbound_events 123, meetings 32, signals 83, opportunities 12 |
+| Q1 | 50 rows |
+| Q2 | 2 rows: Beacon Labs, Ridge Insurance |
+| Q3 | Falcon Media 15,098 first; Summit Bank 15,056 fifth |
+| Q4 | 103 |
+| Q5 | 36 (CISO doesn't contain the word "security") |
+| Q6 | 123 rows, 120 distinct |
+| Q7 | 2 identical rows |
+| Q8 | 10 rows, all source outbound |
+| Q9 | 46 rows |
+| Q10 | 11 rows, OPP-0006 at 400,000 first |
+| Bonus | 7 rows |
+| S1 | Beacon Labs first at 16,035 (not in SQL's top 5: see Step 8) |
+| S2 | 103 |
+| S3 | 34 rows |
+
+## Checkpoint answers
+(my own words)
+
+## Acceptance tests
+| # | Test | Expected | Result |
+|---|---|---|---|
+| T1 | Seed loaded, row counts match | 8 counts above | |
+| T2 | Re-running seed.sql gives the same counts | same | |
+| T3 | 10 SQL queries, each with a purpose line, each matches Expected | 10 of 10 | |
+| T4 | 3 SOQL queries, each with a purpose line, each matches Expected | 3 of 3 | |
+| T5 | Explain what each query returns, from memory, for any 3 Claude picks | 3 of 3 | |
+| T6 | Explain why S1 and Q3 disagree, and which system you'd trust for employee count today | answer in trace | |
+| T7 | Explain why inbound_events has no primary key on event_id | answer in trace | |
+
+## What broke

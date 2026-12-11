@@ -1,0 +1,15 @@
+// Lesson 13: read-only SOQL on the Northstar org (Salesforce Developer Edition). Synthetic data.
+// Written by hand by Lukas. Run in Developer Console > Query Editor. SOQL only reads.
+// Field API names are in docs/lesson-12/field-spec.md.
+
+// S1 (ORDER BY, LIMIT): the 5 largest accounts by Employees, with Northstar Account ID.
+// Purpose:
+
+
+// S2 (COUNT): how many contacts are opted in (Consent_Status__c).
+// Purpose:
+
+
+// S3 (parent field): contacts at EMEA accounts, with first name, last name, email and the account's name.
+// Purpose:
+

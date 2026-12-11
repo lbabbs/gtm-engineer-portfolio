@@ -5,3 +5,5 @@ This is a repository where I will store all of the projects, documents, and info
 Synthetic seed data for the fictional Northstar Cloud Security, generated from a fixed seed: [labs/northstar-data](labs/northstar-data/). Data model and dictionary: [docs/lesson-11](docs/lesson-11/).
 ## Salesforce (Lesson 12)
 Northstar accounts and contacts imported into a Salesforce Developer Edition org with external IDs: field spec and test log in [docs/lesson-12](docs/lesson-12/), import prep in [labs/salesforce-import](labs/salesforce-import/).
+## SQL (Lesson 13)
+Northstar seed loaded into Supabase with hand-written SQL and SOQL queries: [labs/northstar-sql](labs/northstar-sql/), trace in [docs/lesson-13](docs/lesson-13/).
