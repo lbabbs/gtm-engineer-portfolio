@@ -50,6 +50,10 @@ Checked by Claude on a local Postgres 16 load of the same seed.sql.
 - Fix: a duplicate insert isn't a broken table; Postgres rejects the second row. The raw table keeps every delivery as evidence (what the sender actually sent, how often it duplicates, what to replay). Dedupe happens one step later, in the Lesson 8 ledger (processed_events), where event_id is the primary key.
 - consent_status values: opted_in, unknown, unsubscribed. Pass.
 
+**Step 3: what if Q2 used OR instead of AND**
+- Mine: more rows, every Enterprise account plus every EMEA account: 31 instead of 2. Pass.
+- Note: 25 Enterprise + 8 EMEA = 33, minus the 2 that are both = 31. OR counts each row once, even when both conditions are true.
+
 ## Acceptance tests
 | # | Test | Expected | Result |
 |---|---|---|---|
