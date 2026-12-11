@@ -19,7 +19,7 @@ WHERE size_band = 'Enterprise' AND region = 'EMEA'
 
 -- Q3 (ORDER BY, LIMIT): the 5 largest accounts by employee count, biggest first.
 -- Purpose: Lists the 5 accounts with the most employees, biggest first.
-SELECT *
+SELECT name, employee_count
 FROM accounts
 ORDER BY employee_count desc
 LIMIT 5
@@ -28,17 +28,23 @@ LIMIT 5
 
 -- Q4 (COUNT, WHERE): how many people we're allowed to email (consent_status opted_in).
 -- Purpose: Lists the people in the people table that have a consent status = opted_in as a number count
-SELECT consent_status
+SELECT count (consent_status)
 FROM people
 WHERE consent_status = 'opted_in'
-COUNT
+;
 
 -- Q5 (COUNT, ILIKE): how many people have "security" anywhere in their title, any capitalization.
--- Purpose:
+-- Purpose: Identify personas who work in security
+SELECT first_name, last_name, title
+From people
+Where title ILIKE '%security%'
 
 
 -- Q6 (COUNT vs COUNT DISTINCT): total inbound event rows vs unique event IDs, in one query.
--- Purpose:
+-- Purpose: Count unique and non unique form fills to catch duplicates
+select Count(Distinct event_id) as event_id, count(row_id) as row_id
+from inbound_events
+
 
 
 -- Q7 (WHERE on one ID): every row for event EVT-00049.
