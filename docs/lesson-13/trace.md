@@ -9,7 +9,7 @@ Queries: [labs/northstar-sql/queries.sql](../../labs/northstar-sql/queries.sql),
 | Step | Status | Notes |
 |---|---|---|
 | 1. Load seed into Supabase | done | seed.sql run in Supabase SQL Editor 2026-12-11, all 8 counts match |
-| 2. Explore in Table Editor | | |
+| 2. Explore in Table Editor | done | Looked at accounts, people, inbound_events. Filtered EVT-00049: 2 rows |
 | 3. SELECT and WHERE (Q1-Q2) | | |
 | 4. ORDER BY and LIMIT (Q3) | | |
 | 5. COUNT (Q4-Q6) | | |
@@ -44,6 +44,11 @@ Checked by Claude on a local Postgres 16 load of the same seed.sql.
 **Step 1: why drop and reload is fine here but not in a real CRM**
 - Mine: the seed lives in CSVs on my machine, so I can rebuild it right away. In a real CRM, users keep updating and adding information, so the source file no longer matches.
 - Fix: in a real CRM, some data only exists in the CRM (an SDR's call note, an AE's stage change). Dropping and reloading from a file deletes it. An upsert only changes the fields in the file and leaves everything else on the record. Rule: drop and reload only when the file is the complete source and nothing writes to the table after the load.
+
+**Step 2: why inbound_events has no primary key on event_id**
+- Mine: event_id has duplicates, so it can't be the primary key, because a primary key must be unique. First thought there were no duplicates and that the Lesson 8 workflow prevented them; Filter on EVT-00049 showed 2 rows.
+- Fix: a duplicate insert isn't a broken table; Postgres rejects the second row. The raw table keeps every delivery as evidence (what the sender actually sent, how often it duplicates, what to replay). Dedupe happens one step later, in the Lesson 8 ledger (processed_events), where event_id is the primary key.
+- consent_status values: opted_in, unknown, unsubscribed. Pass.
 
 ## Acceptance tests
 | # | Test | Expected | Result |
