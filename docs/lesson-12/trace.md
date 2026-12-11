@@ -3,15 +3,16 @@
 Program v12.3, Module 3. Synthetic data, Salesforce Developer Edition (sandbox-tested).
 
 ## Org
-- Org created: (date)
-- My Domain: (xxxx-dev-ed.develop.my.salesforce.com)
+- Org created: 2026-12-10 (Developer Edition with Agentforce and Data Cloud)
+- My Domain: orgfarm-b329e5c6a0-dev-ed.develop.my.salesforce.com
+- Expires after 45 days without a login, so log in at least monthly
 
 ## Build log
 | Step | Status | Notes |
 |---|---|---|
-| 1. Developer Edition org | | |
-| 2. Object Manager tour | | |
-| 3. Account fields and picklist values | | |
+| 1. Developer Edition org | done | Developer Edition, logged in |
+| 2. Object Manager tour | done | Fields & Relationships, Page Layouts, Record Types on Account and Contact |
+| 3. Account fields and picklist values | done (Industry values: confirm) | 6 custom fields; Northstar Account ID is Text(20) External ID, Unique case-insensitive. Screenshots in screenshots/account-fields-*.png |
 | 4. Contact fields | | |
 | 5. Prepare import files | done | prepare_import.py wrote 50 accounts, 206 contacts, 3 update-test rows |
 | 6. Import accounts | | |
@@ -34,4 +35,10 @@ Program v12.3, Module 3. Synthetic data, Salesforce Developer Edition (sandbox-t
 (filled in as we go)
 
 ## Explain answers
-(your words go here)
+**Step 2 checkpoint** (first try: didn't know either; passed on the re-check)
+- Record types: "I would change the settings in record types so that customer and partner accounts show differently." Model: one record type per kind of account, each with its own page layout and picklist values. Same object, different behavior.
+- Lookup vs text: "It wouldn't be able to properly match the contact to the correct account." Model: a lookup stores the account's record ID, so renames flow through, typos can't link to nothing, and reports can join. A text copy goes stale on rename and links to nothing. It's the Lesson 11 foreign key.
+
+**Step 3 checkpoint: why Canonical Domain is Unique but not External ID**
+- Mine: "Companies can rebrand their name format, but the external ID will still be the same if that happens."
+- Model: the domain is an attribute that can change (rebrand, acquisition) and one company can have several domains, so it's a poor permanent key. Northstar Account ID never changes, so imports match on it. Unique still stops two accounts from claiming the same canonical domain, which protects inbound matching.
