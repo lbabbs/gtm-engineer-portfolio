@@ -1,0 +1,51 @@
+Northstar Person ID,First Name,Last Name,Email,Title,Persona,Consent Status,Northstar Account ID,Account Name
+PER-0001,Maya,Ito,maya.ito1@beaconlabs.example,VP Information Security,Security Leader,unknown,ACC-0001,Beacon Labs
+PER-0005,Priya,Ito,priya.ito5@crescentretail.example,VP Information Security,Security Leader,unknown,ACC-0002,Crescent Retail
+PER-0010,Uma,Eklund,uma.eklund10@beaconsystems.example,IAM Engineer,Identity Practitioner,opted_in,ACC-0003,Beacon Systems
+PER-0012,Uma,Dorsey,uma.dorsey12@ridgesystems.example,IAM Engineer,Identity Practitioner,opted_in,ACC-0004,Ridge Systems
+PER-0014,Isla,Farah,isla.farah14@pioneerhealth.example,GRC Manager,Compliance,opted_in,ACC-0005,Pioneer Health
+PER-0019,Elena,Okafor,elena.okafor19@falconhealth.example,IAM Engineer,Identity Practitioner,opted_in,ACC-0006,Falcon Health
+PER-0024,Isla,Abara,isla.abara24@vectorfoods.example,Director of IAM,Identity Owner,unknown,ACC-0007,Vector Foods
+PER-0028,Priya,Eklund,priya.eklund28@vectormedia.example,Director of IT,IT Leader,unsubscribed,ACC-0008,Vector Media
+PER-0031,Uma,Farah,uma.farah31@pioneerbank.example,Director of IT,IT Leader,unknown,ACC-0009,Pioneer Bank
+PER-0037,Sam,Dorsey,sam.dorsey37@atlasbank.example,IAM Engineer,Identity Practitioner,opted_in,ACC-0010,Atlas Bank
+PER-0043,Ben,Gupta,ben.gupta43@meridianbank.example,VP Information Security,Security Leader,opted_in,ACC-0011,Meridian Bank
+PER-0045,Dev,Patel,dev.patel45@falconmedia.example,GRC Manager,Compliance,unknown,ACC-0012,Falcon Media
+PER-0050,Tara,Sato,tara.sato50@ridgelogistics.example,CIO,IT Leader,opted_in,ACC-0013,Ridge Logistics
+PER-0056,Dev,Gupta,dev.gupta56@summitenergy.example,Director of IT,IT Leader,unknown,ACC-0014,Summit Energy
+PER-0058,Quinn,Gupta,quinn.gupta58@beaconenergy.example,CIO,IT Leader,opted_in,ACC-0015,Beacon Energy
+PER-0062,Sam,Brandt,sam.brandt62@lumenmedia.example,VP Information Security,Security Leader,unsubscribed,ACC-0016,Lumen Media
+PER-0064,Leo,Nakamura,leo.nakamura64@harborinsurance.example,VP Information Security,Security Leader,unknown,ACC-0017,Harbor Insurance
+PER-0070,Kira,Ito,kira.ito70@summitretail.example,Director of IAM,Identity Owner,unsubscribed,ACC-0018,Summit Retail
+PER-0076,Kira,Gupta,kira.gupta76@pioneermedia.example,GRC Manager,Compliance,opted_in,ACC-0019,Pioneer Media
+PER-0080,Isla,Okafor,isla.okafor80@orbitmedia.example,IAM Engineer,Identity Practitioner,unknown,ACC-0020,Orbit Media
+PER-0083,Sam,Dorsey,sam.dorsey83@meridianlogistics.example,GRC Manager,Compliance,opted_in,ACC-0021,Meridian Logistics
+PER-0089,Rosa,Jensen,rosa.jensen89@ironhealth.example,GRC Manager,Compliance,unknown,ACC-0022,Iron Health
+PER-0093,Chloe,Holm,chloe.holm93@falconlogistics.example,IAM Engineer,Identity Practitioner,unknown,ACC-0023,Falcon Logistics
+PER-0097,Omar,Dorsey,omar.dorsey97@silverbank.example,VP Information Security,Security Leader,unknown,ACC-0024,Silver Bank
+PER-0102,Quinn,Jensen,quinn.jensen102@ridgeinsurance.example,CIO,IT Leader,unknown,ACC-0025,Ridge Insurance
+PER-0104,Wen,Sato,wen.sato104@meridianmedia.example,VP Information Security,Security Leader,unknown,ACC-0026,Meridian Media
+PER-0110,Priya,Lindqvist,priya.lindqvist110@quarryfoods.example,VP Information Security,Security Leader,opted_in,ACC-0027,Quarry Foods
+PER-0115,Kira,Jensen,kira.jensen115@meridianinsurance.example,Director of IT,IT Leader,unknown,ACC-0028,Meridian Insurance
+PER-0121,Jon,Eklund,jon.eklund121@vectorhealth.example,VP Information Security,Security Leader,opted_in,ACC-0029,Vector Health
+PER-0125,Hiro,Castillo,hiro.castillo125@falconsystems.example,Director of IAM,Identity Owner,unknown,ACC-0030,Falcon Systems
+PER-0131,Ava,Nakamura,ava.nakamura131@blueretail.example,CISO,Security Leader,unknown,ACC-0031,Blue Retail
+PER-0135,Wen,Holm,wen.holm135@pioneerlabs.example,IAM Engineer,Identity Practitioner,unknown,ACC-0032,Pioneer Labs
+PER-0138,Wen,Tran,wen.tran138@ironinsurance.example,CISO,Security Leader,opted_in,ACC-0033,Iron Insurance
+PER-0140,Omar,Reyes,omar.reyes140@ironlabs.example,GRC Manager,Compliance,opted_in,ACC-0034,Iron Labs
+PER-0142,Elena,Holm,elena.holm142@bluesystems.example,GRC Manager,Compliance,opted_in,ACC-0035,Blue Systems
+PER-0147,Priya,Brandt,priya.brandt147@ridgeretail.example,Director of IAM,Identity Owner,opted_in,ACC-0036,Ridge Retail
+PER-0153,Zane,Castillo,zane.castillo153@apexbank.example,IAM Engineer,Identity Practitioner,unknown,ACC-0037,Apex Bank
+PER-0159,Isla,Quist,isla.quist159@falconretail.example,VP Information Security,Security Leader,unknown,ACC-0038,Falcon Retail
+PER-0162,Elena,Castillo,elena.castillo162@bluemedia.example,Director of IAM,Identity Owner,opted_in,ACC-0039,Blue Media
+PER-0165,Grace,Nakamura,grace.nakamura165@beaconfoods.example,VP Information Security,Security Leader,unsubscribed,ACC-0040,Beacon Foods
+PER-0167,Femi,Jensen,femi.jensen167@northretail.example,Director of IAM,Identity Owner,opted_in,ACC-0041,North Retail
+PER-0172,Hiro,Jensen,hiro.jensen172@beaconlogistics.example,Director of IT,IT Leader,opted_in,ACC-0042,Beacon Logistics
+PER-0177,Isla,Sato,isla.sato177@falconbank.example,IAM Engineer,Identity Practitioner,unknown,ACC-0043,Falcon Bank
+PER-0181,Wen,Castillo,wen.castillo181@cedarhealth.example,CISO,Security Leader,opted_in,ACC-0044,Cedar Health
+PER-0187,Isla,Kowal,isla.kowal187@pioneerlogistics.example,VP Information Security,Security Leader,opted_in,ACC-0045,Pioneer Logistics
+PER-0189,Jon,Dorsey,jon.dorsey189@cedarsystems.example,Director of IT,IT Leader,unknown,ACC-0046,Cedar Systems
+PER-0193,Sam,Abara,sam.abara193@lumenlabs.example,GRC Manager,Compliance,unknown,ACC-0047,Lumen Labs
+PER-0196,Isla,Okafor,isla.okafor196@atlasmedia.example,CISO,Security Leader,opted_in,ACC-0048,Atlas Media
+PER-0200,Jon,Lindqvist,jon.lindqvist200@bluebank.example,VP Information Security,Security Leader,unknown,ACC-0049,Blue Bank
+PER-0202,Ben,Moreau,ben.moreau202@summitbank.example,VP Information Security,Security Leader,unknown,ACC-0050,Summit Bank

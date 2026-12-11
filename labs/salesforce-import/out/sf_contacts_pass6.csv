@@ -1,0 +1,13 @@
+Northstar Person ID,First Name,Last Name,Email,Title,Persona,Consent Status,Northstar Account ID,Account Name
+PER-0036,Ava,Reyes,ava.reyes36@pioneerbank.example,CISO,Security Leader,unknown,ACC-0009,Pioneer Bank
+PER-0042,Tara,Abara,tara.abara42@atlasbank.example,Director of IAM,Identity Owner,opted_in,ACC-0010,Atlas Bank
+PER-0055,Rosa,Eklund,rosa.eklund55@ridgelogistics.example,VP Information Security,Security Leader,opted_in,ACC-0013,Ridge Logistics
+PER-0069,Uma,Moreau,uma.moreau69@harborinsurance.example,Director of IT,IT Leader,unknown,ACC-0017,Harbor Insurance
+PER-0075,Leo,Tran,leo.tran75@summitretail.example,CISO,Security Leader,opted_in,ACC-0018,Summit Retail
+PER-0088,Jon,Lindqvist,jon.lindqvist88@meridianlogistics.example,Director of IT,IT Leader,opted_in,ACC-0021,Meridian Logistics
+PER-0109,Victor,Farah,victor.farah109@meridianmedia.example,Director of IT,IT Leader,opted_in,ACC-0026,Meridian Media
+PER-0120,Victor,Tran,victor.tran120@meridianinsurance.example,CISO,Security Leader,unknown,ACC-0028,Meridian Insurance
+PER-0130,Hiro,Quist,hiro.quist130@falconsystems.example,CISO,Security Leader,unknown,ACC-0030,Falcon Systems
+PER-0152,Isla,Patel,isla.patel152@ridgeretail.example,IAM Engineer,Identity Practitioner,unsubscribed,ACC-0036,Ridge Retail
+PER-0158,Tara,Farah,tara.farah158@apexbank.example,IAM Engineer,Identity Practitioner,opted_in,ACC-0037,Apex Bank
+PER-0186,Kira,Holm,kira.holm186@cedarhealth.example,GRC Manager,Compliance,unsubscribed,ACC-0044,Cedar Health

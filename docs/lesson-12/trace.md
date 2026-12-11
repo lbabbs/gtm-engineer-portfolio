@@ -15,8 +15,8 @@ Program v12.3, Module 3. Synthetic data, Salesforce Developer Edition (sandbox-t
 | 3. Account fields and picklist values | done | 6 custom fields; Northstar Account ID is Text(20) External ID, Unique case-insensitive. Industry values Financial Services, Life Sciences, Consumer Goods added. Screenshots in screenshots/account-fields-*.png |
 | 4. Contact fields | done | Northstar Person ID is Text(20) External ID, Unique case-insensitive; Persona and Consent Status picklists. Screenshots in screenshots/contact-fields-*.png |
 | 5. Prepare import files | done | prepare_import.py wrote 50 accounts, 206 contacts, 3 update-test rows |
-| 6. Import accounts | | |
-| 7. Import contacts | | |
+| 6. Import accounts | done | Job 750fj00000ya0oZ: Upsert on Northstar_Account_ID__c, 50 processed, 0 failed, 21 seconds. Sat queued about a minute first. Screenshot: screenshots/import-accounts-job.png |
+| 7. Import contacts | redo in 6 passes | Contact job 750fj00000yaRX0: Upsert on Northstar_Person_ID__c, 206 processed, 0 failed. Side account job 750fj00000yZilB: 206 processed, 204 failed (see What broke). Accounts still 50. |
 | 8. Re-import test | | |
 
 ## Acceptance tests
@@ -32,7 +32,8 @@ Program v12.3, Module 3. Synthetic data, Salesforce Developer Edition (sandbox-t
 | T8 | Explain check, no notes | external ID vs record ID vs unique; why match on ID not name | |
 
 ## What broke and the fix
-(filled in as we go)
+- **Contact import's account job: 204 of 206 rows failed.** In an Accounts and Contacts import, the wizard also upserts the account columns, one account row per contact row. The request file (screenshots/import-contacts-account-job-request.png) shows ACC-0001 sent 4 times, ACC-0002 5 times and so on. The error text wasn't captured; the likely cause is that Salesforce rejects an upsert batch that names the same external ID more than once. Impact: none on data. The 50 accounts already existed, the account count stayed 50, and the Contact job itself passed 206 of 206. - **Result: contacts came in with no account.** The wizard links a contact through the account part of the same row, so when that row's account upsert failed, the contact was created unlinked. Fix: prepare_import.py now writes sf_contacts_pass1-6.csv, each account at most once per file (no account has more than 6 contacts). Re-importing matches on Northstar Person ID, so it updates the 206 existing contacts and the count must stay 206.
+- Lesson: load parents first in their own pass, then load children that only reference the parent's external ID instead of re-upserting the parent on every row. With Data Loader or the API, a contact row can point at Account.Northstar_Account_ID__c without touching the account.
 
 ## Explain answers
 **Step 2 checkpoint** (first try: didn't know either; passed on the re-check)

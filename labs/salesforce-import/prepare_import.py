@@ -8,6 +8,11 @@ Northstar account ID to every contact row (so contacts link to the right
 account), and writes a small "update test" file that changes 3 accounts'
 employee counts. Re-importing that file should UPDATE 3 records, not create 3.
 
+It also splits the contacts into sf_contacts_pass1..N.csv so no file names the
+same account twice. The wizard upserts the account columns on every contact row,
+and a batch that repeats an external ID fails, which leaves those contacts
+unlinked (what broke in the first run). One account per file avoids that.
+
 Run:  python3 labs/salesforce-import/prepare_import.py
 Out:  labs/salesforce-import/out/  (3 CSVs). Never hand-edit them; rerun this.
 Standard library only.
@@ -59,6 +64,15 @@ def main():
         acct = by_id[p["account_id"]]  # KeyError = orphan person: fail loudly
         rows.append([p[k] for k in CONTACT_COLS] + [acct["account_id"], acct["name"]])
     write("sf_contacts.csv", header, rows)
+
+    # pass n = each account's n-th contact, so every file has each account at most once
+    passes, seen = {}, {}
+    for r in rows:
+        n = seen.get(r[-2], 0) + 1
+        seen[r[-2]] = n
+        passes.setdefault(n, []).append(r)
+    for n in sorted(passes):
+        write(f"sf_contacts_pass{n}.csv", header, passes[n])
 
     test = []
     for a in accounts[:3]:  # ACC-0001..0003, +1000 employees each
