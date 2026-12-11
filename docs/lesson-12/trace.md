@@ -17,22 +17,23 @@ Program v12.3, Module 3. Synthetic data, Salesforce Developer Edition (sandbox-t
 | 5. Prepare import files | done | prepare_import.py wrote 50 accounts, 206 contacts, 3 update-test rows |
 | 6. Import accounts | done | Job 750fj00000ya0oZ: Upsert on Northstar_Account_ID__c, 50 processed, 0 failed, 21 seconds. Sat queued about a minute first. Screenshot: screenshots/import-accounts-job.png |
 | 7. Import contacts | done | Redone in 6 passes (sf_contacts_pass1-6.csv), 0 failed on every Account and Contact job. Contacts updated in place: count stayed 206. Last job: 750fj00000ya4qZ, 12 processed, 0 failed (screenshots/import-contacts-pass6-job.png) | Contact job 750fj00000yaRX0: Upsert on Northstar_Person_ID__c, 206 processed, 0 failed. Side account job 750fj00000yZilB: 206 processed, 204 failed (see What broke). Accounts still 50. |
-| 8. Re-import test | | |
+| 8. Re-import test | done | Run 1 matched all 3 (Created=false) but updated nothing ("Update existing Account information" unchecked). Run 2 with the box checked: Beacon Labs Employees 15,035 to 16,035 |
 
 ## Acceptance tests
 | # | Test | Expected | Result |
 |---|---|---|---|
 | T1 | Account count | 50 | Pass: 50 |
 | T2 | Contact count | 206 | Pass: 206, also after the 6-pass re-import (upsert updated, didn't duplicate) |
-| T3 | Every account has Northstar Account ID, every contact has Northstar Person ID | 0 blanks | |
+| T3 | Every account has Northstar Account ID, every contact has Northstar Person ID | 0 blanks | Pass (self-checked: list views sorted both ways, no blanks) |
 | T4 | Contacts linked to an account | 206 of 206 | Pass: no blank Account Name sorting either way |
 | T5 | PER-0001 Maya Ito is on Beacon Labs (ACC-0001) | yes | Pass. Beacon Labs shows 4 contacts |
-| T6 | Update test | 0 created, 3 updated, still 50 accounts, ACC-0001 has 16,035 employees | |
-| T7 | Uniqueness: try to save a 2nd account with ACC-0001 | blocked as duplicate value | |
+| T6 | Update test | 0 created, 3 updated, still 50 accounts, ACC-0001 has 16,035 employees | Pass on run 2: matched on external ID (Created=false), Beacon Labs now 16,035 |
+| T7 | Uniqueness: try to save a 2nd account with ACC-0001 | blocked as duplicate value | Pass (self-checked: acc-0001 in lowercase refused as duplicate; test record cancelled) |
 | T8 | Explain check, no notes | external ID vs record ID vs unique; why match on ID not name | |
 
 ## What broke and the fix
 - **Contact import's account job: 204 of 206 rows failed.** In an Accounts and Contacts import, the wizard also upserts the account columns, one account row per contact row. The request file (screenshots/import-contacts-account-job-request.png) shows ACC-0001 sent 4 times, ACC-0002 5 times and so on. The error text wasn't captured; the likely cause is that Salesforce rejects an upsert batch that names the same external ID more than once. Impact: none on data. The 50 accounts already existed, the account count stayed 50, and the Contact job itself passed 206 of 206. - **Result: contacts came in with no account.** The wizard links a contact through the account part of the same row, so when that row's account upsert failed, the contact was created unlinked. Fix: prepare_import.py now writes sf_contacts_pass1-6.csv, each account at most once per file (no account has more than 6 contacts). Re-importing matches on Northstar Person ID, so it updates the 206 existing contacts and the count must stay 206.
+- **Update test changed nothing.** First run of sf_accounts_update_test.csv: 3 processed, 0 failed, result Success=true, Created=false (matched on Northstar Account ID, no new records), and the request did send NumberOfEmployees=16035. Beacon Labs still showed 15,035 after a reload. Cause: in the Accounts and Contacts import, the wizard's **"Update existing Account information"** checkbox was left unchecked. Unchecked, the wizard matches existing accounts but doesn't change any of their fields. Fix: re-run with that box checked. Lesson: "Success" in a result file means the row was accepted, not that the field changed. Verify the value on the record.
 - Lesson: load parents first in their own pass, then load children that only reference the parent's external ID instead of re-upserting the parent on every row. With Data Loader or the API, a contact row can point at Account.Northstar_Account_ID__c without touching the account.
 
 ## How this scales in a real business (interview answer)
