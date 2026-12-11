@@ -8,7 +8,7 @@ Queries: [labs/northstar-sql/queries.sql](../../labs/northstar-sql/queries.sql),
 ## Build log
 | Step | Status | Notes |
 |---|---|---|
-| 1. Load seed into Supabase | | |
+| 1. Load seed into Supabase | done | seed.sql run in Supabase SQL Editor 2026-12-11, all 8 counts match |
 | 2. Explore in Table Editor | | |
 | 3. SELECT and WHERE (Q1-Q2) | | |
 | 4. ORDER BY and LIMIT (Q3) | | |
@@ -44,7 +44,7 @@ Checked by Claude on a local Postgres 16 load of the same seed.sql.
 ## Acceptance tests
 | # | Test | Expected | Result |
 |---|---|---|---|
-| T1 | Seed loaded, row counts match | 8 counts above | |
+| T1 | Seed loaded, row counts match | 8 counts above | Pass: 10, 50, 69, 206, 123, 32, 83, 12 |
 | T2 | Re-running seed.sql gives the same counts | same | |
 | T3 | 10 SQL queries, each with a purpose line, each matches Expected | 10 of 10 | |
 | T4 | 3 SOQL queries, each with a purpose line, each matches Expected | 3 of 3 | |
