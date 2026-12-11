@@ -11,14 +11,14 @@ FROM accounts
 
 
 -- Q2 (WHERE, AND): Enterprise accounts in EMEA.
--- Purpose: List rows in accounts table for accounts that are in enterprize size band and located in EMEA.
-SELECT *
+-- Purpose: List Enterprise accounts in EMEA for terriroty planning. 
+SELECT name, size_band, region
 FROM accounts 
 WHERE size_band = 'Enterprise' AND region = 'EMEA'
 ;
 
 -- Q3 (ORDER BY, LIMIT): the 5 largest accounts by employee count, biggest first.
--- Purpose: Lists the rows for accounts table, filted by the accounts with the largest employees size, highest to lowest
+-- Purpose: Lists the 5 accounts with the most employees, biggest first.
 SELECT *
 FROM accounts
 ORDER BY employee_count desc

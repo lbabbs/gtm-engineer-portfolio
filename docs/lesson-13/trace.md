@@ -11,7 +11,7 @@ Queries: [labs/northstar-sql/queries.sql](../../labs/northstar-sql/queries.sql),
 | 1. Load seed into Supabase | done | seed.sql run in Supabase SQL Editor 2026-12-11, all 8 counts match |
 | 2. Explore in Table Editor | done | Looked at accounts, people, inbound_events. Filtered EVT-00049: 2 rows |
 | 3. SELECT and WHERE (Q1-Q2) | done | Q1 50 rows, Q2 Beacon Labs and Ridge Insurance. Both match Expected |
-| 4. ORDER BY and LIMIT (Q3) | | |
+| 4. ORDER BY and LIMIT (Q3) | done | Falcon Media 15,098 first, Summit Bank 15,056 fifth. Matches Expected |
 | 5. COUNT (Q4-Q6) | | |
 | 6. Messy data: duplicates, NULLs, dates (Q7-Q10) | | |
 | 7. SOQL in Developer Console (S1-S3) | | |
@@ -53,6 +53,10 @@ Checked by Claude on a local Postgres 16 load of the same seed.sql.
 **Step 3: what if Q2 used OR instead of AND**
 - Mine: more rows, every Enterprise account plus every EMEA account: 31 instead of 2. Pass.
 - Note: 25 Enterprise + 8 EMEA = 33, minus the 2 that are both = 31. OR counts each row once, even when both conditions are true.
+
+**Step 4: what if employee_count were stored as text**
+- Mine: the descending sort wouldn't work if the count were stored as a word.
+- Fix: the digits are the same, only the type is text. The sort still runs with no error, but it compares character by character like a dictionary, so '9000' ranks above '15000' (9 beats 1). Silently wrong, which is worse than an error. Real types (integer, timestamptz) make sorting and comparing work.
 
 ## Acceptance tests
 | # | Test | Expected | Result |
