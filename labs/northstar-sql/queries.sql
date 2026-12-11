@@ -4,20 +4,34 @@
 -- Run one query at a time in the Supabase SQL Editor (highlight it, then Run).
 
 -- Q1 (SELECT): every account's name, industry and region.
--- Purpose:
+-- Purpose: Lists every account's name, along with their industry and region.
+SELECT name, industry, region
+FROM accounts
+;
 
 
 -- Q2 (WHERE, AND): Enterprise accounts in EMEA.
--- Purpose:
-
+-- Purpose: List rows in accounts table for accounts that are in enterprize size band and located in EMEA.
+SELECT *
+FROM accounts 
+WHERE size_band = 'Enterprise' AND region = 'EMEA'
+;
 
 -- Q3 (ORDER BY, LIMIT): the 5 largest accounts by employee count, biggest first.
--- Purpose:
+-- Purpose: Lists the rows for accounts table, filted by the accounts with the largest employees size, highest to lowest
+SELECT *
+FROM accounts
+ORDER BY employee_count desc
+LIMIT 5
+;
 
 
 -- Q4 (COUNT, WHERE): how many people we're allowed to email (consent_status opted_in).
--- Purpose:
-
+-- Purpose: Lists the people in the people table that have a consent status = opted_in as a number count
+SELECT consent_status
+FROM people
+WHERE consent_status = 'opted_in'
+COUNT
 
 -- Q5 (COUNT, ILIKE): how many people have "security" anywhere in their title, any capitalization.
 -- Purpose:

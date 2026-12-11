@@ -10,7 +10,7 @@ Queries: [labs/northstar-sql/queries.sql](../../labs/northstar-sql/queries.sql),
 |---|---|---|
 | 1. Load seed into Supabase | done | seed.sql run in Supabase SQL Editor 2026-12-11, all 8 counts match |
 | 2. Explore in Table Editor | done | Looked at accounts, people, inbound_events. Filtered EVT-00049: 2 rows |
-| 3. SELECT and WHERE (Q1-Q2) | | |
+| 3. SELECT and WHERE (Q1-Q2) | done | Q1 50 rows, Q2 Beacon Labs and Ridge Insurance. Both match Expected |
 | 4. ORDER BY and LIMIT (Q3) | | |
 | 5. COUNT (Q4-Q6) | | |
 | 6. Messy data: duplicates, NULLs, dates (Q7-Q10) | | |
