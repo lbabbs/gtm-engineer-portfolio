@@ -49,7 +49,7 @@ Checked by Claude on a local Postgres 16 load of the same seed.sql.
 | # | Test | Expected | Result |
 |---|---|---|---|
 | T1 | Seed loaded, row counts match | 8 counts above | Pass: 10, 50, 69, 206, 123, 32, 83, 12 |
-| T2 | Re-running seed.sql gives the same counts | same | |
+| T2 | Re-running seed.sql gives the same counts | same | Pass: second run, same 8 counts |
 | T3 | 10 SQL queries, each with a purpose line, each matches Expected | 10 of 10 | |
 | T4 | 3 SOQL queries, each with a purpose line, each matches Expected | 3 of 3 | |
 | T5 | Explain what each query returns, from memory, for any 3 Claude picks | 3 of 3 | |
