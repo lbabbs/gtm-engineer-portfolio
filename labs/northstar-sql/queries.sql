@@ -28,23 +28,23 @@ LIMIT 5
 
 -- Q4 (COUNT, WHERE): how many people we're allowed to email (consent_status opted_in).
 -- Purpose: Lists the people in the people table that have a consent status = opted_in as a number count
-SELECT count (consent_status)
+SELECT count (*)
 FROM people
 WHERE consent_status = 'opted_in'
 ;
 
 -- Q5 (COUNT, ILIKE): how many people have "security" anywhere in their title, any capitalization.
 -- Purpose: Identify personas who work in security
-SELECT first_name, last_name, title
+SELECT count(*)
 From people
 Where title ILIKE '%security%'
-
+;
 
 -- Q6 (COUNT vs COUNT DISTINCT): total inbound event rows vs unique event IDs, in one query.
 -- Purpose: Count unique and non unique form fills to catch duplicates
-select Count(Distinct event_id) as event_id, count(row_id) as row_id
+select Count(Distinct event_id) as unique_event_ids, count(*) as total_rows
 from inbound_events
-
+;
 
 
 -- Q7 (WHERE on one ID): every row for event EVT-00049.

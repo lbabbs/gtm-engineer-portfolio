@@ -12,7 +12,7 @@ Queries: [labs/northstar-sql/queries.sql](../../labs/northstar-sql/queries.sql),
 | 2. Explore in Table Editor | done | Looked at accounts, people, inbound_events. Filtered EVT-00049: 2 rows |
 | 3. SELECT and WHERE (Q1-Q2) | done | Q1 50 rows, Q2 Beacon Labs and Ridge Insurance. Both match Expected |
 | 4. ORDER BY and LIMIT (Q3) | done | Falcon Media 15,098 first, Summit Bank 15,056 fifth. Matches Expected |
-| 5. COUNT (Q4-Q6) | | |
+| 5. COUNT (Q4-Q6) | done | Q4 103, Q5 36, Q6 120 unique / 123 rows. All match Expected |
 | 6. Messy data: duplicates, NULLs, dates (Q7-Q10) | | |
 | 7. SOQL in Developer Console (S1-S3) | | |
 | 8. Compare SQL vs Salesforce | | |
@@ -61,6 +61,10 @@ Checked by Claude on a local Postgres 16 load of the same seed.sql.
 **Step 5: what the Q6 gap of 3 means (123 rows, 120 unique event IDs)**
 - Mine: 3 event IDs appeared twice. Pass.
 - Note: strictly, the gap means 3 extra rows. That could also be one ID delivered 4 times; here it's 3 IDs twice each (EVT-00049, EVT-00087, EVT-00110). Lesson 14's GROUP BY shows which.
+
+**Step 5: why Q5 misses the 28 CISOs**
+- Mine: CISO is an abbreviation, so the title doesn't contain the word "security" and ILIKE skips it. Persona would be better for targeting. Pass.
+- Note: persona = 'Security Leader' returns 64 people, the 36 VPs of Information Security plus the 28 CISOs. Free-text titles vary (CISO, Head of InfoSec, Security Lead); a normalized persona field turns them into one value you can filter on. The persona still has to be assigned and kept up to date from titles, usually by enrichment or a mapping rule.
 
 ## Acceptance tests
 | # | Test | Expected | Result |
