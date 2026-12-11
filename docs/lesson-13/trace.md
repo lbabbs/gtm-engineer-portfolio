@@ -41,6 +41,10 @@ Checked by Claude on a local Postgres 16 load of the same seed.sql.
 ## Checkpoint answers
 (my own words)
 
+**Step 1: why drop and reload is fine here but not in a real CRM**
+- Mine: the seed lives in CSVs on my machine, so I can rebuild it right away. In a real CRM, users keep updating and adding information, so the source file no longer matches.
+- Fix: in a real CRM, some data only exists in the CRM (an SDR's call note, an AE's stage change). Dropping and reloading from a file deletes it. An upsert only changes the fields in the file and leaves everything else on the record. Rule: drop and reload only when the file is the complete source and nothing writes to the table after the load.
+
 ## Acceptance tests
 | # | Test | Expected | Result |
 |---|---|---|---|
