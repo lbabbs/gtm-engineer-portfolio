@@ -58,6 +58,10 @@ Checked by Claude on a local Postgres 16 load of the same seed.sql.
 - Mine: the descending sort wouldn't work if the count were stored as a word.
 - Fix: the digits are the same, only the type is text. The sort still runs with no error, but it compares character by character like a dictionary, so '9000' ranks above '15000' (9 beats 1). Silently wrong, which is worse than an error. Real types (integer, timestamptz) make sorting and comparing work.
 
+**Step 5: what the Q6 gap of 3 means (123 rows, 120 unique event IDs)**
+- Mine: 3 event IDs appeared twice. Pass.
+- Note: strictly, the gap means 3 extra rows. That could also be one ID delivered 4 times; here it's 3 IDs twice each (EVT-00049, EVT-00087, EVT-00110). Lesson 14's GROUP BY shows which.
+
 ## Acceptance tests
 | # | Test | Expected | Result |
 |---|---|---|---|
