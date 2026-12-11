@@ -12,8 +12,8 @@ Program v12.3, Module 3. Synthetic data, Salesforce Developer Edition (sandbox-t
 |---|---|---|
 | 1. Developer Edition org | done | Developer Edition, logged in |
 | 2. Object Manager tour | done | Fields & Relationships, Page Layouts, Record Types on Account and Contact |
-| 3. Account fields and picklist values | done (Industry values: confirm) | 6 custom fields; Northstar Account ID is Text(20) External ID, Unique case-insensitive. Screenshots in screenshots/account-fields-*.png |
-| 4. Contact fields | | |
+| 3. Account fields and picklist values | done | 6 custom fields; Northstar Account ID is Text(20) External ID, Unique case-insensitive. Industry values Financial Services, Life Sciences, Consumer Goods added. Screenshots in screenshots/account-fields-*.png |
+| 4. Contact fields | done | Northstar Person ID is Text(20) External ID, Unique case-insensitive; Persona and Consent Status picklists. Screenshots in screenshots/contact-fields-*.png |
 | 5. Prepare import files | done | prepare_import.py wrote 50 accounts, 206 contacts, 3 update-test rows |
 | 6. Import accounts | | |
 | 7. Import contacts | | |
@@ -42,3 +42,7 @@ Program v12.3, Module 3. Synthetic data, Salesforce Developer Edition (sandbox-t
 **Step 3 checkpoint: why Canonical Domain is Unique but not External ID**
 - Mine: "Companies can rebrand their name format, but the external ID will still be the same if that happens."
 - Model: the domain is an attribute that can change (rebrand, acquisition) and one company can have several domains, so it's a poor permanent key. Northstar Account ID never changes, so imports match on it. Unique still stops two accounts from claiming the same canonical domain, which protects inbound matching.
+
+**Step 4 checkpoint: why not match contacts on Email**
+- Mine: "Because people can change their email alias but stay at the same company."
+- Model: email is an attribute, not an identity. It changes at the same company (name change, domain rebrand), arrives in different capitalization (7 variants in the Lesson 11 inbound data), can be mistyped, and can be a shared inbox. Email is how inbound gets matched to a person; the Northstar Person ID is what imports and syncs match on.
