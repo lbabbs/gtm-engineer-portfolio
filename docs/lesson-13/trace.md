@@ -82,6 +82,6 @@ Checked by Claude on a local Postgres 16 load of the same seed.sql.
 | T4 | 3 SOQL queries, each with a purpose line, each matches Expected | 3 of 3 | Pass: S1 Beacon Labs first at 16,035, S2 103, S3 34 |
 | T5 | Explain what each query returns, from memory, for any 3 Claude picks | 3 of 3 | |
 | T6 | Explain why S1 and Q3 disagree, and which system you'd trust for employee count today | answer in trace | |
-| T7 | Explain why inbound_events has no primary key on event_id | answer in trace | |
+| T7 | Explain why inbound_events has no primary key on event_id | answer in trace | Pass: answered in Step 2 (duplicate deliveries; raw table keeps evidence, ledger dedupes) |
 
 ## What broke
