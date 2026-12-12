@@ -66,6 +66,10 @@ Checked by Claude on a local Postgres 16 load of the same seed.sql.
 - Mine: CISO is an abbreviation, so the title doesn't contain the word "security" and ILIKE skips it. Persona would be better for targeting. Pass.
 - Note: persona = 'Security Leader' returns 64 people, the 36 VPs of Information Security plus the 28 CISOs. Free-text titles vary (CISO, Head of InfoSec, Security Lead); a normalized persona field turns them into one value you can filter on. The persona still has to be assigned and kept up to date from titles, usually by enrichment or a mapping rule.
 
+**Step 6: Q8 source, and the email-match bonus**
+- Q8, mine: all 10 are outbound, which is why there's no event ID. Pass. Note: an SDR booked them from outreach, with no form fill behind them. That's expected, not missing data, and in the funnel these count as outbound meetings, not inbound.
+- Bonus, mine: a plain = lookup finds nothing because the capitals don't match exactly; normalize incoming emails with lower(). Pass. Note: add trim() for stray spaces. Keep person_ref raw in inbound_events (the evidence layer) and normalize at match time, or in a separate normalized column. A missed match is the dangerous part: the workflow may create a duplicate contact, or send it to review when it shouldn't.
+
 ## Acceptance tests
 | # | Test | Expected | Result |
 |---|---|---|---|
