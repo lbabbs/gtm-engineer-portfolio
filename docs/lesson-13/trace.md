@@ -15,7 +15,7 @@ Queries: [labs/northstar-sql/queries.sql](../../labs/northstar-sql/queries.sql),
 | 5. COUNT (Q4-Q6) | done | Q4 103, Q5 36, Q6 120 unique / 123 rows. All match Expected |
 | 6. Messy data: duplicates, NULLs, dates (Q7-Q10) | done | Q7 2 identical rows (row_id 44 and 121), Q8 10, Q9 46, Q10 11 with OPP-0006 first, bonus 7. First drafts: Q9 filtered observed_at and used a wrong column name; Q10 used IS NOT and 'Close Won' |
 | 7. SOQL in Web Console (S1-S3) | done | S1: Beacon Labs first at 16,035. Developer Console is gone from the gear menu; Salesforce replaced it with Web Console. S2: COUNT() showed 'No records found' but 'Query complete with 103 records returned'; COUNT(Id) shows expr0 = 103. S3: 34 records, all EMEA |
-| 8. Compare SQL vs Salesforce | | |
+| 8. Compare SQL vs Salesforce | done | Salesforce 16,035 vs Supabase 15,035 for Beacon Labs. Drift from the Lesson 12 update test |
 
 ## Expected results (check yours against these)
 Checked by Claude on a local Postgres 16 load of the same seed.sql.
@@ -73,6 +73,15 @@ Checked by Claude on a local Postgres 16 load of the same seed.sql.
 **Step 7: why S1 and Q3 disagree about Beacon Labs**
 - Mine: the Lesson 12 update test changed Beacon Labs to 16,035 in Salesforce, but nothing sends that change back to the seed file, which still says 15,035. Pass on the why.
 
+**Step 8: which number to trust, and the rule**
+- Mine: trust Salesforce's 16,035 because it's the most recent. Rule: lock down who can edit employee count to a few trusted sources, so every change in Salesforce comes from one of them.
+- Fix: newest isn't the same as correct. 16,035 was a test edit typed by hand, so today I'd trust it only because I know where it came from. The rule is right: one owner per field (usually an enrichment tool for employee count), everyone else read-only. Then data flows one way, from the owner into Salesforce and from Salesforce into the warehouse, so Supabase stops drifting. Lesson 15 writes this down as the ownership contract.
+
+**T5: what does it return (from memory)**
+- Q9 with DESC: mine: shows signals that already expired, different rows. Miss: ORDER BY never changes which rows come back, only their order. Same 46 live signals, latest-expiring (May 2027) at the top. Same filter-vs-sort point as Q3.
+- Q4 with COUNT(DISTINCT account_id): mine: collapses people at the same account into one, so it's how many accounts we can email. Pass. Precisely: accounts with at least one opted-in person; smaller than 103 (45).
+- S3 without WHERE: mine: all 206 contacts with first name, last name, email, account name and region. Pass.
+
 ## Acceptance tests
 | # | Test | Expected | Result |
 |---|---|---|---|
@@ -81,7 +90,7 @@ Checked by Claude on a local Postgres 16 load of the same seed.sql.
 | T3 | 10 SQL queries, each with a purpose line, each matches Expected | 10 of 10 | Pass: 10 of 10, plus the bonus |
 | T4 | 3 SOQL queries, each with a purpose line, each matches Expected | 3 of 3 | Pass: S1 Beacon Labs first at 16,035, S2 103, S3 34 |
 | T5 | Explain what each query returns, from memory, for any 3 Claude picks | 3 of 3 | |
-| T6 | Explain why S1 and Q3 disagree, and which system you'd trust for employee count today | answer in trace | |
+| T6 | Explain why S1 and Q3 disagree, and which system you'd trust for employee count today | answer in trace | Pass with a fix (see Checkpoint answers) |
 | T7 | Explain why inbound_events has no primary key on event_id | answer in trace | Pass: answered in Step 2 (duplicate deliveries; raw table keeps evidence, ledger dedupes) |
 
 ## What broke
