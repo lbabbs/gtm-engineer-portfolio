@@ -1,0 +1,69 @@
+# Lesson 14 trace: SQL joins and a funnel
+
+Program v12.3, Module 3. Synthetic data, seed 11. Supabase Postgres.
+
+Evidence required: funnel query with results, and a drill log.
+- Queries: [labs/northstar-sql/funnel.sql](../../labs/northstar-sql/funnel.sql)
+- Funnel report: [funnel-report.md](funnel-report.md)
+- Drill: [labs/northstar-sql/drills.sql](../../labs/northstar-sql/drills.sql), log in [drill-log.md](../../labs/northstar-sql/drill-log.md)
+
+## Build log
+| Step | Status | Notes |
+|---|---|---|
+| 1. Whiteboard the join keys | | |
+| 2. INNER vs LEFT JOIN (J1-J3) | | |
+| 3. GROUP BY and HAVING (G1-G3) | | |
+| 4. The funnel (F1-F2) | | |
+| 5. Outbound and meetings onward (F3) | | |
+| 6. Funnel report write-up | | |
+| 7. First drill (D01) | | |
+| 8. Explain check | | |
+
+## Expected results (check yours against these)
+Checked by Claude on a local Postgres 16 load of the same seed.sql.
+
+| Query | Expected |
+|---|---|
+| J1 | 23 rows. Only 22 meetings have an event: one appears twice. Find out which and why (Step 2 checkpoint). |
+| J2 | 33 rows, 10 of them with an empty (NULL) event source |
+| J3 | 12 rows, Vector Foods 400000 on top, every meeting status = held |
+| G1 | contact_us 6, demo_request 16, outbound 10 |
+| G2 | 6 rows: contact_us held 4 / no_show 2, demo_request 11 / 5, outbound 5 / 5 |
+| G3 | 7 accounts, each with 2 meetings |
+| F1 | see the funnel table below |
+| F2 | same rows plus rates below. Two rates are empty (NULL), not an error |
+| F3 | contact_us 6 / 4 / 3 / 640000, demo_request 16 / 11 / 7 / 700000, outbound 10 / 5 / 2 / 370000 |
+
+**F1 / F2 funnel (inbound only)**
+
+| source | leads | meetings | opps | lead to meeting % | meeting to opp % |
+|---|---|---|---|---|---|
+| content_download | 55 | 0 | 0 | 0.0 | (empty) |
+| demo_request | 37 | 16 | 7 | 43.2 | 43.8 |
+| webinar | 20 | 0 | 0 | 0.0 | (empty) |
+| contact_us | 8 | 6 | 3 | 75.0 | 50.0 |
+
+Totals: 120 unique leads, 22 meetings, 10 opportunities.
+
+**If you see these instead, here's why:**
+- contact_us 9 leads and 7 meetings: you counted rows, not unique IDs. A duplicate delivery got joined twice.
+- content_download and webinar missing: you used an INNER JOIN, which drops leads with no meeting.
+- Rates of 0, 43, 75 with no decimals, or all 0: integer division. Multiply by 100.0, not 100.
+- outbound missing from F1: correct. It has no inbound event. That's what F3 is for.
+
+## Checkpoint answers
+(Filled in as we go.)
+
+## Acceptance tests
+| # | Test | Pass condition | Result |
+|---|---|---|---|
+| T1 | J1-J3 and G1-G3 written by hand, each with a purpose line, each matches Expected | 6 of 6 | |
+| T2 | F1 matches the funnel table, starting FROM inbound_events | all 4 sources, 120 / 22 / 10 | |
+| T3 | F2 rates match to one decimal, no divide-by-zero error | match | |
+| T4 | F3 matches, including outbound | match | |
+| T5 | Funnel report written: results table plus 3 findings in your words | funnel-report.md filled | |
+| T6 | Drill log started: at least today's drill logged with minutes and result | 1+ row | |
+| T7 | Explain from memory: INNER vs LEFT, why COUNT(DISTINCT) in the funnel, why outbound isn't in F1 | 3 of 3 | |
+
+## What broke
+(Filled in as we go.)

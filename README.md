@@ -7,3 +7,5 @@ Synthetic seed data for the fictional Northstar Cloud Security, generated from a
 Northstar accounts and contacts imported into a Salesforce Developer Edition org with external IDs: field spec and test log in [docs/lesson-12](docs/lesson-12/), import prep in [labs/salesforce-import](labs/salesforce-import/).
 ## SQL (Lesson 13)
 Northstar seed loaded into Supabase with hand-written SQL and SOQL queries: [labs/northstar-sql](labs/northstar-sql/), trace in [docs/lesson-13](docs/lesson-13/).
+## SQL joins and funnel (Lesson 14)
+Inbound funnel by source (leads to meetings to opportunities) written by hand: [labs/northstar-sql/funnel.sql](labs/northstar-sql/funnel.sql), report and trace in [docs/lesson-14](docs/lesson-14/). Daily SQL drill: [drill-log.md](labs/northstar-sql/drill-log.md).

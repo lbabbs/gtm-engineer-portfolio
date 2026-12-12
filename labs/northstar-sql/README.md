@@ -1,4 +1,4 @@
-# Northstar in SQL (Lesson 13)
+# Northstar in SQL (Lessons 13-14)
 
 Synthetic Northstar data (seed 11) loaded into Supabase Postgres, plus the queries I write by hand.
 
@@ -8,6 +8,9 @@ Synthetic Northstar data (seed 11) loaded into Supabase Postgres, plus the queri
 | `seed.sql` | Drops and recreates the 8 Northstar tables, inserts every row, turns on row level security | Generated, never hand-edited |
 | `queries.sql` | 10 SQL queries (+1 bonus), each with a one-line purpose | Me |
 | `queries.soql` | 3 read-only SOQL queries against the Salesforce org | Me |
+| `funnel.sql` | Lesson 14: joins, GROUP BY and the inbound funnel (leads to meetings to opportunities by source) | Me |
+| `drills.sql` | Daily 15-minute drill prompts, each with a check value | Prompts: Claude. Answers: me |
+| `drill-log.md` | One row per drill: date, minutes, result, what tripped me | Me |
 
 ## Load the data
 1. `python3 labs/northstar-sql/build_seed_sql.py` (prints the row counts)
