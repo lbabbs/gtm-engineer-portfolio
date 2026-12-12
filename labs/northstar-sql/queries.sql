@@ -48,21 +48,42 @@ from inbound_events
 
 
 -- Q7 (WHERE on one ID): every row for event EVT-00049.
--- Purpose:
+-- Purpose: Returns all rows with the exact event ID
+Select event_id
+from inbound_events
+Where event_id = 'EVT-00049'
+;
 
 
 -- Q8 (IS NULL): meetings with no inbound event behind them. Show meeting_id, source, booked_by.
--- Purpose:
+-- Purpose: Show meetings that did not come from an inbound event.
+select meeting_id, source, booked_by
+from meetings
+where event_id is NULL
+;
 
 
 -- Q9 (timestamps, ORDER BY): signals still live on 2026-12-10, soonest to expire first.
--- Purpose:
+-- Purpose: Show signals still live on a certain date sorted by expiration date.
+select *
+from signals
+where observed_at = '2026-12-10'
+order by expires desc
+;
+
 
 
 -- Q10 (not equal, ORDER BY): open opportunities (anything but Closed Won), largest amount first.
--- Purpose:
+-- Purpose: Show open opportunities with largest deal size displayed first.
+select *
+from opportunities
+where stage is not 'Close Won'
+order by amount desc
+;
 
 
 -- Bonus (functions): inbound events whose person_ref isn't all lowercase.
--- Purpose:
-
+-- Purpose: Show emails with letter capitalizations
+select person_ref
+from inbound_events
+where 
