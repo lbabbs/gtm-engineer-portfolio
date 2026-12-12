@@ -14,7 +14,7 @@ Queries: [labs/northstar-sql/queries.sql](../../labs/northstar-sql/queries.sql),
 | 4. ORDER BY and LIMIT (Q3) | done | Falcon Media 15,098 first, Summit Bank 15,056 fifth. Matches Expected |
 | 5. COUNT (Q4-Q6) | done | Q4 103, Q5 36, Q6 120 unique / 123 rows. All match Expected |
 | 6. Messy data: duplicates, NULLs, dates (Q7-Q10) | done | Q7 2 identical rows (row_id 44 and 121), Q8 10, Q9 46, Q10 11 with OPP-0006 first, bonus 7. First drafts: Q9 filtered observed_at and used a wrong column name; Q10 used IS NOT and 'Close Won' |
-| 7. SOQL in Developer Console (S1-S3) | | |
+| 7. SOQL in Web Console (S1-S3) | in progress | Developer Console is gone from the gear menu; Salesforce replaced it with Web Console. S2: COUNT() showed 'No records found' but 'Query complete with 103 records returned'; COUNT(Id) shows expr0 = 103. S3: 34 records, all EMEA |
 | 8. Compare SQL vs Salesforce | | |
 
 ## Expected results (check yours against these)

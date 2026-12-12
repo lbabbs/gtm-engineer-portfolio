@@ -3,13 +3,25 @@
 // Field API names are in docs/lesson-12/field-spec.md.
 
 // S1 (ORDER BY, LIMIT): the 5 largest accounts by Employees, with Northstar Account ID.
-// Purpose:
+// Purpose: Shoes top 5 companies based on employee size with Northstar account ID
+
+select name, Northstar_Account_ID__C, NumberOfEmployees
+from account
+Order BY NumberOfEmployees desc
+limit 5
 
 
 // S2 (COUNT): how many contacts are opted in (Consent_Status__c).
-// Purpose:
+// Purpose: Shows contacts opted in
+
+select count() 
+From contact
+where Consent_Status__c = 'opted_in'
 
 
 // S3 (parent field): contacts at EMEA accounts, with first name, last name, email and the account's name.
-// Purpose:
+// Purpose: Shows all contacts at accounts located in EMEA
 
+select FirstName, LastName, Email, Account.name, Account.Region__C
+from contact
+where Account.Region__c = 'EMEA'
