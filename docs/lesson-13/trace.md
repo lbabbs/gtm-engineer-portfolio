@@ -82,6 +82,8 @@ Checked by Claude on a local Postgres 16 load of the same seed.sql.
 - Q4 with COUNT(DISTINCT account_id): mine: collapses people at the same account into one, so it's how many accounts we can email. Pass. Precisely: accounts with at least one opted-in person; smaller than 103 (45).
 - S3 without WHERE: mine: all 206 contacts with first name, last name, email, account name and region. Pass.
 
+- Retry, Q3 with ASC: mine: the 5 smallest accounts instead, so different data. Pass. Why: LIMIT runs after the sort, so the sort decides which 5 survive (Meridian Media 154 first). Q9 has no LIMIT, so flipping it only reorders the same 46 rows.
+
 ## Acceptance tests
 | # | Test | Expected | Result |
 |---|---|---|---|
@@ -89,8 +91,14 @@ Checked by Claude on a local Postgres 16 load of the same seed.sql.
 | T2 | Re-running seed.sql gives the same counts | same | Pass: second run, same 8 counts |
 | T3 | 10 SQL queries, each with a purpose line, each matches Expected | 10 of 10 | Pass: 10 of 10, plus the bonus |
 | T4 | 3 SOQL queries, each with a purpose line, each matches Expected | 3 of 3 | Pass: S1 Beacon Labs first at 16,035, S2 103, S3 34 |
-| T5 | Explain what each query returns, from memory, for any 3 Claude picks | 3 of 3 | |
+| T5 | Explain what each query returns, from memory, for any 3 Claude picks | 3 of 3 | Pass on retry: Q4 distinct and S3 first try; Q9 DESC missed, Q3 ASC retry correct |
 | T6 | Explain why S1 and Q3 disagree, and which system you'd trust for employee count today | answer in trace | Pass with a fix (see Checkpoint answers) |
 | T7 | Explain why inbound_events has no primary key on event_id | answer in trace | Pass: answered in Step 2 (duplicate deliveries; raw table keeps evidence, ledger dedupes) |
 
 ## What broke
+- Developer Console no longer in the gear menu: Salesforce replaced it with Web Console. Ran SOQL there with Execute SOQL Query.
+- SOQL COUNT() shows 'No records found' in Web Console, but the log line says 103 records returned. COUNT(Id) shows expr0 = 103.
+- Q9 first draft filtered on observed_at and used a column that doesn't exist (expires); Q10 used IS NOT and 'Close Won'. Fixed to expires_at >= and <> 'Closed Won'.
+- Mixed up filtering and sorting twice (Q3 purpose line, Q9 DESC in T5). Rule: WHERE picks rows, ORDER BY orders them, LIMIT cuts after sorting.
+- Copilot inline suggestions were autofilling queries; turned off for SQL.
+- git lock files left by commits until file deletion was enabled for the repo folder in the linked shell.
