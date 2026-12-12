@@ -49,7 +49,7 @@ from inbound_events
 
 -- Q7 (WHERE on one ID): every row for event EVT-00049.
 -- Purpose: Returns all rows with the exact event ID
-Select event_id
+Select *
 from inbound_events
 Where event_id = 'EVT-00049'
 ;
@@ -67,8 +67,8 @@ where event_id is NULL
 -- Purpose: Show signals still live on a certain date sorted by expiration date.
 select *
 from signals
-where observed_at = '2026-12-10'
-order by expires desc
+where expires_at >= '2026-12-10'
+order by expires_at asc
 ;
 
 
@@ -77,7 +77,7 @@ order by expires desc
 -- Purpose: Show open opportunities with largest deal size displayed first.
 select *
 from opportunities
-where stage is not 'Close Won'
+where stage <> 'Closed Won'
 order by amount desc
 ;
 
@@ -86,4 +86,5 @@ order by amount desc
 -- Purpose: Show emails with letter capitalizations
 select person_ref
 from inbound_events
-where 
+where person_ref <> lower(person_ref)
+;

@@ -13,7 +13,7 @@ Queries: [labs/northstar-sql/queries.sql](../../labs/northstar-sql/queries.sql),
 | 3. SELECT and WHERE (Q1-Q2) | done | Q1 50 rows, Q2 Beacon Labs and Ridge Insurance. Both match Expected |
 | 4. ORDER BY and LIMIT (Q3) | done | Falcon Media 15,098 first, Summit Bank 15,056 fifth. Matches Expected |
 | 5. COUNT (Q4-Q6) | done | Q4 103, Q5 36, Q6 120 unique / 123 rows. All match Expected |
-| 6. Messy data: duplicates, NULLs, dates (Q7-Q10) | | |
+| 6. Messy data: duplicates, NULLs, dates (Q7-Q10) | done | Q7 2 identical rows (row_id 44 and 121), Q8 10, Q9 46, Q10 11 with OPP-0006 first, bonus 7. First drafts: Q9 filtered observed_at and used a wrong column name; Q10 used IS NOT and 'Close Won' |
 | 7. SOQL in Developer Console (S1-S3) | | |
 | 8. Compare SQL vs Salesforce | | |
 
@@ -71,7 +71,7 @@ Checked by Claude on a local Postgres 16 load of the same seed.sql.
 |---|---|---|---|
 | T1 | Seed loaded, row counts match | 8 counts above | Pass: 10, 50, 69, 206, 123, 32, 83, 12 |
 | T2 | Re-running seed.sql gives the same counts | same | Pass: second run, same 8 counts |
-| T3 | 10 SQL queries, each with a purpose line, each matches Expected | 10 of 10 | |
+| T3 | 10 SQL queries, each with a purpose line, each matches Expected | 10 of 10 | Pass: 10 of 10, plus the bonus |
 | T4 | 3 SOQL queries, each with a purpose line, each matches Expected | 3 of 3 | |
 | T5 | Explain what each query returns, from memory, for any 3 Claude picks | 3 of 3 | |
 | T6 | Explain why S1 and Q3 disagree, and which system you'd trust for employee count today | answer in trace | |
