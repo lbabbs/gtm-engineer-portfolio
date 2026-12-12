@@ -14,7 +14,7 @@ Queries: [labs/northstar-sql/queries.sql](../../labs/northstar-sql/queries.sql),
 | 4. ORDER BY and LIMIT (Q3) | done | Falcon Media 15,098 first, Summit Bank 15,056 fifth. Matches Expected |
 | 5. COUNT (Q4-Q6) | done | Q4 103, Q5 36, Q6 120 unique / 123 rows. All match Expected |
 | 6. Messy data: duplicates, NULLs, dates (Q7-Q10) | done | Q7 2 identical rows (row_id 44 and 121), Q8 10, Q9 46, Q10 11 with OPP-0006 first, bonus 7. First drafts: Q9 filtered observed_at and used a wrong column name; Q10 used IS NOT and 'Close Won' |
-| 7. SOQL in Web Console (S1-S3) | in progress | Developer Console is gone from the gear menu; Salesforce replaced it with Web Console. S2: COUNT() showed 'No records found' but 'Query complete with 103 records returned'; COUNT(Id) shows expr0 = 103. S3: 34 records, all EMEA |
+| 7. SOQL in Web Console (S1-S3) | done | S1: Beacon Labs first at 16,035. Developer Console is gone from the gear menu; Salesforce replaced it with Web Console. S2: COUNT() showed 'No records found' but 'Query complete with 103 records returned'; COUNT(Id) shows expr0 = 103. S3: 34 records, all EMEA |
 | 8. Compare SQL vs Salesforce | | |
 
 ## Expected results (check yours against these)
@@ -70,13 +70,16 @@ Checked by Claude on a local Postgres 16 load of the same seed.sql.
 - Q8, mine: all 10 are outbound, which is why there's no event ID. Pass. Note: an SDR booked them from outreach, with no form fill behind them. That's expected, not missing data, and in the funnel these count as outbound meetings, not inbound.
 - Bonus, mine: a plain = lookup finds nothing because the capitals don't match exactly; normalize incoming emails with lower(). Pass. Note: add trim() for stray spaces. Keep person_ref raw in inbound_events (the evidence layer) and normalize at match time, or in a separate normalized column. A missed match is the dangerous part: the workflow may create a duplicate contact, or send it to review when it shouldn't.
 
+**Step 7: why S1 and Q3 disagree about Beacon Labs**
+- Mine: the Lesson 12 update test changed Beacon Labs to 16,035 in Salesforce, but nothing sends that change back to the seed file, which still says 15,035. Pass on the why.
+
 ## Acceptance tests
 | # | Test | Expected | Result |
 |---|---|---|---|
 | T1 | Seed loaded, row counts match | 8 counts above | Pass: 10, 50, 69, 206, 123, 32, 83, 12 |
 | T2 | Re-running seed.sql gives the same counts | same | Pass: second run, same 8 counts |
 | T3 | 10 SQL queries, each with a purpose line, each matches Expected | 10 of 10 | Pass: 10 of 10, plus the bonus |
-| T4 | 3 SOQL queries, each with a purpose line, each matches Expected | 3 of 3 | |
+| T4 | 3 SOQL queries, each with a purpose line, each matches Expected | 3 of 3 | Pass: S1 Beacon Labs first at 16,035, S2 103, S3 34 |
 | T5 | Explain what each query returns, from memory, for any 3 Claude picks | 3 of 3 | |
 | T6 | Explain why S1 and Q3 disagree, and which system you'd trust for employee count today | answer in trace | |
 | T7 | Explain why inbound_events has no primary key on event_id | answer in trace | |

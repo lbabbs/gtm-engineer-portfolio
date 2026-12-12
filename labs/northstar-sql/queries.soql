@@ -1,9 +1,9 @@
 // Lesson 13: read-only SOQL on the Northstar org (Salesforce Developer Edition). Synthetic data.
-// Written by hand by Lukas. Run in Developer Console > Query Editor. SOQL only reads.
+// Written by hand by Lukas. Run in Web Console > Query Editor. SOQL only reads.
 // Field API names are in docs/lesson-12/field-spec.md.
 
 // S1 (ORDER BY, LIMIT): the 5 largest accounts by Employees, with Northstar Account ID.
-// Purpose: Shoes top 5 companies based on employee size with Northstar account ID
+// Purpose: Shows top 5 companies based on employee size with Northstar account ID
 
 select name, Northstar_Account_ID__C, NumberOfEmployees
 from account
@@ -14,7 +14,7 @@ limit 5
 // S2 (COUNT): how many contacts are opted in (Consent_Status__c).
 // Purpose: Shows contacts opted in
 
-select count() 
+select count(Id) 
 From contact
 where Consent_Status__c = 'opted_in'
 
