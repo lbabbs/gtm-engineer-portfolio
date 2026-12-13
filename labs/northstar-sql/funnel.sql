@@ -65,10 +65,35 @@ having count(*) > 1
 --    Start FROM inbound_events. Every inbound source must show, even ones with zero meetings.
 -- Purpose:
 
+select i.source, count(distinct i.event_id) as leads, count(distinct m.meeting_id) as meetings, count(distinct o.opp_id) as opps
+from inbound_events i 
+left join meetings m on m.event_id = i.event_id
+left join opportunities o on o.source_meeting_id = m.meeting_id
+group by i.source
+order by count(distinct i.event_id) desc
+;
+
+
+
 
 -- F2 (funnel with rates): F1 plus lead-to-meeting % and meeting-to-opportunity %, one decimal.
 -- Purpose:
 
+select
+  i.source,
+  count(distinct i.event_id) as leads,
+  count(distinct m.meeting_id) as meetings,
+  count(distinct o.opp_id) as opps
+  round(count(distinct m.meeting_id)/count(distinct i.event_id)) x 100.0 as Lead to meeting %
+  nullif(round(count(distinct o.opp_id)/count(distinct m.meeting_id)),0) x 100.0 as Meeting to opp %
+from
+  inbound_events i
+  left join meetings m on m.event_id = i.event_id
+  left join opportunities o on o.source_meeting_id = m.meeting_id
+group by
+  i.source
+order by
+  count(distinct i.event_id) desc;
 
 -- F3 (meetings onward, all sources): meetings, held meetings, opportunities and pipeline $ per source,
 --    including outbound.
