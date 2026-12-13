@@ -63,29 +63,29 @@ having count(*) > 1
 
 -- F1 (the funnel): for each inbound source, unique leads, meetings and opportunities.
 --    Start FROM inbound_events. Every inbound source must show, even ones with zero meetings.
--- Purpose:
+-- Purpose: full funnel break down showing the conversion rate from leads > meetings > opps broken down by source type.
 
 select i.source, count(distinct i.event_id) as leads, count(distinct m.meeting_id) as meetings, count(distinct o.opp_id) as opps
 from inbound_events i 
 left join meetings m on m.event_id = i.event_id
 left join opportunities o on o.source_meeting_id = m.meeting_id
 group by i.source
-order by count(distinct i.event_id) desc
+order by leads desc
 ;
 
 
 
 
 -- F2 (funnel with rates): F1 plus lead-to-meeting % and meeting-to-opportunity %, one decimal.
--- Purpose:
+-- Purpose:full funnel break down showing the conversion rate from leads > meetings > opps broken down by source type. Plus the conversion rate percentages.
 
 select
   i.source,
   count(distinct i.event_id) as leads,
   count(distinct m.meeting_id) as meetings,
-  count(distinct o.opp_id) as opps
-  round(count(distinct m.meeting_id)/count(distinct i.event_id)) x 100.0 as Lead to meeting %
-  nullif(round(count(distinct o.opp_id)/count(distinct m.meeting_id)),0) x 100.0 as Meeting to opp %
+  count(distinct o.opp_id) as opps,
+  round(100.0 * count(distinct m.meeting_id)/count(distinct i.event_id),1) as "Lead to meeting %",
+  round(100.0 * count(distinct o.opp_id)/nullif(count(distinct m.meeting_id),0),1) as "Meeting to opp %"
 from
   inbound_events i
   left join meetings m on m.event_id = i.event_id
