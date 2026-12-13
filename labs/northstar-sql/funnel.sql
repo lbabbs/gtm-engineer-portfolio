@@ -63,7 +63,7 @@ having count(*) > 1
 
 -- F1 (the funnel): for each inbound source, unique leads, meetings and opportunities.
 --    Start FROM inbound_events. Every inbound source must show, even ones with zero meetings.
--- Purpose: full funnel break down showing the conversion rate from leads > meetings > opps broken down by source type.
+-- Purpose: Full funnel break down showing the amount of unique leads > meetings > opps for each inbound source.
 
 select i.source, count(distinct i.event_id) as leads, count(distinct m.meeting_id) as meetings, count(distinct o.opp_id) as opps
 from inbound_events i 
@@ -77,7 +77,7 @@ order by leads desc
 
 
 -- F2 (funnel with rates): F1 plus lead-to-meeting % and meeting-to-opportunity %, one decimal.
--- Purpose:full funnel break down showing the conversion rate from leads > meetings > opps broken down by source type. Plus the conversion rate percentages.
+-- Purpose: Full funnel break down showing the amount of unique leads > meetings > opps for each inbound source. Plus the conversion rate percentages.
 
 select
   i.source,
