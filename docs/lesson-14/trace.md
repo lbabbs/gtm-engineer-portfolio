@@ -13,7 +13,7 @@ Evidence required: funnel query with results, and a drill log.
 | 1. Whiteboard the join keys | Done | Both links correct: `inbound_events.event_id = meetings.event_id`, `meetings.meeting_id = opportunities.source_meeting_id`. Sketch: [join-keys-sketch.jpg](join-keys-sketch.jpg), clean diagram: [join-keys.md](join-keys.md) |
 | 2. INNER vs LEFT JOIN (J1-J3) | Done | J1 23 rows, J2 33 rows / 10 NULL, J3 12 rows. Fixed J1 purpose line; J3 now joins accounts on `o.account_id` (account comes from the table that owns it). |
 | 3. GROUP BY and HAVING (G1-G3) | Done | G1 6/16/10, G2 6 groups sorted by source and status, G3 7 accounts x 2. Purpose lines added. Checkpoint passed. |
-| 4. The funnel (F1-F2) | F1 and F2 pass, checkpoint pending | F1 exact match. F2 rates match: 43.2/43.8, 75.0/50.0, 0.0/empty x2. First F2 draft had 6 errors (commas, `x` for multiply, unquoted alias, ROUND without decimals, 100.0 after integer division, NULLIF around the result); all fixed. NULLIF only needed on meetings, since leads can't be 0 for a source that has a row. F1 purpose line to reword (says rates; F1 is counts). |
+| 4. The funnel (F1-F2) | F1 and F2 pass, checkpoint answered with help | F1 exact match. F2 rates match: 43.2/43.8, 75.0/50.0, 0.0/empty x2. First F2 draft had 6 errors (commas, `x` for multiply, unquoted alias, ROUND without decimals, 100.0 after integer division, NULLIF around the result); all fixed. NULLIF only needed on meetings, since leads can't be 0 for a source that has a row. F1 purpose line to reword (says rates; F1 is counts). |
 | 5. Outbound and meetings onward (F3) | | |
 | 6. Funnel report write-up | | |
 | 7. First drill (D01) | | |
@@ -63,6 +63,10 @@ Totals: 120 unique leads, 22 meetings, 10 opportunities.
 
 **Step 3**
 - G3 checkpoint, why not `WHERE COUNT(*) > 1`: "WHERE comes before GROUP BY, so the rows aren't grouped yet; HAVING looks at the data after grouping." Correct. Add-on: WHERE filters individual rows going into the groups (e.g. only held meetings); HAVING filters the groups. Run order: FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY.
+
+**Step 4**
+- F2 checkpoint, why meeting-to-opp % is empty for content_download and webinar: didn't know. Answer: not a bug. Meetings = 0, NULLIF turns that 0 into NULL, and any math with NULL is NULL, so the cell is empty. Empty is more honest than 0.0%: 0.0% claims meetings happened and none converted; empty means there were no meetings to convert, so the problem is earlier in the funnel.
+- Without NULLIF: Postgres stops with `ERROR: division by zero` and returns no rows for any source, not just the bad one.
 
 ## Acceptance tests
 | # | Test | Pass condition | Result |
