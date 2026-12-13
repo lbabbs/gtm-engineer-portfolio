@@ -34,7 +34,7 @@ order by o.amount desc
 ;
 
 -- G1 (GROUP BY): how many meetings each source produced.
--- Purpose:
+-- Purpose: Shows the numnber of meetings each source produced.
 
 select count(*), source
 from meetings m
@@ -42,22 +42,24 @@ group by source
 ;
 
 -- G2 (GROUP BY two columns): meetings by source and status (held / no_show).
--- Purpose:
+-- Purpose: Shows how many meetings each source booked split between their status.
 
 select count(*), source, status
 from meetings 
 group by source, status
+order by source, status
 ;
 
 
 -- G3 (HAVING): account names with more than one meeting.
--- Purpose:
+-- Purpose: Shows the accounts with more than 1 meeting.
 
 select a.name,count(*) 
 from accounts a
 join meetings m on m.account_id = a.account_id
 group by a.name 
 having count(*) > 1
+;
 
 -- F1 (the funnel): for each inbound source, unique leads, meetings and opportunities.
 --    Start FROM inbound_events. Every inbound source must show, even ones with zero meetings.

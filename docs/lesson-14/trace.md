@@ -12,7 +12,7 @@ Evidence required: funnel query with results, and a drill log.
 |---|---|---|
 | 1. Whiteboard the join keys | Done | Both links correct: `inbound_events.event_id = meetings.event_id`, `meetings.meeting_id = opportunities.source_meeting_id`. Sketch: [join-keys-sketch.jpg](join-keys-sketch.jpg), clean diagram: [join-keys.md](join-keys.md) |
 | 2. INNER vs LEFT JOIN (J1-J3) | Done | J1 23 rows, J2 33 rows / 10 NULL, J3 12 rows. Fixed J1 purpose line; J3 now joins accounts on `o.account_id` (account comes from the table that owns it). |
-| 3. GROUP BY and HAVING (G1-G3) | Results match, cleanup pending | G1 6/16/10, G2 6 groups, G3 7 accounts x 2. To do: purpose lines on all three, ORDER BY on G2, semicolon on G3, checkpoint passed. |
+| 3. GROUP BY and HAVING (G1-G3) | Done | G1 6/16/10, G2 6 groups sorted by source and status, G3 7 accounts x 2. Purpose lines added. Checkpoint passed. |
 | 4. The funnel (F1-F2) | | |
 | 5. Outbound and meetings onward (F3) | | |
 | 6. Funnel report write-up | | |
