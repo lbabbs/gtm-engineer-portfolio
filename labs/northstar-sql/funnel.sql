@@ -7,7 +7,7 @@
 
 -- J1 (INNER JOIN): every meeting next to the inbound event behind it.
 --    Show meeting_id, event_id, the event's source, occurred_at and booked_at.
--- Purpose: Joins meetings and inbound events tabnle so that we can see the inbound events associated with all of the meetings in the table.
+-- Purpose: Joins meetings and inbound events tabnle so that we can see the inbound events associated and shows only the meetings that have an associated event_id.
 
 select m.meeting_id, m.event_id, m.booked_at, e.occurred_at, e.source
 from meetings m 
@@ -29,7 +29,7 @@ left join inbound_events e on e.event_id = m.event_id
 select a.name, o.stage, o.amount, m.status
 from opportunities o
 left join meetings m on m.meeting_id = o.source_meeting_id
-join accounts a on a.account_id = m.account_id
+join accounts a on a.account_id = o.account_id
 order by o.amount desc
 ;
 

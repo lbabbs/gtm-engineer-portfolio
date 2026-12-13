@@ -11,7 +11,7 @@ Evidence required: funnel query with results, and a drill log.
 | Step | Status | Notes |
 |---|---|---|
 | 1. Whiteboard the join keys | Done | Both links correct: `inbound_events.event_id = meetings.event_id`, `meetings.meeting_id = opportunities.source_meeting_id`. Sketch: [join-keys-sketch.jpg](join-keys-sketch.jpg), clean diagram: [join-keys.md](join-keys.md) |
-| 2. INNER vs LEFT JOIN (J1-J3) | Results match, fixes pending | J1 23 rows (purpose line overclaims 'all meetings'), J2 33 rows / 10 NULL, J3 12 rows. J3 joins accounts through the meeting after a LEFT JOIN; switch to `o.account_id`. J1 checkpoint pending. |
+| 2. INNER vs LEFT JOIN (J1-J3) | Done | J1 23 rows, J2 33 rows / 10 NULL, J3 12 rows. Fixed J1 purpose line; J3 now joins accounts on `o.account_id` (account comes from the table that owns it). |
 | 3. GROUP BY and HAVING (G1-G3) | | |
 | 4. The funnel (F1-F2) | | |
 | 5. Outbound and meetings onward (F3) | | |
@@ -57,6 +57,9 @@ Totals: 120 unique leads, 22 meetings, 10 opportunities.
 - Q2, outbound meeting: `meetings` (I said this), plus `opportunities` if it converted (2 of 10 did). Never `inbound_events`. Mostly correct.
 - Q3, what a query `FROM inbound_events` can see: didn't know. Answer: it sees the content download but never the outbound meeting. FROM decides which rows exist in the result. A JOIN only attaches rows that match a row already there, and the outbound meeting's empty `event_id` matches nothing. That's why F3 starts `FROM meetings`.
 - Follow-up, can `FROM meetings` see the content download with no meeting: no. Correct.
+
+**Step 2**
+- J1 checkpoint, why 23 rows for 22 meetings: "when the right table has two matching rows the left row appears twice." Rule correct. Specifics: MTG-0021 links to EVT-00087, which is in `inbound_events` twice (webhook redelivery), so the join emits MTG-0021 twice. Counting rows would show contact_us 7 meetings instead of 6; `COUNT(DISTINCT m.meeting_id)` fixes it.
 
 ## Acceptance tests
 | # | Test | Pass condition | Result |
