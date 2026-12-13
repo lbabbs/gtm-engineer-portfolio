@@ -56,6 +56,7 @@ Totals: 120 unique leads, 22 meetings, 10 opportunities.
 - Q1, content download with no meeting: only `inbound_events`. Correct.
 - Q2, outbound meeting: `meetings` (I said this), plus `opportunities` if it converted (2 of 10 did). Never `inbound_events`. Mostly correct.
 - Q3, what a query `FROM inbound_events` can see: didn't know. Answer: it sees the content download but never the outbound meeting. FROM decides which rows exist in the result. A JOIN only attaches rows that match a row already there, and the outbound meeting's empty `event_id` matches nothing. That's why F3 starts `FROM meetings`.
+- Follow-up, can `FROM meetings` see the content download with no meeting: no. Correct.
 
 ## Acceptance tests
 | # | Test | Pass condition | Result |
