@@ -11,7 +11,7 @@ Evidence required: funnel query with results, and a drill log.
 | Step | Status | Notes |
 |---|---|---|
 | 1. Whiteboard the join keys | Done | Both links correct: `inbound_events.event_id = meetings.event_id`, `meetings.meeting_id = opportunities.source_meeting_id`. Sketch: [join-keys-sketch.jpg](join-keys-sketch.jpg), clean diagram: [join-keys.md](join-keys.md) |
-| 2. INNER vs LEFT JOIN (J1-J3) | | |
+| 2. INNER vs LEFT JOIN (J1-J3) | Results match, fixes pending | J1 23 rows (purpose line overclaims 'all meetings'), J2 33 rows / 10 NULL, J3 12 rows. J3 joins accounts through the meeting after a LEFT JOIN; switch to `o.account_id`. J1 checkpoint pending. |
 | 3. GROUP BY and HAVING (G1-G3) | | |
 | 4. The funnel (F1-F2) | | |
 | 5. Outbound and meetings onward (F3) | | |

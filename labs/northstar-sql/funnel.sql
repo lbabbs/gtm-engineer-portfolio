@@ -7,17 +7,31 @@
 
 -- J1 (INNER JOIN): every meeting next to the inbound event behind it.
 --    Show meeting_id, event_id, the event's source, occurred_at and booked_at.
--- Purpose:
+-- Purpose: Joins meetings and inbound events tabnle so that we can see the inbound events associated with all of the meetings in the table.
 
+select m.meeting_id, m.event_id, m.booked_at, e.occurred_at, e.source
+from meetings m 
+join inbound_events e on e.event_id = m.event_id
+;
 
 -- J2 (LEFT JOIN): every meeting, with its event's source if it has one. Same columns as J1.
--- Purpose:
+-- Purpose: Same as above but it shows the rows in the meetings table that does not have an associated event id, AKA the meetings were sourced from Outbound.
 
+select m.meeting_id, m.event_id, m.booked_at, e.occurred_at, e.source
+from meetings m
+left join inbound_events e on e.event_id = m.event_id
+;
 
 -- J3 (3 tables): every opportunity with its account name, stage, amount and the status of the meeting it came from.
 --    Largest amount first.
--- Purpose:
+-- Purpose: Pulls in all opportunities along with the account name, stage, amount, and status of meetings, sorted by largest opp amount.
 
+select a.name, o.stage, o.amount, m.status
+from opportunities o
+left join meetings m on m.meeting_id = o.source_meeting_id
+join accounts a on a.account_id = m.account_id
+order by o.amount desc
+;
 
 -- G1 (GROUP BY): how many meetings each source produced.
 -- Purpose:
