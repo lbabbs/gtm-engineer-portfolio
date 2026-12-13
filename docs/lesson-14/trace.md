@@ -10,7 +10,7 @@ Evidence required: funnel query with results, and a drill log.
 ## Build log
 | Step | Status | Notes |
 |---|---|---|
-| 1. Whiteboard the join keys | | |
+| 1. Whiteboard the join keys | Drawing done, checkpoint pending | Both links correct: `inbound_events.event_id = meetings.event_id`, `meetings.meeting_id = opportunities.source_meeting_id`. Sketch: [join-keys-sketch.jpg](join-keys-sketch.jpg) |
 | 2. INNER vs LEFT JOIN (J1-J3) | | |
 | 3. GROUP BY and HAVING (G1-G3) | | |
 | 4. The funnel (F1-F2) | | |
