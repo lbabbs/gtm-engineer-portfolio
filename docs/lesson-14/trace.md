@@ -10,7 +10,7 @@ Evidence required: funnel query with results, and a drill log.
 ## Build log
 | Step | Status | Notes |
 |---|---|---|
-| 1. Whiteboard the join keys | Drawing done, checkpoint pending | Both links correct: `inbound_events.event_id = meetings.event_id`, `meetings.meeting_id = opportunities.source_meeting_id`. Sketch: [join-keys-sketch.jpg](join-keys-sketch.jpg), clean diagram: [join-keys.md](join-keys.md) |
+| 1. Whiteboard the join keys | Done | Both links correct: `inbound_events.event_id = meetings.event_id`, `meetings.meeting_id = opportunities.source_meeting_id`. Sketch: [join-keys-sketch.jpg](join-keys-sketch.jpg), clean diagram: [join-keys.md](join-keys.md) |
 | 2. INNER vs LEFT JOIN (J1-J3) | | |
 | 3. GROUP BY and HAVING (G1-G3) | | |
 | 4. The funnel (F1-F2) | | |
@@ -52,7 +52,10 @@ Totals: 120 unique leads, 22 meetings, 10 opportunities.
 - outbound missing from F1: correct. It has no inbound event. That's what F3 is for.
 
 ## Checkpoint answers
-(Filled in as we go.)
+**Step 1**
+- Q1, content download with no meeting: only `inbound_events`. Correct.
+- Q2, outbound meeting: `meetings` (I said this), plus `opportunities` if it converted (2 of 10 did). Never `inbound_events`. Mostly correct.
+- Q3, what a query `FROM inbound_events` can see: didn't know. Answer: it sees the content download but never the outbound meeting. FROM decides which rows exist in the result. A JOIN only attaches rows that match a row already there, and the outbound meeting's empty `event_id` matches nothing. That's why F3 starts `FROM meetings`.
 
 ## Acceptance tests
 | # | Test | Pass condition | Result |
