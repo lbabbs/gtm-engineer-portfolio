@@ -1,0 +1,5 @@
+account_id,name,canonical_domain,industry,employee_count,size_band,region,owner_id,sdr_id
+ACC-0002,Crescent Retail,crescentretail.example,Retail,240,Mid-Market,APAC,USR-08,USR-05
+ACC-0004,Ridge Systems,ridgesystems.example,Technology,1850,Mid-Market,AMER-West,USR-07,USR-01
+ACC-0051,Quarry Logistics,quarrylogistics.example,Transportation,3200,Enterprise,AMER-West,USR-06,USR-01
+ACC-0051,Quarry Logistics,quarrylogistics.example,Transportation,3200,Enterprise,AMER-West,USR-06,USR-01
