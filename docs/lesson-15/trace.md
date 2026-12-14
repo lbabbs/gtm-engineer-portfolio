@@ -12,7 +12,7 @@ Evidence required: field ownership one-pager, a working Flow, and a re-import th
 |---|---|---|
 | 1. Source of truth, explained | Done | Q1 pass with a fix, Q2 pass, Q3 pass on retry (lookups store the record ID, not the name) |
 | 2. Ownership contract | Done, Size Band Why pending | Three drafts. Fixed: Employees to Always, Type to Never, Region to Always (company data, matches its Why), Name Why no longer creates a new account on rename, conflict rule and never-does lines added, process step moved to change process. Claude fixed typos, swapped Industry columns and one owner name per system. Agreed rules match the expected results: Employees Always, Owner/SDR create only, Size Band and Type never written |
-| 3. Flow: Size Band from Employees | | |
+| 3. Flow: Size Band from Employees | Test passed, checkpoint pending | Before-save (Fast Field Updates) record-triggered Flow on Account, created or updated, entry formula `OR(ISNEW(), ISCHANGED({!$Record.NumberOfEmployees}))`. Decision Is Enterprise? (Employees >= 2000) to Assignment Size Band = Enterprise, default Mid-Market. Active, V1. ACC-0002 test: 2,500 set Enterprise, 240 set Mid-Market (self-checked). Screenshot: screenshots/flow-active-canvas.png |
 | 4. Connect n8n to Salesforce | | |
 | 5. Dry run on the seed | | |
 | 6. Live run, then re-run | | |
@@ -48,7 +48,7 @@ Assumes the contract makes Employees a source-owned field and Owner/SDR create o
 | # | Test | Pass condition | Result |
 |---|---|---|---|
 | T1 | Ownership contract | One page. Every field has an owner, a write rule and a reason. Owner, lifecycle and enrichment fields covered. Conflict rule written. | |
-| T2 | Flow | Active. ACC-0002 Employees 240 to 2,500 sets Enterprise; back to 240 sets Mid-Market. | |
+| T2 | Flow | Active. ACC-0002 Employees 240 to 2,500 sets Enterprise; back to 240 sets Mid-Market. | Pass (self-checked, screenshots/flow-active-canvas.png) |
 | T3 | Dry run writes nothing | R1 and R4 counts match; account count and latest LastModifiedDate unchanged after each. | |
 | T4 | No duplicates on re-import | R3 and R6 write nothing; counts stay 50 and 51. ACC-0051 exists once. | |
 | T5 | Flow and n8n together | ACC-0004 and ACC-0051 get Size Band from the Flow. | |
