@@ -17,7 +17,7 @@ Evidence required: funnel query with results, and a drill log.
 | 5. Outbound and meetings onward (F3) | Done | 16/11/7/700000, 6/4/3/640000, 10/5/2/370000. Purpose line fixed. DISTINCT on opps and held (`count(distinct *)` first, which Postgres rejects; fixed to `count(distinct m.meeting_id)`). Checkpoint passed. |
 | 6. Funnel report write-up | Done | 3 findings with numbers (content download volume with zero meetings, contact_us rates on 8 leads, outbound only visible in F3), 3 limits (stage not closed, sample size, no cost data). Claude fixed typos and the template line. |
 | 7. First drill (D01) | Done | 6 minutes. First run sorted by persona name (top row matched by luck, last two rows swapped); fixed to sort by count. Logged in drill-log.md. |
-| 8. Explain check | Q1 and Q3 pass, Q2 retry pending | Q1 pass with a fix (a join matches rows, not columns, and isn't one-to-one). Q2 didn't know. Q3 pass. |
+| 8. Explain check | Done | Q1 pass with a fix, Q2 pass on retry, Q3 pass. |
 
 ## Expected results (check yours against these)
 Checked by Claude on a local Postgres 16 load of the same seed.sql.
@@ -74,19 +74,30 @@ Totals: 120 unique leads, 22 meetings, 10 opportunities.
 
 **Step 8 (explain check, from memory)**
 - Q1 INNER vs LEFT: pass with a fix. LEFT keeps every row from the first table; used LEFT on both funnel joins so unmatched events and meetings stay. Fix: a join matches rows on equal key values, not columns, and it isn't one-to-one (one row can match several, which is fan-out).
-- Q2 why COUNT(DISTINCT): didn't know. Answer: EVT-00087 is in inbound_events twice, so MTG-0021 joins twice; COUNT(*) would give contact_us 9 leads and 7 meetings instead of 8 and 6. COUNT(DISTINCT id) counts each lead, meeting and opp once. Retry pending.
+- Q2 why COUNT(DISTINCT): didn't know. Answer: EVT-00087 is in inbound_events twice, so MTG-0021 joins twice; COUNT(*) would give contact_us 9 leads and 7 meetings instead of 8 and 6. COUNT(DISTINCT id) counts each lead, meeting and opp once. Retry: "the funnel is right at 8; duplicate records like the event ID get multiplied by joins (fan-out), so COUNT(DISTINCT) counts each once." Pass on retry. Precision: DISTINCT doesn't remove rows, it counts each unique ID once; the 9th lead comes from the duplicate in inbound_events itself, and the join turns 6 meetings into 7.
 - Q3 outbound: pass. F1/F2 start FROM inbound_events; outbound meetings have no event_id so they never join in; F3 starts FROM meetings.
 
 ## Acceptance tests
 | # | Test | Pass condition | Result |
 |---|---|---|---|
-| T1 | J1-J3 and G1-G3 written by hand, each with a purpose line, each matches Expected | 6 of 6 | |
-| T2 | F1 matches the funnel table, starting FROM inbound_events | all 4 sources, 120 / 22 / 10 | |
-| T3 | F2 rates match to one decimal, no divide-by-zero error | match | |
-| T4 | F3 matches, including outbound | match | |
-| T5 | Funnel report written: results table plus 3 findings in your words | funnel-report.md filled | |
-| T6 | Drill log started: at least today's drill logged with minutes and result | 1+ row | |
-| T7 | Explain from memory: INNER vs LEFT, why COUNT(DISTINCT) in the funnel, why outbound isn't in F1 | 3 of 3 | |
+| T1 | J1-J3 and G1-G3 written by hand, each with a purpose line, each matches Expected | 6 of 6 || Pass: 6 of 6 after purpose-line and ordering fixes |
+| T2 | F1 matches the funnel table, starting FROM inbound_events | all 4 sources, 120 / 22 / 10 || Pass: exact match, first try |
+| T3 | F2 rates match to one decimal, no divide-by-zero error | match || Pass on second draft: 43.2/43.8, 75.0/50.0, 0.0/empty |
+| T4 | F3 matches, including outbound | match || Pass: outbound 10 / 5 / 2 / $370,000; all counts DISTINCT |
+| T5 | Funnel report written: results table plus 3 findings in your words | funnel-report.md filled || Pass: 3 findings with numbers, 3 limits |
+| T6 | Drill log started: at least today's drill logged with minutes and result | 1+ row || Pass: D01, 6 minutes |
+| T7 | Explain from memory: INNER vs LEFT, why COUNT(DISTINCT) in the funnel, why outbound isn't in F1 | 3 of 3 || Pass on retry: Q1 and Q3 first try, Q2 on retry |
 
 ## What broke
-(Filled in as we go.)
+- Step 1 checkpoint: didn't know what a query FROM inbound_events can see. Learned: FROM decides which rows exist; a JOIN only attaches matching rows.
+- J1 purpose line said "all meetings" for an INNER JOIN that drops the 10 outbound meetings.
+- J3 joined accounts through the meeting (`m.account_id`) after a LEFT JOIN, which would silently drop an opportunity with no meeting. Fixed to `o.account_id`: take each field from the table that owns it.
+- G1-G3 first pass: no purpose lines, no ORDER BY on G2 (rows came back in random order), missing `;` on G3.
+- F2 first draft had 6 errors: missing commas, `x` instead of `*`, unquoted alias with spaces and %, ROUND without decimals, 100.0 applied after integer division (gives 0), NULLIF around the result instead of the denominator (division by zero error).
+- F2 checkpoint: didn't know why the rate was empty. Learned: NULLIF turns a zero denominator into NULL; empty means no meetings to convert, not 0%.
+- F3: purpose line claimed opps and pipeline came only from held meetings (no filter on those columns). Tried `count(distinct *)`, which Postgres rejects; DISTINCT needs a column.
+- F3 edit not saved the first time, so the check read the old file.
+- Funnel report first draft: findings without numbers, "24 source categories" (there are 4), typos.
+- D01: sorted by persona name instead of count; the top row matched by luck. Same filtering/sorting confusion as Lesson 13. Habit: check the whole result, not the top row.
+- Explain check Q2: couldn't explain COUNT(DISTINCT) from memory; passed on retry.
+- Auto mode blocked Claude from editing CLAUDE.md; the drill line has to be added by hand.
