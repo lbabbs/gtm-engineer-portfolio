@@ -74,8 +74,6 @@ order by leads desc
 ;
 
 
-
-
 -- F2 (funnel with rates): F1 plus lead-to-meeting % and meeting-to-opportunity %, one decimal.
 -- Purpose: Full funnel break down showing the amount of unique leads > meetings > opps for each inbound source. Plus the conversion rate percentages.
 
@@ -97,5 +95,16 @@ order by
 
 -- F3 (meetings onward, all sources): meetings, held meetings, opportunities and pipeline $ per source,
 --    including outbound.
--- Purpose:
+-- Purpose: Shows number of meetings by source and then broken down by how many of those meetings were held and if any opportunities came from those held meetings and the amount of pipeline generated from those opportunities from held meetings.
 
+select 
+  m.source,
+  count(distinct m.meeting_id) as meetings, 
+  count(o.opp_id) as opps,
+  sum(o.amount) as pipeline,
+  count(*) filter (where m.status = 'held') as held
+from meetings m
+left join opportunities o on o.source_meeting_id = m.meeting_id
+group by m.source
+order by pipeline desc
+;
