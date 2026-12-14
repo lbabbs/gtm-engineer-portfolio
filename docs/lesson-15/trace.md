@@ -11,7 +11,7 @@ Evidence required: field ownership one-pager, a working Flow, and a re-import th
 | Step | Status | Notes |
 |---|---|---|
 | 1. Source of truth, explained | Done | Q1 pass with a fix, Q2 pass, Q3 pass on retry (lookups store the record ID, not the name) |
-| 2. Ownership contract | | |
+| 2. Ownership contract | In progress | First draft: 10 fields filled, Size Band Why, conflict rule, 2nd never-does line and change process still blank. Review: Employees and Region rule doesn't match the Why; Type should be Never (source has no Type); Account ID is effectively create only; Name Why says a rename needs a new account |
 | 3. Flow: Size Band from Employees | | |
 | 4. Connect n8n to Salesforce | | |
 | 5. Dry run on the seed | | |
