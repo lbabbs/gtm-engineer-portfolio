@@ -13,7 +13,7 @@ Evidence required: field ownership one-pager, a working Flow, and a re-import th
 | 1. Source of truth, explained | Done | Q1 pass with a fix, Q2 pass, Q3 pass on retry (lookups store the record ID, not the name) |
 | 2. Ownership contract | Done, Size Band Why pending | Three drafts. Fixed: Employees to Always, Type to Never, Region to Always (company data, matches its Why), Name Why no longer creates a new account on rename, conflict rule and never-does lines added, process step moved to change process. Claude fixed typos, swapped Industry columns and one owner name per system. Agreed rules match the expected results: Employees Always, Owner/SDR create only, Size Band and Type never written |
 | 3. Flow: Size Band from Employees | Done | Before-save (Fast Field Updates) record-triggered Flow on Account, created or updated, entry formula `OR(ISNEW(), ISCHANGED({!$Record.NumberOfEmployees}))`. Decision Is Enterprise? (Employees >= 2000) to Assignment Size Band = Enterprise, default Mid-Market. Active, V1. ACC-0002 test: 2,500 set Enterprise, 240 set Mid-Market (self-checked). Screenshot: screenshots/flow-active-canvas.png |
-| 4. Connect n8n to Salesforce | | |
+| 4. Connect n8n to Salesforce | In progress | External Client App created, n8n Cloud credential (lbabbs.app.n8n.cloud). First Connect: `error=invalid_client_id` (see What broke) |
 | 5. Dry run on the seed | | |
 | 6. Live run, then re-run | | |
 | 7. Re-import test and failure drill | | |
@@ -73,3 +73,4 @@ Assumes the contract makes Employees a source-owned field and Owner/SDR create o
 - **Accounts created in Salesforce without a Northstar Account ID** (a rep, a list upload, another system). The sync can't see them (its SOQL filters on the ID), so if the source later sends the same company, the upsert finds no match and creates it. Partial safety net: Canonical Domain is Unique, so the create fails if the other account has the same domain filled in. Proper fix (Project A): before creating, look for an existing account by domain (aliases in account_domains), send a hit to a review queue, and once a person confirms, stamp the Northstar ID onto that account so future runs update it. Domain is a candidate for review, never the automatic match key.
 
 ## What broke
+- **Step 4, first Connect: `invalid_client_id`.** Salesforce's login page didn't recognize the Client ID n8n sent. Likely causes, in order: the new External Client App hadn't finished activating (takes 2-10 minutes), the Consumer Key was pasted with a space or cut off, or the Consumer Secret went in the Client ID field. Fix: pending.
