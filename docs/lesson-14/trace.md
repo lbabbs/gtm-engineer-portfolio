@@ -14,7 +14,7 @@ Evidence required: funnel query with results, and a drill log.
 | 2. INNER vs LEFT JOIN (J1-J3) | Done | J1 23 rows, J2 33 rows / 10 NULL, J3 12 rows. Fixed J1 purpose line; J3 now joins accounts on `o.account_id` (account comes from the table that owns it). |
 | 3. GROUP BY and HAVING (G1-G3) | Done | G1 6/16/10, G2 6 groups sorted by source and status, G3 7 accounts x 2. Purpose lines added. Checkpoint passed. |
 | 4. The funnel (F1-F2) | Done | F1 exact match. F2 rates match: 43.2/43.8, 75.0/50.0, 0.0/empty x2. First F2 draft had 6 errors (commas, `x` for multiply, unquoted alias, ROUND without decimals, 100.0 after integer division, NULLIF around the result); all fixed. NULLIF only needed on meetings, since leads can't be 0 for a source that has a row. F1 purpose line reworded to counts. |
-| 5. Outbound and meetings onward (F3) | Results match, one fix pending | 16/11/7/700000, 6/4/3/640000, 10/5/2/370000. Purpose line fixed, DISTINCT on opps. Held line changed to `count(distinct *)`, which Postgres rejects; needs `count(distinct m.meeting_id)`. Checkpoint passed. |
+| 5. Outbound and meetings onward (F3) | Done | 16/11/7/700000, 6/4/3/640000, 10/5/2/370000. Purpose line fixed. DISTINCT on opps and held (`count(distinct *)` first, which Postgres rejects; fixed to `count(distinct m.meeting_id)`). Checkpoint passed. |
 | 6. Funnel report write-up | | |
 | 7. First drill (D01) | | |
 | 8. Explain check | | |

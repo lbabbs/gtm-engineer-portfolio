@@ -102,7 +102,7 @@ select
   count(distinct m.meeting_id) as meetings, 
   count(distinct o.opp_id) as opps,
   sum(o.amount) as pipeline,
-  count(distinct *) filter (where m.status = 'held') as held
+  count(distinct m.meeting_id) filter (where m.status = 'held') as held
 from meetings m
 left join opportunities o on o.source_meeting_id = m.meeting_id
 group by m.source
