@@ -14,7 +14,7 @@ Evidence required: field ownership one-pager, a working Flow, and a re-import th
 | 2. Ownership contract | Done, Size Band Why pending | Three drafts. Fixed: Employees to Always, Type to Never, Region to Always (company data, matches its Why), Name Why no longer creates a new account on rename, conflict rule and never-does lines added, process step moved to change process. Claude fixed typos, swapped Industry columns and one owner name per system. Agreed rules match the expected results: Employees Always, Owner/SDR create only, Size Band and Type never written |
 | 3. Flow: Size Band from Employees | Done | Before-save (Fast Field Updates) record-triggered Flow on Account, created or updated, entry formula `OR(ISNEW(), ISCHANGED({!$Record.NumberOfEmployees}))`. Decision Is Enterprise? (Employees >= 2000) to Assignment Size Band = Enterprise, default Mid-Market. Active, V1. ACC-0002 test: 2,500 set Enterprise, 240 set Mid-Market (self-checked). Screenshot: screenshots/flow-active-canvas.png |
 | 4. Connect n8n to Salesforce | Done | External Client App `n8n Northstar Sync`, n8n Cloud credential (lbabbs.app.n8n.cloud). First Connect failed with `invalid_client_id`; worked after waiting for the new app to activate. Test SOQL returned 1 item: Beacon Labs, ACC-0001. Screenshot: screenshots/n8n-salesforce-test-query.png |
-| 5. Dry run on the seed | In progress | Baseline before R1 (Salesforce web console): COUNT() = 50, MAX(LastModifiedDate) = 2026-12-14T21:39:33Z (1:39 PM PT, the Flow test on Crescent Retail). Screenshot: screenshots/r1-before-count-lastmodified.png. First try ran both queries in one file; SOQL runs one query at a time. |
+| 5. Dry run on the seed | In progress | Baseline before R1 (Salesforce web console): COUNT() = 50, MAX(LastModifiedDate) = 2026-12-14T21:39:33Z (1:39 PM PT, the Flow test on Crescent Retail). Screenshot: screenshots/r1-before-count-lastmodified.png. First try ran both queries in one file; SOQL runs one query at a time. Wiring fixes before the run: Salesforce Search wasn't connected to Input B, Remove Duplicates was missing. R1: 50 in from each side, In A only 0, Same 48, Different 2, In B only 0 (screenshots/r1-dry-run-canvas.png). 48/2 instead of 47/3 because the Flow test reset ACC-0002 to 240. After-run queries and checkpoint pending. |
 | 6. Live run, then re-run | | |
 | 7. Re-import test and failure drill | | |
 | 8. Export, explain check, cleanup | | |
@@ -22,12 +22,12 @@ Evidence required: field ownership one-pager, a working Flow, and a re-import th
 ## Expected results (check yours against these)
 Assumes the contract makes Employees a source-owned field and Owner/SDR create only. If the Step 2 checkpoint lands differently, these numbers change and I'll update this table.
 
-**Before you start:** the Lesson 12 update test left 3 accounts different from the seed: ACC-0001 Beacon Labs 16,035 employees (seed 15,035), ACC-0002 Crescent Retail 1,240 (240), ACC-0003 Beacon Systems 7,036 (6,036).
+**Before you start:** the Lesson 12 update test left 3 accounts different from the seed: ACC-0001 Beacon Labs 16,035 employees (seed 15,035), ACC-0002 Crescent Retail 1,240 (240), ACC-0003 Beacon Systems 7,036 (6,036). The Step 3 Flow test ended by setting Crescent Retail to 240, which matches the seed again, so R1 and R2 expect 2 Different, not 3 (updated after R1).
 
 | Run | File | Mode | In A only (new) | Different | Same | In B only | Accounts after |
 |---|---|---|---|---|---|---|---|
-| R1 | seed, 50 rows | dry | 0 | 3 (ACC-0001/2/3, employees) | 47 | 0 | 50, nothing modified |
-| R2 | seed | live | 0 | 3 updated | 47 | 0 | 50 |
+| R1 | seed, 50 rows | dry | 0 | 2 (ACC-0001, 0003, employees) | 48 | 0 | 50, nothing modified |
+| R2 | seed | live | 0 | 2 updated | 48 | 0 | 50 |
 | R3 | seed | live again | 0 | 0 | 50 | 0 | 50, nothing modified |
 | R4 | accounts-rerun.csv, 4 rows (3 after Remove Duplicates) | dry | 1 (ACC-0051) | 1 (ACC-0004) | 1 (ACC-0002) | 48 | 50 |
 | R5 | accounts-rerun.csv | live | 1 created | 1 updated | 1 | 48 | 51 |
