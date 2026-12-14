@@ -95,14 +95,14 @@ order by
 
 -- F3 (meetings onward, all sources): meetings, held meetings, opportunities and pipeline $ per source,
 --    including outbound.
--- Purpose: Shows number of meetings by source and then broken down by how many of those meetings were held and if any opportunities came from those held meetings and the amount of pipeline generated from those opportunities from held meetings.
+-- Purpose: Meetings, held meetings, opportunities and pipeline per source, including outbound.
 
 select 
   m.source,
   count(distinct m.meeting_id) as meetings, 
-  count(o.opp_id) as opps,
+  count(distinct o.opp_id) as opps,
   sum(o.amount) as pipeline,
-  count(*) filter (where m.status = 'held') as held
+  count(distinct *) filter (where m.status = 'held') as held
 from meetings m
 left join opportunities o on o.source_meeting_id = m.meeting_id
 group by m.source

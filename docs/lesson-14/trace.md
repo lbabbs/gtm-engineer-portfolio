@@ -14,7 +14,7 @@ Evidence required: funnel query with results, and a drill log.
 | 2. INNER vs LEFT JOIN (J1-J3) | Done | J1 23 rows, J2 33 rows / 10 NULL, J3 12 rows. Fixed J1 purpose line; J3 now joins accounts on `o.account_id` (account comes from the table that owns it). |
 | 3. GROUP BY and HAVING (G1-G3) | Done | G1 6/16/10, G2 6 groups sorted by source and status, G3 7 accounts x 2. Purpose lines added. Checkpoint passed. |
 | 4. The funnel (F1-F2) | Done | F1 exact match. F2 rates match: 43.2/43.8, 75.0/50.0, 0.0/empty x2. First F2 draft had 6 errors (commas, `x` for multiply, unquoted alias, ROUND without decimals, 100.0 after integer division, NULLIF around the result); all fixed. NULLIF only needed on meetings, since leads can't be 0 for a source that has a row. F1 purpose line reworded to counts. |
-| 5. Outbound and meetings onward (F3) | Results match, cleanup pending | 16/11/7/700000, 6/4/3/640000, 10/5/2/370000. To do: purpose line says opps and pipeline come from held meetings (query doesn't filter them); DISTINCT on opps (and held) count; checkpoint (outbound budget). |
+| 5. Outbound and meetings onward (F3) | Results match, one fix pending | 16/11/7/700000, 6/4/3/640000, 10/5/2/370000. Purpose line fixed, DISTINCT on opps. Held line changed to `count(distinct *)`, which Postgres rejects; needs `count(distinct m.meeting_id)`. Checkpoint passed. |
 | 6. Funnel report write-up | | |
 | 7. First drill (D01) | | |
 | 8. Explain check | | |
@@ -67,6 +67,10 @@ Totals: 120 unique leads, 22 meetings, 10 opportunities.
 **Step 4**
 - F2 checkpoint, why meeting-to-opp % is empty for content_download and webinar: didn't know. Answer: not a bug. Meetings = 0, NULLIF turns that 0 into NULL, and any math with NULL is NULL, so the cell is empty. Empty is more honest than 0.0%: 0.0% claims meetings happened and none converted; empty means there were no meetings to convert, so the problem is earlier in the funnel.
 - Without NULLIF: Postgres stops with `ERROR: division by zero` and returns no rows for any source, not just the bad one.
+
+**Step 5**
+- F3 checkpoint, "Outbound produced nothing, cut the SDR budget": (1) F2 starts FROM inbound_events, so meetings with no inbound event never enter the query; (2) outbound produced 10 meetings, 2 opps, $370,000 pipeline; (3) the conclusion doesn't hold, outbound produces pipeline, though the least of the three. Correct.
+- Stronger version: outbound's meeting-to-opp rate is 20% (2 of 10) vs 44-50% for inbound, so the issue is meeting quality, not zero output. It's 22% of total pipeline ($370k of $1.71M). A budget call needs cost per meeting by source, which this data doesn't have.
 
 ## Acceptance tests
 | # | Test | Pass condition | Result |
