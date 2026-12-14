@@ -17,7 +17,7 @@ Evidence required: funnel query with results, and a drill log.
 | 5. Outbound and meetings onward (F3) | Done | 16/11/7/700000, 6/4/3/640000, 10/5/2/370000. Purpose line fixed. DISTINCT on opps and held (`count(distinct *)` first, which Postgres rejects; fixed to `count(distinct m.meeting_id)`). Checkpoint passed. |
 | 6. Funnel report write-up | Done | 3 findings with numbers (content download volume with zero meetings, contact_us rates on 8 leads, outbound only visible in F3), 3 limits (stage not closed, sample size, no cost data). Claude fixed typos and the template line. |
 | 7. First drill (D01) | Done | 6 minutes. First run sorted by persona name (top row matched by luck, last two rows swapped); fixed to sort by count. Logged in drill-log.md. |
-| 8. Explain check | | |
+| 8. Explain check | Q1 and Q3 pass, Q2 retry pending | Q1 pass with a fix (a join matches rows, not columns, and isn't one-to-one). Q2 didn't know. Q3 pass. |
 
 ## Expected results (check yours against these)
 Checked by Claude on a local Postgres 16 load of the same seed.sql.
@@ -71,6 +71,11 @@ Totals: 120 unique leads, 22 meetings, 10 opportunities.
 **Step 5**
 - F3 checkpoint, "Outbound produced nothing, cut the SDR budget": (1) F2 starts FROM inbound_events, so meetings with no inbound event never enter the query; (2) outbound produced 10 meetings, 2 opps, $370,000 pipeline; (3) the conclusion doesn't hold, outbound produces pipeline, though the least of the three. Correct.
 - Stronger version: outbound's meeting-to-opp rate is 20% (2 of 10) vs 44-50% for inbound, so the issue is meeting quality, not zero output. It's 22% of total pipeline ($370k of $1.71M). A budget call needs cost per meeting by source, which this data doesn't have.
+
+**Step 8 (explain check, from memory)**
+- Q1 INNER vs LEFT: pass with a fix. LEFT keeps every row from the first table; used LEFT on both funnel joins so unmatched events and meetings stay. Fix: a join matches rows on equal key values, not columns, and it isn't one-to-one (one row can match several, which is fan-out).
+- Q2 why COUNT(DISTINCT): didn't know. Answer: EVT-00087 is in inbound_events twice, so MTG-0021 joins twice; COUNT(*) would give contact_us 9 leads and 7 meetings instead of 8 and 6. COUNT(DISTINCT id) counts each lead, meeting and opp once. Retry pending.
+- Q3 outbound: pass. F1/F2 start FROM inbound_events; outbound meetings have no event_id so they never join in; F3 starts FROM meetings.
 
 ## Acceptance tests
 | # | Test | Pass condition | Result |
