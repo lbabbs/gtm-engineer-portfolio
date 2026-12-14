@@ -5,6 +5,12 @@
 
 -- D01 (GROUP BY): people per persona, most first.              Check: 5 rows, Security Leader 64 on top.
 
+select persona, count(*)
+from people 
+group by persona
+order by count(persona) desc
+;
+
 -- D02 (GROUP BY two columns): accounts per region and size band. Check: 10 rows.
 
 -- D03 (JOIN + WHERE): signals expiring before 2026-12-31, with the account name. Check: 45 rows.
