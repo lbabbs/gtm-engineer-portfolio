@@ -2,7 +2,9 @@
 
 Lesson 15. Synthetic data, Salesforce Developer Edition org. One page.
 
-**Purpose (your words, 1-2 sentences): Keep source data current in salesforce without undoing reps accurate changes but also make sure important fields are not being manually overwritten with incorrect data.
+**Purpose (your words, 1-2 sentences): 
+
+Keep source data current in salesforce without undoing reps accurate changes but also make sure important fields are not being manually overwritten with incorrect data. **
 
 
 ## Systems
@@ -24,24 +26,31 @@ Lesson 15. Synthetic data, Salesforce Developer Edition org. One page.
 | Field | API name | Owner | Write rule | Why |
 |---|---|---|---|---|
 | Northstar Account ID | Northstar_Account_ID__c |Seed Data |Always |This is match key itself, no reason to change it in salesforce |
-| Account Name | Name | Seed Data |Always |This field should not be updated by reps, only edge case is the company changes names or gets acquired or merges. Then a manual change or new accout needs to be created |
+| Account Name | Name | Seed Data |Always |This field should not be updated by reps, only edge case is the company changes names or gets acquired or merges. Then a manual change may be nececssary |
 | Canonical Domain | Canonical_Domain__c |Seed Data |Always |Same as account name, but there are potential edge case changes that may need to occur |
 | Industry | Industry |Seed Data |Always |Same as account, only edge cases exist for a change |
-| Employees | NumberOfEmployees |Enrichment tool |Create Only |This number changes frequently and needs to be updated with current figure. Limit it to only enrichment tool allowed to change it so we know where the number is from |
-| Size Band | Size_Band__c |Enrichment tool through employee field in salesforce |Never | |
-| Region | Region__c |Enrichment tool |create only |Potentially changes and enrichment tool will have this infor to update when changes occur |
+| Employees | NumberOfEmployees |Enrichment tool |Always |This number changes frequently and needs to be updated with current figure. Limit it to only enrichment tool allowed to change it so we know where the number is from |
+| Size Band | Size_Band__c |Salesforce(Flow from employee field) |Never | |
+| Region | Region__c |Enrichment tool |Create only |Potentially changes and enrichment tool will have this infor to update when changes occur |
 | Northstar Owner ID (AE) | Northstar_Owner_ID__c |salesforce |create only |Reps can leave or change roles, ownership needs to be agile to give reps ownership and proper permissions on meetings, opps, etc |
 | Northstar SDR ID | Northstar_SDR_ID__c |Salesforce |create only |Reps can leave or change roles, ownership needs to be agile to give reps ownership and proper permissions on meetings, opps, etc |
-| Type (lifecycle: Prospect, Customer) | Type |Salesforce |Create only |This is discovered through sales conversation and closing active deals, reps have the most updated info here. Can be automated to align with associated opportunity statuses |
+| Type (lifecycle: Prospect, Customer) | Type |Salesforce |Never |This is discovered through sales conversation and closing active deals, reps have the most updated info here. Can be automated to align with associated opportunity statuses |
 
 ## Conflict rule
 When the source and Salesforce disagree on a field, who wins and what happens to the other value:
 
+- The listed owner wins. 
+- If the source owns the field then it overwrites. If salesforce owns the field then the value is left on next sync.
+- The differences are listed for review in case of disputes.
+
 
 ## What the sync never does
-- never delete records that are not in the source data
-- 
+- If a field is not in this contract, the sync owner does not write it.
+- To start syning a new field, add it to this contract first and decide its owner.
+- Sync only matches on northstar account id, neve on name or domain
 
 ## Changing this contract
 Who approves a change, and where it's recorded:
-
+- I am in chargfe of changes
+- I will update this file when changes occur
+- Before a change goes live the workflow needs to be updated and the change needs to be documented plus a dry run test.
