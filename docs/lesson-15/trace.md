@@ -11,7 +11,7 @@ Evidence required: field ownership one-pager, a working Flow, and a re-import th
 | Step | Status | Notes |
 |---|---|---|
 | 1. Source of truth, explained | Done | Q1 pass with a fix, Q2 pass, Q3 pass on retry (lookups store the record ID, not the name) |
-| 2. Ownership contract | In progress | First draft: 10 fields filled, Size Band Why, conflict rule, 2nd never-does line and change process still blank. Review: Employees and Region rule doesn't match the Why; Type should be Never (source has no Type); Account ID is effectively create only; Name Why says a rename needs a new account |
+| 2. Ownership contract | Done, Size Band Why pending | Three drafts. Fixed: Employees to Always, Type to Never, Region to Always (company data, matches its Why), Name Why no longer creates a new account on rename, conflict rule and never-does lines added, process step moved to change process. Claude fixed typos, swapped Industry columns and one owner name per system. Agreed rules match the expected results: Employees Always, Owner/SDR create only, Size Band and Type never written |
 | 3. Flow: Size Band from Employees | | |
 | 4. Connect n8n to Salesforce | | |
 | 5. Dry run on the seed | | |
