@@ -80,13 +80,13 @@ Totals: 120 unique leads, 22 meetings, 10 opportunities.
 ## Acceptance tests
 | # | Test | Pass condition | Result |
 |---|---|---|---|
-| T1 | J1-J3 and G1-G3 written by hand, each with a purpose line, each matches Expected | 6 of 6 || Pass: 6 of 6 after purpose-line and ordering fixes |
-| T2 | F1 matches the funnel table, starting FROM inbound_events | all 4 sources, 120 / 22 / 10 || Pass: exact match, first try |
-| T3 | F2 rates match to one decimal, no divide-by-zero error | match || Pass on second draft: 43.2/43.8, 75.0/50.0, 0.0/empty |
-| T4 | F3 matches, including outbound | match || Pass: outbound 10 / 5 / 2 / $370,000; all counts DISTINCT |
-| T5 | Funnel report written: results table plus 3 findings in your words | funnel-report.md filled || Pass: 3 findings with numbers, 3 limits |
-| T6 | Drill log started: at least today's drill logged with minutes and result | 1+ row || Pass: D01, 6 minutes |
-| T7 | Explain from memory: INNER vs LEFT, why COUNT(DISTINCT) in the funnel, why outbound isn't in F1 | 3 of 3 || Pass on retry: Q1 and Q3 first try, Q2 on retry |
+| T1 | J1-J3 and G1-G3 written by hand, each with a purpose line, each matches Expected | 6 of 6 | Pass: 6 of 6 after purpose-line and ordering fixes |
+| T2 | F1 matches the funnel table, starting FROM inbound_events | all 4 sources, 120 / 22 / 10 | Pass: exact match, first try |
+| T3 | F2 rates match to one decimal, no divide-by-zero error | match | Pass on second draft: 43.2/43.8, 75.0/50.0, 0.0/empty |
+| T4 | F3 matches, including outbound | match | Pass: outbound 10 / 5 / 2 / $370,000; all counts DISTINCT |
+| T5 | Funnel report written: results table plus 3 findings in your words | funnel-report.md filled | Pass: 3 findings with numbers, 3 limits |
+| T6 | Drill log started: at least today's drill logged with minutes and result | 1+ row | Pass: D01, 6 minutes |
+| T7 | Explain from memory: INNER vs LEFT, why COUNT(DISTINCT) in the funnel, why outbound isn't in F1 | 3 of 3 | Pass on retry: Q1 and Q3 first try, Q2 on retry |
 
 ## What broke
 - Step 1 checkpoint: didn't know what a query FROM inbound_events can see. Learned: FROM decides which rows exist; a JOIN only attaches matching rows.
