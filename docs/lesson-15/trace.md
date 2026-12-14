@@ -10,7 +10,7 @@ Evidence required: field ownership one-pager, a working Flow, and a re-import th
 ## Build log
 | Step | Status | Notes |
 |---|---|---|
-| 1. Source of truth, explained | | |
+| 1. Source of truth, explained | In progress | Q1 pass with a fix, Q2 pass, Q3 rule OK but reasoning wrong (lookups store the record ID, not the name); retry pending |
 | 2. Ownership contract | | |
 | 3. Flow: Size Band from Employees | | |
 | 4. Connect n8n to Salesforce | | |
@@ -58,5 +58,10 @@ Assumes the contract makes Employees a source-owned field and Owner/SDR create o
 
 ## Checkpoint answers
 (your words, then the model answer)
+
+**Step 1**
+- Q1, why "Salesforce is the source of truth" isn't usable. Mine: data comes from several sources, so you don't know which is most accurate or current, and many people edit Salesforce without you knowing where their changes come from. Pass with a fix. Model: source of truth is decided per field, not per system. "Salesforce" doesn't tell a sync what to do when the source and a rep disagree on Employees vs Owner. Some fields are owned by the source or enrichment, others by people in Salesforce.
+- Q2, rep reassigns ACC-0004, sync runs with the old owner. Mine: under Always the rep's change is overwritten; under Create only the owner is written only at creation, so the rep's reassignment stays. Pass.
+- Q3, write rule for Account Name. Mine: Always, because if someone misspells the name in Salesforce, the lookup from contacts breaks. Rule is defensible; reasoning is wrong. A Contact's Account lookup stores the account's record ID, not its name (Lesson 12 checkpoint), so renaming or misspelling an account breaks no links, and the name is never the match key, so it can't create a duplicate either. The real cost of the wrong rule: Always reverts a rep's correction every night if the source is stale; Create only or Never means a rebrand in the source never reaches Salesforce. Pick based on who maintains names. Retry pending.
 
 ## What broke
