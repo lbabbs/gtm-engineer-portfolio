@@ -28,3 +28,6 @@ Raw links for the Config node (the file must be pushed to GitHub first):
 | `test-data/accounts-rerun.csv` | Re-import test file | Claude |
 
 Always dry-run a new source file first. Never hand-edit the seed CSVs.
+
+## Status (Lesson 15)
+Built and tested: dry run writes nothing (R1, R4), live runs are idempotent (R3, R6), a duplicate row creates one account, and a Salesforce owner change survives updates. Results in [docs/lesson-15/trace.md](../../docs/lesson-15/trace.md). Known limit: accounts created in Salesforce without a Northstar Account ID are invisible to the sync (domain-check review queue planned for Project A).
