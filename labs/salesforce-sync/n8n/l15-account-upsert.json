@@ -1,0 +1,496 @@
+{
+  "name": "L15 Account Upsert",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        -16
+      ],
+      "id": "24622f9e-9260-4940-bbba-3cff66834e62",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "resource": "search",
+        "query": "SELECT Id, Northstar_Account_ID__c, Name, Canonical_Domain__c, Industry, NumberOfEmployees, Region__c FROM Account WHERE Northstar_Account_ID__c != null"
+      },
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1.2,
+      "position": [
+        848,
+        80
+      ],
+      "id": "d03e83a5-7008-40f4-827f-a859b014bbae",
+      "name": "Salesforce Search",
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "MINlycQYX4mowBQr",
+          "name": "Salesforce account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ba023091-4baf-4997-97dc-548111c8df34",
+              "name": "dry_run",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "b3d7b591-8a0b-4cde-a413-f8ec7e386084",
+              "name": "source_url",
+              "value": "https://raw.githubusercontent.com/lbabbs/gtm-engineer-portfolio/main/labs/northstar-data/data/accounts.csv",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -48,
+        -16
+      ],
+      "id": "9ab2e5dd-13f5-4ac9-8207-53ec84f10e7b",
+      "name": "Config"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.source_url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        176,
+        -112
+      ],
+      "id": "619a1a15-6e43-4385-9271-2a0093cfb3b7",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        400,
+        -112
+      ],
+      "id": "71f69919-d9f9-4638-9cee-9af6426d2924",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b41e5080-42a1-48aa-9ee4-6715e75a65e4",
+              "name": "Northstar_Account_ID__c",
+              "value": "={{ $json.account_id }}",
+              "type": "string"
+            },
+            {
+              "id": "a849c88d-16fc-46d8-9461-eb369a0b490d",
+              "name": "Name",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "6713b7b9-8049-4cbe-beb4-82bb7e8ed5e2",
+              "name": "Canonical_Domain__c",
+              "value": "={{ $json.canonical_domain }}",
+              "type": "string"
+            },
+            {
+              "id": "31352241-b4f2-43d3-b3e5-de9ce45a78ce",
+              "name": "Industry",
+              "value": "={{ $json.industry }}",
+              "type": "string"
+            },
+            {
+              "id": "79cbe0bc-46c4-4619-a30a-7af2b1ab420f",
+              "name": "NumberOfEmployees",
+              "value": "={{ $json.employee_count }}",
+              "type": "string"
+            },
+            {
+              "id": "fac14b8f-3d43-4731-a8eb-e38c7c8ac839",
+              "name": "Region__c",
+              "value": "={{ $json.region }}",
+              "type": "string"
+            },
+            {
+              "id": "1373f917-24ec-4642-9c52-e989d8eb0bbd",
+              "name": "Northstar_Owner_ID__c",
+              "value": "={{ $json.owner_id }}",
+              "type": "string"
+            },
+            {
+              "id": "b8cdeed9-96df-40dc-b8b3-8067d71c01be",
+              "name": "Northstar_SDR_ID__c",
+              "value": "={{ $json.sdr_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        848,
+        -112
+      ],
+      "id": "23b64cb9-36f5-49e3-9fd5-06f7307f8d95",
+      "name": "Map to Salesforce"
+    },
+    {
+      "parameters": {
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "Northstar_Account_ID__c",
+              "field2": "Northstar_Account_ID__c"
+            }
+          ]
+        },
+        "resolve": "preferInput1",
+        "fuzzyCompare": true,
+        "options": {
+          "skipFields": "Id, attributes, Northstar_Owner_ID__c, Northstar_SDR_ID__c"
+        }
+      },
+      "type": "n8n-nodes-base.compareDatasets",
+      "typeVersion": 2.3,
+      "position": [
+        1072,
+        -48
+      ],
+      "id": "5e1caba1-ad21-45a8-9d08-689f1210ce25",
+      "name": "Compare Datasets"
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "account_id",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        624,
+        -112
+      ],
+      "id": "6036587d-7fa8-44da-9e8b-456be1e521dd",
+      "name": "Remove Duplicates"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "63820db5-8326-4fd7-9734-04f6c8b55b81",
+              "leftValue": "={{ $('Config').first().json.dry_run }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1408,
+        0
+      ],
+      "id": "14f5ce40-526e-4757-aa7a-529742d9c7ef",
+      "name": "Live? (update)"
+    },
+    {
+      "parameters": {
+        "resource": "account",
+        "operation": "upsert",
+        "externalId": "Northstar_Account_ID__c",
+        "externalIdValue": "={{ $json.Northstar_Account_ID__c }}",
+        "name": "={{ $json.Name }}",
+        "additionalFields": {
+          "customFieldsUi": {
+            "customFieldsValues": [
+              {
+                "fieldId": "Canonical_Domain__c",
+                "value": "={{ $json.Canonical_Domain__c }}"
+              },
+              {
+                "fieldId": "Region__c",
+                "value": "={{ $json.Region__c }}"
+              }
+            ]
+          },
+          "industry": "={{ $json.Industry }}",
+          "numberOfEmployees": "={{ $json.NumberOfEmployees }}"
+        }
+      },
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1.2,
+      "position": [
+        1632,
+        -96
+      ],
+      "id": "0b9e922f-bba0-4c7b-ac66-cbc622bf8606",
+      "name": "Update source fields",
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "MINlycQYX4mowBQr",
+          "name": "Salesforce account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "63820db5-8326-4fd7-9734-04f6c8b55b81",
+              "leftValue": "={{ $('Config').first().json.dry_run }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1280,
+        -208
+      ],
+      "id": "2f754723-74c1-416c-9da6-59e57868212f",
+      "name": "Live? (create)"
+    },
+    {
+      "parameters": {
+        "resource": "account",
+        "operation": "upsert",
+        "externalId": "Northstar_Account_ID__c",
+        "externalIdValue": "={{ $json.Northstar_Account_ID__c }}",
+        "name": "={{ $json.Name }}",
+        "additionalFields": {
+          "customFieldsUi": {
+            "customFieldsValues": [
+              {
+                "fieldId": "Canonical_Domain__c",
+                "value": "={{ $json.Canonical_Domain__c }}"
+              },
+              {
+                "fieldId": "Region__c",
+                "value": "={{ $json.Region__c }}"
+              },
+              {
+                "fieldId": "Northstar_SDR_ID__c",
+                "value": "={{ $json.Northstar_SDR_ID__c }}"
+              },
+              {
+                "fieldId": "Northstar_Owner_ID__c",
+                "value": "={{ $json.Northstar_Owner_ID__c }}"
+              }
+            ]
+          },
+          "industry": "={{ $json.Industry }}",
+          "numberOfEmployees": "={{ $json.NumberOfEmployees }}"
+        }
+      },
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1.2,
+      "position": [
+        1552,
+        -272
+      ],
+      "id": "34dfa483-6ca3-4285-8587-dc7766749fbc",
+      "name": "Create Account",
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "MINlycQYX4mowBQr",
+          "name": "Salesforce account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Salesforce Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map to Salesforce": {
+      "main": [
+        [
+          {
+            "node": "Compare Datasets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Salesforce Search": {
+      "main": [
+        [
+          {
+            "node": "Compare Datasets",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Map to Salesforce",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare Datasets": {
+      "main": [
+        [
+          {
+            "node": "Live? (create)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [
+          {
+            "node": "Live? (update)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Live? (update)": {
+      "main": [
+        [
+          {
+            "node": "Update source fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Live? (create)": {
+      "main": [
+        [
+          {
+            "node": "Create Account",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "bec28363-1023-4271-b0ee-d9de28a65b5a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "57738e6d7cb0540d1bb04bdbd30b87a70cde70d391a7036306925d8c2af95180"
+  },
+  "nodeGroups": [],
+  "id": "142tHsB6SKrqak4o",
+  "tags": []
+}
