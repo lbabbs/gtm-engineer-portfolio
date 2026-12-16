@@ -13,6 +13,11 @@ order by count(persona) desc
 
 -- D02 (GROUP BY two columns): accounts per region and size band. Check: 10 rows.
 
+select region, size_band, count(*)
+from accounts
+Group by region, size_band
+order by region, size_band
+
 -- D03 (JOIN + WHERE): signals expiring before 2026-12-31, with the account name. Check: 45 rows.
 
 -- D04 (LEFT JOIN + IS NULL): accounts that have never had a meeting. Check: 25 rows.
