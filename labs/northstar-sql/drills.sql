@@ -15,8 +15,9 @@ order by count(persona) desc
 
 select region, size_band, count(*)
 from accounts
-Group by region, size_band
+group by region, size_band
 order by region, size_band
+;
 
 -- D03 (JOIN + WHERE): signals expiring before 2026-12-31, with the account name. Check: 45 rows.
 
