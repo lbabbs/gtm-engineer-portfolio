@@ -11,3 +11,5 @@ Northstar seed loaded into Supabase with hand-written SQL and SOQL queries: [lab
 Inbound funnel by source (leads to meetings to opportunities) written by hand: [labs/northstar-sql/funnel.sql](labs/northstar-sql/funnel.sql), report and trace in [docs/lesson-14](docs/lesson-14/). Daily SQL drill: [drill-log.md](labs/northstar-sql/drill-log.md).
 ## Source of truth and Flow (Lesson 15)
 Field ownership contract for Account, a record-triggered Flow, and an n8n upsert on Northstar Account ID with a dry-run mode: contract and trace in [docs/lesson-15](docs/lesson-15/), workflow and test file in [labs/salesforce-sync](labs/salesforce-sync/).
+## Agent or workflow (Lesson 16)
+When to use rules, a single LLM call or an agent: decision memo for 3 GTM use cases and a Qualified AI SDR worked example in [docs/lesson-16](docs/lesson-16/).
