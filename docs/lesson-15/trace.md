@@ -49,7 +49,7 @@ Assumes the contract makes Employees a source-owned field and Owner/SDR create o
 |---|---|---|---|
 | T1 | Ownership contract | One page. Every field has an owner, a write rule and a reason. Owner, lifecycle and enrichment fields covered. Conflict rule written. | |
 | T2 | Flow | Active. ACC-0002 Employees 240 to 2,500 sets Enterprise; back to 240 sets Mid-Market. | Pass (self-checked, screenshots/flow-active-canvas.png) |
-| T3 | Dry run writes nothing | R1 and R4 counts match; account count and latest LastModifiedDate unchanged after each. | R1 pass: 50 and 21:39:33Z before and after. R4 pending |
+| T3 | Dry run writes nothing | R1 and R4 counts match; account count and latest LastModifiedDate unchanged after each. | Pass. R1: 50 and 21:39:33Z before and after. R4: 50 and 2026-12-15T22:59:21Z before and after, with ACC-0051 stopped at the If node |
 | T4 | No duplicates on re-import | R3 and R6 write nothing; counts stay 50 and 51. ACC-0051 exists once. | R3 pass: latest LastModifiedDate unchanged after the second live run. R6 pending |
 | T5 | Flow and n8n together | ACC-0004 and ACC-0051 get Size Band from the Flow. | ACC-0004 pass (Mid-Market after n8n set 1850). ACC-0051 pending R5b |
 | T6 | Failure drill | ACC-0004 keeps the Salesforce owner after R5. | Pass: Employees 1850 and Size Band Mid-Market from the sync and Flow, Owner still USR-06 |
