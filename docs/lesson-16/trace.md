@@ -1,6 +1,6 @@
 # Lesson 16 trace: Agent or workflow?
 
-Program v12.3, Module 4. Design lesson: no build, no live systems.
+Program v12.3 with the Dec 16 addendum, Module 4. Design lesson: no build, no live systems.
 
 Evidence required: decision memo with a rules, LLM or agent call for each of 3 use cases.
 - Decision memo: [decision-memo.md](decision-memo.md)
@@ -18,16 +18,17 @@ Evidence required: decision memo with a rules, LLM or agent call for each of 3 u
 | 6. Explain check and wrap-up | Not started | |
 
 ## Use case menu (Step 3)
-Pick 3, or bring one of your own. The calls are left out on purpose.
+B is required. Pick two more, or bring your own if the answer isn't obvious. Make your call on each before discussing it.
 
 | # | Use case | What arrives |
 |---|---|---|
-| A | Assign a new inbound lead to the right SDR | Region and employee count |
-| B | Work out what a demo-request message is really asking for (recommended: it feeds Mini 2 in Lesson 17) | One free-text field, sometimes blank |
+| B | Buyer intent (required, feeds Mini 2): work out what a demo-request message is really asking for | One free-text field, sometimes blank |
 | C | Give an SDR a cited one-page account brief before a first call | Account name and domain |
-| D | Alert a rep when a high-fit lead has gone untouched for 24 hours | CRM timestamps and fit score |
-| E | Pull next steps, competitors and objections out of a sales call | A transcript |
 | F | Decide what to do when a target account appears to have hired a new CISO | A news link of unknown age |
+| G | Match an inbound lead to the right existing account | Email domain and typed company name, which sometimes disagree |
+| H | Fill in missing industry and employee count on an account | Account name and domain, with sources that may conflict |
+
+Changed Dec 16 for the addendum: A (region and size assignment), D (24-hour alert) and E (call transcript extraction) removed because their answers are too obvious. G and H added.
 
 ## Cold review findings (Step 5)
 | # | Finding | Accept or reject | What changed, or why not |
@@ -37,13 +38,20 @@ Pick 3, or bring one of your own. The calls are left out on purpose.
 | # | Test | Pass condition | Result |
 |---|---|---|---|
 | T1 | Worked example | Trigger, what it could do and human control points filled. All 6 steps labeled. Nothing claimed that Lesson 9 says others owned. | |
-| T2 | Three calls | Each use case has one clear call: rules, LLM or agent. | |
+| T2 | Three calls | Buyer intent plus two use cases whose answer isn't obvious. One clear call each, made by Lukas before any discussion. | |
 | T3 | Simplest option considered | Each call says why not something simpler and why not something more autonomous. | |
 | T4 | Not all the same | The 3 use cases cover at least 2 different calls. | |
 | T5 | Autonomy limits | Each use case lists what runs on its own, what needs approval and what is blocked. No external send or owner change without approval. | |
 | T6 | Cold review | A fresh Claude session attacked the memo. Every finding accepted or rejected with a reason. | |
 | T7 | Flip test | Given one changed fact per use case, you keep or change the call and say why. | |
 | T8 | Explain from memory | Workflow vs agent, tools, autonomy limits, and "was it deterministic, or did AI make decisions?" for Qualified. | |
+
+## Help and first-try record
+| Check | Passed first try? | Help given |
+|---|---|---|
+| Step 1 checkpoint | Yes, Q2 and Q3 with a fix | Q3's answer was partly given away beforehand (Claude explained that limits can be enforced outside the prompt) |
+| Step 2 worked example | In progress | Claude flagged 4 spots in the first draft with questions, not answers |
+| Explain check (T8) | Not run | |
 
 ## Checkpoint answers
 (your words, then the model answer)
