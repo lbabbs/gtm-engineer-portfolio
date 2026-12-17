@@ -75,4 +75,8 @@ Changed Dec 16 for the addendum: A (region and size assignment), D (24-hour aler
 | C. Account brief | Rules + LLM step. Meeting event in Salesforce triggers it, LLM reads the meeting notes and researches the company online from its domain, returns a one-page brief, a rule saves it with sources and sends it to the SDR | Rules. Same workflow for every event | High |
 | H. Missing account data | Rules + LLM step. Account created with empty fields triggers it, LLM researches industry and employee count online with sources, disagreements go to human review, otherwise Salesforce is updated | Same steps each time. The only variation is the LLM research | Medium high |
 
+**Step 3: second look at the research step** (after a hint: walk through a large public company and a 40-person startup)
+- Mine: change it to agentic. If the company is hard to identify, the AI has to decide whether to gather more, conclude there is little information, or say it can't be certain. A rule can decide when there is enough, using an outline of the information to fill in. Pass for C, with a fix: the reason is that the model decides what to do next, not that the input and output vary, since that is true of any LLM step. The outline also needs a hard limit on searches, for when the information doesn't exist.
+- H not yet answered separately: whether the research step needs an agent, the simpler first source, and the conflict with the Lesson 15 contract on Employees.
+
 ## What broke
