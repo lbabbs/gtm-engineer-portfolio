@@ -50,7 +50,7 @@ Changed Dec 16 for the addendum: A (region and size assignment), D (24-hour aler
 | Check | Passed first try? | Help given |
 |---|---|---|
 | Step 1 checkpoint | Yes, Q2 and Q3 with a fix | Q3's answer was partly given away beforehand (Claude explained that limits can be enforced outside the prompt) |
-| Step 2 worked example | In progress | Claude flagged 4 spots in the first draft with questions, not answers |
+| Step 2 worked example | In progress | Claude flagged 4 spots in the first draft with questions. After two hints Lukas asked for the answers, and Claude explained both table labels (Emails sent, Replies first design) |
 | Explain check (T8) | Not run | |
 
 ## Checkpoint answers
