@@ -7,14 +7,14 @@ Worked example behind it: [qualified-worked-example.md](qualified-worked-example
 ## Summary
 | # | Use case | Call (rules, LLM or agent) | The one reason | Human stays in control of |
 |---|---|---|---|---|
-| 1 | (to fill) | | | |
-| 2 | (to fill) | | | |
-| 3 | (to fill) | | | |
+| 1 | Buyer intent from a demo-request message | | | |
+| 2 | Cited account brief before a first call | | | |
+| 3 | Fill in missing industry and employee count | | | |
 
 ## My decision rule
 (to fill: 2-4 sentences. How I choose between rules, a single LLM call and an agent, starting from the simplest option.)
 
-## Use case 1: (name)
+## Use case 1: Buyer intent from a demo-request message
 - **Who has the problem, and what it costs them:**
 - **Trigger and input:**
 - **The decision being made:**
@@ -32,7 +32,7 @@ Worked example behind it: [qualified-worked-example.md](qualified-worked-example
 - **How I'd know it works (one metric):**
 - **What fact would change my call:**
 
-## Use case 2: (name)
+## Use case 2: Cited account brief before a first call
 - **Who has the problem, and what it costs them:**
 - **Trigger and input:**
 - **The decision being made:**
@@ -50,7 +50,7 @@ Worked example behind it: [qualified-worked-example.md](qualified-worked-example
 - **How I'd know it works (one metric):**
 - **What fact would change my call:**
 
-## Use case 3: (name)
+## Use case 3: Fill in missing industry and employee count
 - **Who has the problem, and what it costs them:**
 - **Trigger and input:**
 - **The decision being made:**

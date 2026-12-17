@@ -12,7 +12,7 @@ Evidence required: decision memo with a rules, LLM or agent call for each of 3 u
 | 0. Starter files | Done | Claude |
 | 1. The ladder, explained | Done | 3 of 3. Read Claude Academy "One request, a workflow, or an agent" (replaced Anthropic's 2024 "Building effective agents", now optional), n8n Agents vs chains, n8n Human review for tools |
 | 2. Qualified worked example | Done | Overall call: a workflow with two LLM steps (emails, first-design replies), not an agent. Reply change moved the approval boundary, not the path |
-| 3. Pick 3 use cases | Next | |
+| 3. Pick 3 use cases | Picked, calls pending | B (buyer intent), C (account brief), H (missing industry and employee count) |
 | 4. Write the memo | Not started | |
 | 5. Cold review | Not started | |
 | 6. Explain check and wrap-up | Not started | |
