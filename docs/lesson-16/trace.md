@@ -11,7 +11,7 @@ Evidence required: decision memo with a rules, LLM or agent call for each of 3 u
 |---|---|---|
 | 0. Starter files | Done | Claude |
 | 1. The ladder, explained | Done | 3 of 3. Read Claude Academy "One request, a workflow, or an agent" (replaced Anthropic's 2024 "Building effective agents", now optional), n8n Agents vs chains, n8n Human review for tools |
-| 2. Qualified worked example | Next | |
+| 2. Qualified worked example | Draft 2 reviewed | Sections 1-2, all 6 labels and the junk filter reasoning are solid. Open: why on Emails written, Emails sent and both reply rows; sections 4 (partial), 5 and 6 |
 | 3. Pick 3 use cases | Not started | |
 | 4. Write the memo | Not started | |
 | 5. Cold review | Not started | |
