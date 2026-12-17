@@ -11,7 +11,7 @@ Evidence required: decision memo with a rules, LLM or agent call for each of 3 u
 |---|---|---|
 | 0. Starter files | Done | Claude |
 | 1. The ladder, explained | Done | 3 of 3. Read Claude Academy "One request, a workflow, or an agent" (replaced Anthropic's 2024 "Building effective agents", now optional), n8n Agents vs chains, n8n Human review for tools |
-| 2. Qualified worked example | Draft 3 reviewed | Section 6 solid: LLM step for the junk filter with a test set from rep-marked examples, and SDR approve/edit/deny on AI reply drafts (his own idea). Open: section 5 calls the emails agentic because content varies by prospect, while also saying he set the count and context; replies missing from section 5; last table row needs its Human label back |
+| 2. Qualified worked example | Draft 4, nearly done | Lukas settled both labels himself: emails and first-design replies were LLM steps, because the model decided what to say, not what to do next. At his request Claude applied that to the table, condensed section 5 from his text and fixed typos. Open: why on the last row, his part in section 4, accuracy number and worse error in section 6, his closing line in section 5 |
 | 3. Pick 3 use cases | Not started | |
 | 4. Write the memo | Not started | |
 | 5. Cold review | Not started | |
