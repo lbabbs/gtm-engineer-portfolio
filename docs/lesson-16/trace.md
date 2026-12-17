@@ -12,7 +12,7 @@ Evidence required: decision memo with a rules, LLM or agent call for each of 3 u
 | 0. Starter files | Done | Claude |
 | 1. The ladder, explained | Done | 3 of 3. Read Claude Academy "One request, a workflow, or an agent" (replaced Anthropic's 2024 "Building effective agents", now optional), n8n Agents vs chains, n8n Human review for tools |
 | 2. Qualified worked example | Done | Overall call: a workflow with two LLM steps (emails, first-design replies), not an agent. Reply change moved the approval boundary, not the path |
-| 3. Pick 3 use cases | Picked, calls pending | B (buyer intent), C (account brief), H (missing industry and employee count) |
+| 3. Pick 3 use cases | First calls made, under review | B (buyer intent), C (account brief), H (missing industry and employee count) |
 | 4. Write the memo | Not started | |
 | 5. Cold review | Not started | |
 | 6. Explain check and wrap-up | Not started | |
@@ -66,5 +66,13 @@ Changed Dec 16 for the addendum: A (region and size assignment), D (24-hour aler
 - Was handing every reply to a human right at the time. Mine: yes, an immediate fix that went back to a process that already worked, and it bought time to build the human in the loop version. Pass.
 - Personalized vs agentic. First said the emails were agentic because each one differed; corrected himself: the model decided what to say, not what to do next.
 - Carried into use case B: a separate limit for real buyers marked as support, and where unsure messages go.
+
+**Step 3: first calls, made before any discussion**
+
+| Use case | Call | Who picks the next step (mine) | Confidence |
+|---|---|---|---|
+| B. Buyer intent | Rules + LLM step. Form parsed, LLM reads the message and Salesforce context, decides what the prospect wants, filters junk, passes real requests to the mapped salesperson | Rules. Same steps for every prospect | Medium high |
+| C. Account brief | Rules + LLM step. Meeting event in Salesforce triggers it, LLM reads the meeting notes and researches the company online from its domain, returns a one-page brief, a rule saves it with sources and sends it to the SDR | Rules. Same workflow for every event | High |
+| H. Missing account data | Rules + LLM step. Account created with empty fields triggers it, LLM researches industry and employee count online with sources, disagreements go to human review, otherwise Salesforce is updated | Same steps each time. The only variation is the LLM research | Medium high |
 
 ## What broke
