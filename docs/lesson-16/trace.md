@@ -13,7 +13,7 @@ Evidence required: decision memo with a rules, LLM or agent call for each of 3 u
 | 1. The ladder, explained | Done | 3 of 3. Read Claude Academy "One request, a workflow, or an agent" (replaced Anthropic's 2024 "Building effective agents", now optional), n8n Agents vs chains, n8n Human review for tools |
 | 2. Qualified worked example | Done | Overall call: a workflow with two LLM steps (emails, first-design replies), not an agent. Reply change moved the approval boundary, not the path |
 | 3. Pick 3 use cases | Done | B (buyer intent), C (account brief), H (missing industry and employee count) |
-| 4. Write the memo | Next | Open for H: LLM step or agent for the fallback research, and how to write without fighting the sync |
+| 4. Write the memo | Next | Open for H: choose between Fill if blank and a separate field |
 | 5. Cold review | Not started | |
 | 6. Explain check and wrap-up | Not started | |
 
@@ -80,5 +80,7 @@ Changed Dec 16 for the addendum: A (region and size assignment), D (24-hour aler
 - H, simpler first source. Mine: enrichment services. Pass.
 - H, when that isn't enough. Mine: rules set the source of truth, and AI research is accepted only at a certain confidence level. Pass with a fix: base the rule on evidence (source, date, two sources agreeing), because a model's own confidence score isn't reliable. Didn't say whether the AI part is an LLM step or an agent.
 - H, Lesson 15 contract. Mine: the enrichment tool owns Employees. Pass on ownership. Missed the consequence: Employees is Always, so the next sync can overwrite this workflow's value.
+- H, LLM step or agent. Mine: an agent, because it has to decide while researching how best to find the information. Pass. Keep its limits tighter than C's, since it only needs two fields.
+- H, writing without fighting the sync. Mine: Fill if blank, or a new Salesforce field that this workflow owns. Both reasonable. Fill if blank protects existing values from this workflow, but not this workflow's value from the Lesson 15 sync, which is still Always. The Lesson 15 sync also has no check for a blank source value (read from the workflow export, not tested).
 
 ## What broke
