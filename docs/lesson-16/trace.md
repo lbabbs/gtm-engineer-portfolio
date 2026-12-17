@@ -10,8 +10,8 @@ Evidence required: decision memo with a rules, LLM or agent call for each of 3 u
 | Step | Status | Notes |
 |---|---|---|
 | 0. Starter files | Done | Claude |
-| 1. The ladder, explained | Not started | |
-| 2. Qualified worked example | Not started | |
+| 1. The ladder, explained | Done | 3 of 3. Read Claude Academy "One request, a workflow, or an agent" (replaced Anthropic's 2024 "Building effective agents", now optional), n8n Agents vs chains, n8n Human review for tools |
+| 2. Qualified worked example | Next | |
 | 3. Pick 3 use cases | Not started | |
 | 4. Write the memo | Not started | |
 | 5. Cold review | Not started | |
@@ -47,5 +47,10 @@ Pick 3, or bring one of your own. The calls are left out on purpose.
 
 ## Checkpoint answers
 (your words, then the model answer)
+
+**Step 1**
+- Q1, three Claude calls in a fixed order (classify, draft, check). Mine: workflow, because the steps are fixed and known ahead of time. Pass.
+- Q2, Claude gets a CRM search tool and decides whether and how often to search. Mine: the path is no longer fixed, each step depends on the previous result, so an agent makes the decision at each step; the risk is a wrong decision that compounds. Also asked what it was trying to find. Pass with a fix: say who decides. Control of the next step moved from the workflow to the model. Giving it that control is a design choice, so first ask whether a fixed lookup would do. Limits that contain the risk: a maximum number of steps, read-only tools, a human check before any write.
+- Q3, "never change the account owner" and a message asking to reassign to Dana. Mine: enforce it mainly in the tools, with the prompt as an extra safeguard; deny the request and send it to a review queue. Pass with a fix: name the mechanism. The agent has no tool that can write Owner, and its Salesforce user has no permission to edit it, so the change is impossible even if the model is fooled. The prompt only makes the refusal cleaner. Log every attempt.
 
 ## What broke
