@@ -20,8 +20,8 @@ Lines marked **(mine)** are my reasoning. Context lines were filled in by Claude
 - Then figure out what is the simplest way to achieve your desired end state. How can you achieve it with consistent steps and the lowest possible room for error. Only increase complexity when the simple workflow does not yield the desired result.
 - Single request > Workflow > Agent
 - Use Rules when you can write the whole decision down ahead of time
-- LLM when there needs to be a decision making step in the workflow that requires LLM intelligence
-- Agent when the outcome changes based on the input and multiple decisions compund on each other through the process. The model is the one who picks the next step.
+- LLM when there needs to be a decision making step in the workflow that requires more nuianced judgement like reading free text boxes or varied data.
+- Use an agent when he model is the one who picks the next step in the decision tree.
 
 ## Use case 1: Buyer intent from a demo-request message
 - **Who has the problem:** SDRs. Demo requests arrive with one free-text field, and some are support questions, students or researchers. Reps waste time on junk, and a real buyer misread as junk is a lost meeting.
@@ -38,7 +38,7 @@ Lines marked **(mine)** are my reasoning. Context lines were filled in by Claude
   - Blocked: Cannot write ir change fields. Cannot message prospects. It is enforce by not provideing any access to the tools that let it do those things.
 - **When it stops and hands to a human (mine): Form fill messages that the LLM cannot identify properly. Confusing messages, typos, or blanks(if allowed). A blank message does not need the LLM at all, immediately route to a human. 
 - **Worst likely mistake, and who catches it (mine): Routes a real request to support queue or junk queue. Human review on certain time cadence to double check or even add a second LLM review step to make sure nothing legit went through. A 
-- **How I'd know it works (mine): Depends on how complex the form fills are and what realistic based on what LLM model you are using and what the leadership expects. I would personally like to see 95/100 prospects routed properly. ideally higher if possible but the most important thing is that almost no legit leads would be routed away from the sales teams. So make it so if the LLM is unsure be safe and send to a human. 1/100 reeal buyers being misrouted is acceptable. Enforce strict rules if the LLM is ever unclear to route it to a real human just in case.
+- **How I'd know it works (mine): Depends on how complex the form fills are and what realistic based on what LLM model you are using and what the leadership expects. I would personally like to see 95/100 prospects routed properly. ideally higher if possible but the most important thing is that almost no legit leads would be routed away from the sales teams. So make it so if the LLM is unsure be safe and send to a human. 1/100 reeal buyers being misrouted is acceptable. Enforce strict rules if the LLM is ever unclear to route it to a real human just in case: the LLM can choose an "unclear" label, and a rule sends that label to a person.
 
 ## Use case 2: Cited account brief before a first call
 - **Who has the problem:** SDRs before a first meeting. Researching an account by hand takes time, and unsourced notes can be wrong.
