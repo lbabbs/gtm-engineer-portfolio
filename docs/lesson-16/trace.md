@@ -94,4 +94,9 @@ Changed Dec 16 for the addendum: A (region and size assignment), D (24-hour aler
 - H, LLM step or agent. Mine: an agent, because it has to decide while researching how best to find the information. Pass. Keep its limits tighter than C's, since it only needs two fields.
 - H, writing without fighting the sync. Mine: Fill if blank, or a new Salesforce field that this workflow owns. Both reasonable. Fill if blank protects existing values from this workflow, but not this workflow's value from the Lesson 15 sync, which is still Always. The Lesson 15 sync also has no check for a blank source value (read from the workflow export, not tested).
 
+**Step 6: flip test (T7)**
+- B, the system also has to look up the company, check customer status and pick one of three teams, depending on the message. Mine: no change, rules plus an LLM step; the checks can be identified ahead of time and are Salesforce fields. Pass with a fix: it stays a workflow only if the LLM's label picks the branch and rules run the lookups. If the right checks vary too much to script, the model is choosing its next step and it becomes an agent.
+- C, SDRs only want employee count, industry and latest funding from a paid database. Mine: no LLM or agent at all, just pull the fields. Pass.
+- H, enrichment misses 40% and the queue gets 300 a week. Mine: bring the agent back. Partial: the volume does justify automating the fallback, but the sources are still the fixed two (company site, LinkedIn), so his own reasoning gives an LLM step, not an agent. Retry pending.
+
 ## What broke
