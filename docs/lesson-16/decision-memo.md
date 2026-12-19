@@ -64,13 +64,14 @@ Lines marked **(mine)** are my reasoning. Context lines were filled in by Claude
 - **Call:** workflow. An enrichment service is checked first. If it has no answer, an agent step researches the two fields with tighter limits than the account brief. Conflicting or weak evidence goes to human review. My call after the Step 3 review.
 - **Steps that are still rules:** trigger on blank fields, call the enrichment service, check the agent's evidence against the acceptance rule, write to Salesforce or send to review.
 - **Tools:** read-only web search and page reading. No direct Salesforce write; the workflow writes after the checks.
-- **How it writes to Salesforce (mine):** Fill if blank or a separate field this workflow owns. Pick one and name the tradeoff, including the Lesson 15 sync, which writes Employees as Always.
-- **Why not something simpler (mine):**
-- **Why not something more autonomous (mine):**
+- **How it writes to Salesforce (mine):** When the source has a number of employees, that is always the default and it wins on the sync. When that field is empty, this workflow is called to find the information. So the agent is fill if blank but the source is still the winner in any conflict. We can add a source field and an updated field that we can use to trigger the agent to update the fields once a certain amount of time has passed and the info needs to be updated.
+- **Why not something simpler (mine):** Something simpler is using the source to fill in these fields. We are reverting to this workflow only when that option fails due to these fields not being included in the source. So this is the backup.
+- **Why not something more autonomous (mine):** Similiar to use case 3. The agent can make mistakes and find incorrect information. Anything more autonomous can risk incorrect information being written to the system and then causing salesteams to see and use incorrect information. Also causing them to havef to fix agent mistakes and then lose confidence in their work.
 - **Autonomy limits (mine)**
-  - Does on its own:
+  - Does on its own: Uses web search and page reading. Finds the instructed information and saves it for the workflow. 
   - Needs approval:
-  - Blocked:
-- **When it stops and hands to a human (mine):** include what counts as strong enough evidence (not the model's own confidence).
-- **Worst likely mistake, and who catches it (mine):**
+  - Blocked: Does not write to salesforce or other systems. Workflow does the writing and agent only researches.
+- **When it stops and hands to a human (mine):** Search limits if agent cannot find information. Cites sources. Includes a confidence meter on its research, needs to reach a certain threshold to know it is done researching. Evidence for confidence is cited sources. Matching domain to account website. Any 3rd party sources cite domain or if not it is clear that it is the same company as provided domain. Sources are published within the last 3-6 months.
+
+- **Worst likely mistake, and who catches it (mine):** Cites wrong info. Reseaches incorrect company. 
 - **How I'd know it works:** share of filled values that match a later enrichment result or a human check, and share sent to review.
