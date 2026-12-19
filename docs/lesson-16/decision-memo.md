@@ -9,9 +9,9 @@ Lines marked **(mine)** are my reasoning. Context lines were filled in by Claude
 ## Summary
 | # | Use case | Call | The one reason (mine) | Human stays in control of (mine) |
 |---|---|---|---|---|
-| 1 | Buyer intent from a demo-request message | Workflow with one LLM step | | |
-| 2 | Cited account brief before a first call | Workflow with one agent step (research) | | |
-| 3 | Fill in missing industry and employee count | Workflow: enrichment lookup first, agent step as fallback | | |
+| 1 | Buyer intent from a demo-request message | Workflow with one LLM step | Rule picks the next step. LLM is only labeling | Human stays in control of unclear labels and nothing is written to tools by LLM |
+| 2 | Cited account brief before a first call | Workflow with one agent step (research) | Rules pick the next step. Agent only does research and returns results | Human staying in control of any agent uncertainty during research and imposes accuracy requirements and limits to agent research |
+| 3 | Fill in missing industry and employee count | Workflow: enrichment lookup first, agent step as fallback | Rules picks next step and agent is only called when necessary | Human staying in control of accurary of agent research and any uncertainty is decided by human. Mistake can be reviewed against cited sources |
 
 ## My decision rule (mine)
 (2-4 sentences. How I choose between rules, a single LLM call and an agent, starting from the simplest option.)
@@ -73,5 +73,5 @@ Lines marked **(mine)** are my reasoning. Context lines were filled in by Claude
   - Blocked: Does not write to salesforce or other systems. Workflow does the writing and agent only researches.
 - **When it stops and hands to a human (mine):** Search limits if agent cannot find information. Cites sources. Includes a evidence check on its research, needs to reach a certain threshold to know it is done researching. Evidence for confidence is cited sources. Matching domain to account website. Any 3rd party sources cite domain or if not it is clear that it is the same company as provided domain. Sources are published within the last year. When the check fails the agent can keep researching to resolve any checks. If unable then bring in human to review.
 
-- **Worst likely mistake, and who catches it (mine):** Cites wrong info. Reseaches incorrect company. The agent needs to catch its own mistake with the evidence check. The source field allows humans to review and verify the agents work.
+- **Worst likely mistake, and who catches it (mine):** Cites wrong info. Reseaches incorrect company. A rule in the workflow runs a check after the agent finishes The source field allows humans to review and verify the agents work.
 - **How I'd know it works:** share of filled values that match a later enrichment result or a human check, and share sent to review.
