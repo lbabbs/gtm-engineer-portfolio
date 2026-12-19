@@ -11,17 +11,16 @@ Lines marked **(mine)** are my reasoning. Context lines were filled in by Claude
 |---|---|---|---|---|
 | 1 | Buyer intent from a demo-request message | Workflow with one LLM step | Rule picks the next step. LLM is only labeling | Unclear and blank messages |
 | 2 | Cited account brief before a first call | Workflow with one agent step (research) | Rules pick the next step before and after agent workflow. Agent makes decisions to research and returns results | Accounts the agent can't confidently identify |
-| 3 | Fill in missing industry and employee count | Workflow: enrichment lookup first, agent step as fallback | Rules pick the next step before and after agent. Agent makes decisions to research but agent is only called when necessary | Conflicting or weak evidence |
+| 3 | Fill in missing industry and employee count | Rules only: enrichment lookup, then a review queue | The sources are fixed, so nothing needs a model's judgment. If enrichment can't find it, it likely isn't reliably online | Accounts enrichment can't fill |
 
 ## My decision rule (mine)
-(2-4 sentences. How I choose between rules, a single LLM call and an agent, starting from the simplest option.)
-
 - Start with what you want the end product of whatever you are trying to build or solve to look like. What does it do? What decisions are made along the way? What information does it need to get there?
 - Then figure out what is the simplest way to achieve your desired end state. How can you achieve it with consistent steps and the lowest possible room for error. Only increase complexity when the simple workflow does not yield the desired result.
 - Single request > Workflow > Agent
 - Use rules when you can write the whole decision down ahead of time
 - LLM when there needs to be a decision making step in the workflow that requires more nuanced judgement like reading free text boxes or varied data.
 - Use an agent when the model is the one who picks the next step in the decision tree.
+- Separately from choosing rules, an LLM step or an agent, decide what it may do without a person, based on what a mistake would cost. Anything that can't be undone, reaches a customer, or changes records others rely on needs approval or is blocked.
 
 ## Use case 1: Buyer intent from a demo-request message
 - **Who has the problem:** SDRs. Demo requests arrive with one free-text field, and some are support questions, students or researchers. Reps waste time on junk, and a real buyer misread as junk is a lost meeting.
@@ -60,17 +59,17 @@ Lines marked **(mine)** are my reasoning. Context lines were filled in by Claude
 ## Use case 3: Fill in missing industry and employee count
 - **Who has the problem:** RevOps and SDRs. Accounts with no industry or employee count can't be scored, routed or given a Size Band.
 - **Trigger and input:** an account in Salesforce with Industry or Employees blank. Input: account name and domain.
-- **The decision:** the value for each field, from which source, and whether the evidence is strong enough to write it.
-- **Call:** workflow. An enrichment service is checked first. If it has no answer, an agent step researches the two fields with tighter limits than the account brief. Conflicting or weak evidence goes to human review. My call after the Step 3 review.
-- **Steps that are still rules:** trigger on blank fields, call the enrichment service, check the agent's evidence against the acceptance rule, write to Salesforce or send to review.
-- **Tools:** read-only web search and page reading. No direct Salesforce write; the workflow writes after the checks.
-- **How it writes to Salesforce (mine):** When the source has a number of employees, that is always the default and it wins on the sync. When that field is empty, this workflow is called to find the information. So the agent is fill if blank but the source is still the winner in any conflict. We can add a source field and an updated field that we can use to trigger the agent to update the fields once a certain amount of time has passed and the info needs to be updated. The source sync needs to skip updating when its industry and employee fields are blank.
-- **Why not something simpler (mine):** Something simpler is using the source to fill in these fields. We are reverting to this workflow only when that option fails due to these fields not being included in the source. So this is the backup.
-- **Why not something more autonomous (mine):** Similar to use case 2. The agent can make mistakes and find incorrect information. Anything more autonomous can risk incorrect information being written to the system and then causing sales teams to see and use incorrect information. Also causing them to have to fix agent mistakes and then lose confidence in their work.
+- **The decision:** fill the fields from enrichment, or send the account to a person.
+- **Call:** rules only, no AI. An enrichment service is checked first. If it has no answer, the account goes to a review queue. Changed from an agent fallback after the cold review (finding 3).
+- **Steps that are still rules:** all of them. Trigger on blank fields, call the enrichment service, write the values or send the account to the review queue.
+- **Tools:** none. No model is involved.
+- **How it writes to Salesforce (mine):** The enrichment source is the default and wins in any conflict. This workflow only fills blanks (Fill if blank). The source sync needs to skip updating when its industry and employee fields are blank, so a blank never overwrites a value. A source field and an updated date show where each value came from and when.
+- **Why not something simpler (mine):** This is the simplest option. Enrichment covers most accounts, and the rest go to a person.
+- **Why not something more autonomous (mine):** If enrichment can't find a company's industry or employee count, it probably isn't reliably online. The only other realistic sources are the company website and LinkedIn, which are fixed, so there is no next step for a model to pick and an agent adds nothing. An LLM step to read those two pages would only be worth adding if the review queue grew too large for a person to handle.
 - **Autonomy limits (mine)**
-  - Does on its own: Uses web search and page reading. Finds the instructed information and saves it for the workflow.
-  - Needs approval: Conflicting sources or the agent being unsure on end result goes to human review for approval.
-  - Blocked: Does not write to salesforce or other systems. Workflow does the writing and agent only researches.
-- **When it stops and hands to a human (mine):** Search limits if agent cannot find information. Cites sources. Includes an evidence check on its research, needs to reach a certain threshold to know it is done researching. Evidence for confidence is cited sources. Matching domain to account website. Any 3rd party sources cite domain or if not it is clear that it is the same company as provided domain. Sources are published within the last year. When the check fails the agent can keep researching to resolve any checks. If unable then bring in human to review.
-- **Worst likely mistake, and who catches it (mine):** Cites wrong info. Researches incorrect company. A rule in the workflow runs a check after the agent finishes. The source field allows humans to review and verify the agent's work.
-- **How I'd know it works:** share of filled values that match a later enrichment result or a human check, and share sent to review.
+  - Does on its own: Looks up enrichment and fills blank fields.
+  - Needs approval: Nothing. It only writes values from the approved enrichment source into blank fields.
+  - Blocked: Overwriting a value already in Salesforce, and writing anything from outside the enrichment source.
+- **When it stops and hands to a human (mine):** Enrichment has no value, or returns conflicting values. The account goes to the review queue.
+- **Worst likely mistake, and who catches it (mine):** Enrichment returns a wrong value. The source field shows where it came from, so reps and scheduled spot checks can find and fix it.
+- **How I'd know it works:** share of blank accounts filled by enrichment, and the size of the review queue over time.
