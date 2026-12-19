@@ -14,7 +14,7 @@ Evidence required: decision memo with a rules, LLM or agent call for each of 3 u
 | 2. Qualified worked example | Done | Overall call: a workflow with two LLM steps (emails, first-design replies), not an agent. Reply change moved the approval boundary, not the path |
 | 3. Pick 3 use cases | Done | B (buyer intent), C (account brief), H (missing industry and employee count) |
 | 4. Write the memo | Done | Claude filled context lines at his request; all reasoning lines his, each reviewed once or twice. Final typo pass by Claude |
-| 5. Cold review | Next | |
+| 5. Cold review | Findings in, decisions pending | Fresh general-purpose agent with no context, run by Claude at Lukas's request. 10 findings |
 | 6. Explain check and wrap-up | Not started | |
 
 ## Use case menu (Step 3)
@@ -33,6 +33,16 @@ Changed Dec 16 for the addendum: A (region and size assignment), D (24-hour aler
 ## Cold review findings (Step 5)
 | # | Finding | Accept or reject | What changed, or why not |
 |---|---|---|---|
+| 1 | H: depends on the sync skipping blanks, but that change has no owner, no test and no fallback if it never ships | | |
+| 2 | H: the refresh (source field plus date) contradicts "trigger on blank" and "source wins"; unclear whether a refresh touches source-owned values | | |
+| 3 | H: two fields with a known lookup path could be a fixed workflow with one LLM extraction step, not an agent; open-ended cost | | |
+| 4 | C: no fabrication, citations and domain checks are prompt instructions; the only rule after is a format check, not a check that sources support claims | | |
+| 5 | C: "needs approval if unsure of company" has no mechanism; workflow goes straight to the SDR, no deadline before the meeting | | |
+| 6 | B: 95/100 and 1/100 need labeled ground truth; junk and support queues aren't sampled on a defined schedule | | |
+| 7 | B: no handoff for a new person with no owner, a failed Salesforce lookup, or an LLM label outside the allowed set | | |
+| 8 | H: industry is a picklist and employees a number, but sources give free text and ranges; most company pages have no date; review has no owner or deadline | | |
+| 9 | Summary promises human control the details don't deliver (C row, H row); reason column lists mechanisms, not reasons | | |
+| 10 | Decision rule ignores write access, reversibility and cost; restates the agent definition instead of a test; H metric only samples accounts enrichment later covers | | |
 
 ## Acceptance tests
 | # | Test | Pass condition | Result |
