@@ -13,8 +13,8 @@ Evidence required: decision memo with a rules, LLM or agent call for each of 3 u
 | 1. The ladder, explained | Done | 3 of 3. Read Claude Academy "One request, a workflow, or an agent" (replaced Anthropic's 2024 "Building effective agents", now optional), n8n Agents vs chains, n8n Human review for tools |
 | 2. Qualified worked example | Done | Overall call: a workflow with two LLM steps (emails, first-design replies), not an agent. Reply change moved the approval boundary, not the path |
 | 3. Pick 3 use cases | Done | B (buyer intent), C (account brief), H (missing industry and employee count) |
-| 4. Write the memo | In progress | At Lukas's request Claude filled the context lines (problem, trigger, decision, call from his Step 3 answers, rule steps, tools, metrics for C and H). Left for Lukas: decision rule, summary reasons and human control, why not simpler, why not more autonomous, autonomy limits, handoff, worst mistake, B's metric, H's write choice. Removed "what fact would change my call": the Step 6 flip test covers it |
-| 5. Cold review | Not started | |
+| 4. Write the memo | Done | Claude filled context lines at his request; all reasoning lines his, each reviewed once or twice. Final typo pass by Claude |
+| 5. Cold review | Next | |
 | 6. Explain check and wrap-up | Not started | |
 
 ## Use case menu (Step 3)
@@ -38,10 +38,10 @@ Changed Dec 16 for the addendum: A (region and size assignment), D (24-hour aler
 | # | Test | Pass condition | Result |
 |---|---|---|---|
 | T1 | Worked example | Trigger, what it could do and human control points filled. All 6 steps labeled. Nothing claimed that Lesson 9 says others owned. | Pass: labels settled on draft 4, marketing ops credited for routing and QA |
-| T2 | Three calls | Buyer intent plus two use cases whose answer isn't obvious. One clear call each, made by Lukas before any discussion. | |
-| T3 | Simplest option considered | Each call says why not something simpler and why not something more autonomous. | |
-| T4 | Not all the same | The 3 use cases cover at least 2 different calls. | |
-| T5 | Autonomy limits | Each use case lists what runs on its own, what needs approval and what is blocked. No external send or owner change without approval. | |
+| T2 | Three calls | Buyer intent plus two use cases whose answer isn't obvious. One clear call each, made by Lukas before any discussion. | Pass: first calls logged before discussion; C and H changed to agent steps after review |
+| T3 | Simplest option considered | Each call says why not something simpler and why not something more autonomous. | Pass |
+| T4 | Not all the same | The 3 use cases cover at least 2 different calls. | Pass: B is an LLM step, C and H have agent steps |
+| T5 | Autonomy limits | Each use case lists what runs on its own, what needs approval and what is blocked. No external send or owner change without approval. | Pass: no use case can send or write on its own; writes only by the workflow after checks |
 | T6 | Cold review | A fresh Claude session attacked the memo. Every finding accepted or rejected with a reason. | |
 | T7 | Flip test | Given one changed fact per use case, you keep or change the call and say why. | |
 | T8 | Explain from memory | Workflow vs agent, tools, autonomy limits, and "was it deterministic, or did AI make decisions?" for Qualified. | |
