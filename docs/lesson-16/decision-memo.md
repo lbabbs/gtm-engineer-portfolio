@@ -9,9 +9,9 @@ Lines marked **(mine)** are my reasoning. Context lines were filled in by Claude
 ## Summary
 | # | Use case | Call | The one reason (mine) | Human stays in control of (mine) |
 |---|---|---|---|---|
-| 1 | Buyer intent from a demo-request message | Workflow with one LLM step | Rule picks the next step. LLM is only labeling | Human stays in control of unclear labels and nothing is written to tools by LLM |
-| 2 | Cited account brief before a first call | Workflow with one agent step (research) | Rules pick the next step before and after agent workflow. Agent makes decisions to research and returns results | Human staying in control of any agent uncertainty during research and imposes accuracy requirements and limits to agent research |
-| 3 | Fill in missing industry and employee count | Workflow: enrichment lookup first, agent step as fallback | Rules pick the next step before and after agent. Agent makes decisions to research but agent is only called when necessary | Human staying in control of accuracy of agent research and any uncertainty is decided by human. Mistake can be reviewed against cited sources |
+| 1 | Buyer intent from a demo-request message | Workflow with one LLM step | Rule picks the next step. LLM is only labeling | Unclear and blank messages |
+| 2 | Cited account brief before a first call | Workflow with one agent step (research) | Rules pick the next step before and after agent workflow. Agent makes decisions to research and returns results | Accounts the agent can't confidently identify |
+| 3 | Fill in missing industry and employee count | Workflow: enrichment lookup first, agent step as fallback | Rules pick the next step before and after agent. Agent makes decisions to research but agent is only called when necessary | Conflicting or weak evidence |
 
 ## My decision rule (mine)
 (2-4 sentences. How I choose between rules, a single LLM call and an agent, starting from the simplest option.)

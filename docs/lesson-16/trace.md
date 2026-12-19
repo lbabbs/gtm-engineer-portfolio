@@ -33,16 +33,16 @@ Changed Dec 16 for the addendum: A (region and size assignment), D (24-hour aler
 ## Cold review findings (Step 5)
 | # | Finding | Accept or reject | What changed, or why not |
 |---|---|---|---|
-| 1 | H: depends on the sync skipping blanks, but that change has no owner, no test and no fallback if it never ships | | |
-| 2 | H: the refresh (source field plus date) contradicts "trigger on blank" and "source wins"; unclear whether a refresh touches source-owned values | | |
-| 3 | H: two fields with a known lookup path could be a fixed workflow with one LLM extraction step, not an agent; open-ended cost | | |
-| 4 | C: no fabrication, citations and domain checks are prompt instructions; the only rule after is a format check, not a check that sources support claims | | |
-| 5 | C: "needs approval if unsure of company" has no mechanism; workflow goes straight to the SDR, no deadline before the meeting | | |
-| 6 | B: 95/100 and 1/100 need labeled ground truth; junk and support queues aren't sampled on a defined schedule | | |
-| 7 | B: no handoff for a new person with no owner, a failed Salesforce lookup, or an LLM label outside the allowed set | | |
-| 8 | H: industry is a picklist and employees a number, but sources give free text and ranges; most company pages have no date; review has no owner or deadline | | |
-| 9 | Summary promises human control the details don't deliver (C row, H row); reason column lists mechanisms, not reasons | | |
-| 10 | Decision rule ignores write access, reversibility and cost; restates the agent definition instead of a test; H metric only samples accounts enrichment later covers | | |
+| 1 | H: depends on the sync skipping blanks, but that change has no owner, no test and no fallback if it never ships | Reject | Out of scope: build detail for the spec and build lessons (17-20), not a call-level memo |
+| 2 | H: the refresh (source field plus date) contradicts "trigger on blank" and "source wins"; unclear whether a refresh touches source-owned values | Reject | Out of scope: build detail for the spec and build lessons (17-20), not a call-level memo |
+| 3 | H: two fields with a known lookup path could be a fixed workflow with one LLM extraction step, not an agent; open-ended cost | Accept | H drops the agent: enrichment covers most accounts and the fallback sources (company site, LinkedIn) are fixed, so the model has no next step to pick |
+| 4 | C: no fabrication, citations and domain checks are prompt instructions; the only rule after is a format check, not a check that sources support claims | Reject | Out of scope: build detail for the spec and build lessons (17-20), not a call-level memo |
+| 5 | C: "needs approval if unsure of company" has no mechanism; workflow goes straight to the SDR, no deadline before the meeting | Reject | Out of scope: build detail for the spec and build lessons (17-20), not a call-level memo |
+| 6 | B: 95/100 and 1/100 need labeled ground truth; junk and support queues aren't sampled on a defined schedule | Reject | Out of scope: build detail for the spec and build lessons (17-20), not a call-level memo |
+| 7 | B: no handoff for a new person with no owner, a failed Salesforce lookup, or an LLM label outside the allowed set | Reject | Out of scope: build detail for the spec and build lessons (17-20), not a call-level memo |
+| 8 | H: industry is a picklist and employees a number, but sources give free text and ranges; most company pages have no date; review has no owner or deadline | Reject | Out of scope: build detail for the spec and build lessons (17-20), not a call-level memo |
+| 9 | Summary promises human control the details don't deliver (C row, H row); reason column lists mechanisms, not reasons | Accept | Summary human-control column trimmed to match the details (Claude, at his OK) |
+| 10 | Decision rule ignores write access, reversibility and cost; restates the agent definition instead of a test; H metric only samples accounts enrichment later covers | Accept | Decision rule gets a permissions sentence, set separately from rules / LLM / agent |
 
 ## Acceptance tests
 | # | Test | Pass condition | Result |
