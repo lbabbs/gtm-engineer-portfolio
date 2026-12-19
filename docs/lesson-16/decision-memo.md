@@ -30,15 +30,15 @@ Lines marked **(mine)** are my reasoning. Context lines were filled in by Claude
 - **Call:** workflow with one LLM step. The LLM reads the message with the Salesforce context it is given and labels the intent. My first call, Step 3.
 - **Steps that are still rules:** parse the form, dedupe on event ID, look up the contact, account and owner in Salesforce, pass that context to the LLM, route by the label to the mapped salesperson.
 - **Tools:** none. The workflow gives the LLM the message and Salesforce context; it does not look anything up itself.
-- **Why not something simpler (mine): The way to make this simpler would be to remove the LLM step. That would increase inaccuracy in assessing the demo request context leading to misouted prospects or even legitamate prospects not getting the attention they need. Losing the business valuable opportunities and frustrating sales teams. Tried this in Okta Qualified build and the inaccuracy made it unsuable and misrouted real buyers.
-- **Why not something more autonomous (mine): More autonomous does not add any additional value here and increase room for error. All decisions outside of single LLM step are consistent and known according to salesforce data. An agent is necessary when it needs to make decisions within the workflow. THat is not the case here.
+- **Why not something simpler (mine):** The way to make this simpler would be to remove the LLM step. That would increase inaccuracy in assessing the demo request context leading to misouted prospects or even legitamate prospects not getting the attention they need. Losing the business valuable opportunities and frustrating sales teams. Tried this in Okta Qualified build and the inaccuracy made it unsuable and misrouted real buyers.
+- **Why not something more autonomous (mine):** More autonomous does not add any additional value here and increase room for error. All decisions outside of single LLM step are consistent and known according to salesforce data. An agent is necessary when it needs to make decisions within the workflow. THat is not the case here.
 - **Autonomy limits (mine)**
   - Does on its own: The LLM only labels the messages. The rule does all of the routing once the message is labeled.
   - Needs approval: It does not require any approval because it only label. No actions are being taken that need to be approved.
   - Blocked: Cannot write ir change fields. Cannot message prospects. It is enforce by not provideing any access to the tools that let it do those things.
-- **When it stops and hands to a human (mine): Form fill messages that the LLM cannot identify properly. Confusing messages, typos, or blanks(if allowed). A blank message does not need the LLM at all, immediately route to a human. 
-- **Worst likely mistake, and who catches it (mine): Routes a real request to support queue or junk queue. Human review on certain time cadence to double check or even add a second LLM review step to make sure nothing legit went through. A 
-- **How I'd know it works (mine): Depends on how complex the form fills are and what realistic based on what LLM model you are using and what the leadership expects. I would personally like to see 95/100 prospects routed properly. ideally higher if possible but the most important thing is that almost no legit leads would be routed away from the sales teams. So make it so if the LLM is unsure be safe and send to a human. 1/100 reeal buyers being misrouted is acceptable. Enforce strict rules if the LLM is ever unclear to route it to a real human just in case: the LLM can choose an "unclear" label, and a rule sends that label to a person.
+- **When it stops and hands to a human (mine):** Form fill messages that the LLM cannot identify properly. Confusing messages, typos, or blanks(if allowed). A blank message does not need the LLM at all, immediately route to a human. 
+- **Worst likely mistake, and who catches it (mine):** Routes a real request to support queue or junk queue. Human review on certain time cadence to double check or even add a second LLM review step to make sure nothing legit went through. A 
+- **How I'd know it works (mine):** Depends on how complex the form fills are and what realistic based on what LLM model you are using and what the leadership expects. I would personally like to see 95/100 prospects routed properly. ideally higher if possible but the most important thing is that almost no legit leads would be routed away from the sales teams. So make it so if the LLM is unsure be safe and send to a human. 1/100 reeal buyers being misrouted is acceptable. Enforce strict rules if the LLM is ever unclear to route it to a real human just in case: the LLM can choose an "unclear" label, and a rule sends that label to a person.
 
 ## Use case 2: Cited account brief before a first call
 - **Who has the problem:** SDRs before a first meeting. Researching an account by hand takes time, and unsourced notes can be wrong.
@@ -47,15 +47,15 @@ Lines marked **(mine)** are my reasoning. Context lines were filled in by Claude
 - **Call:** workflow with one agent step for research. The agent decides what to search next, when to dig further, and when to report that it can't find enough. My call after the Step 3 review.
 - **Steps that are still rules:** trigger on the meeting, pull account and meeting notes from Salesforce, check the brief against a fixed outline, save it with sources, send it to the SDR.
 - **Tools:** read-only web search and page reading. A read-only lookup of the account in Salesforce. No write tools.
-- **Why not something simpler (mine):**
-- **Why not something more autonomous (mine):**
+- **Why not something simpler (mine): Something simpler does not have the decision making capabilites to properly research on the internet to find the correct information from the right sources. It needs to be able to assess credibility and know when to dig further
+- **Why not something more autonomous (mine): The research step is already autonomous. 
 - **Autonomy limits (mine)**
-  - Does on its own:
-  - Needs approval:
-  - Blocked:
-- **When it stops and hands to a human (mine):** include the search limit and what happens when the company can't be identified.
-- **Worst likely mistake, and who catches it (mine):**
-- **How I'd know it works:** share of claims with a working source that supports them, checked on a sample of briefs, plus SDR time saved per brief.
+  - Does on its own: Research account information and buying intent through online web research and through the approved provided tools. Read only
+  - Needs approval: Research for its goal is approved and does not require oversight due to read only access and limited scope of available tools. If agent is unclear on company identification and needs human approval on researching account it is not completely confident is the correct match 
+  - Blocked: No write access provided for online research and access internal tools such as salesforce.
+- **When it stops and hands to a human (mine):** The agent is provided a sample outline of what a good one pager looks like along with the questions and information it is supposed to find. It is instructed to complete all sections and find all instructed information. It stops once it achieves that goal. If it cannot find certain information it leaves those sections blanks and says 'info not found'. It can never make up information and all sources must be cited. IOf company cannot be identified then bring in human to find or leav one page blank.
+- **Worst likely mistake, and who catches it (mine):** Provides incorrect information. Researchs incorrect company. Human catches it once agent presents the results.
+- **How I'd know it works:** Agent matches desired one page format and compeletes most sections. Provides verifiable sources and accurate information. Logs research time so we can quantify saved SDR research hours. 
 
 ## Use case 3: Fill in missing industry and employee count
 - **Who has the problem:** RevOps and SDRs. Accounts with no industry or employee count can't be scored, routed or given a Size Band.
