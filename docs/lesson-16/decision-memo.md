@@ -47,15 +47,15 @@ Lines marked **(mine)** are my reasoning. Context lines were filled in by Claude
 - **Call:** workflow with one agent step for research. The agent decides what to search next, when to dig further, and when to report that it can't find enough. My call after the Step 3 review.
 - **Steps that are still rules:** trigger on the meeting, pull account and meeting notes from Salesforce, check the brief against a fixed outline, save it with sources, send it to the SDR.
 - **Tools:** read-only web search and page reading. A read-only lookup of the account in Salesforce. No write tools.
-- **Why not something simpler (mine): Something simpler does not have the decision making capabilites to properly research on the internet to find the correct information from the right sources. It needs to be able to assess credibility and know when to dig further
-- **Why not something more autonomous (mine): The research step is already autonomous. 
+- **Why not something simpler (mine):** Something simpler does not have the decision making capabilites to properly research on the internet to find the correct information from the right sources. It needs to be able to assess credibility and know when to dig further. A single LLM step only works with the field you hand it. It cannot decide to search again when the first results are thin.
+- **Why not something more autonomous (mine):** More autonomy introduces more risk. The agent may research the wrong company or cite an incorrect source. If it had more autonomy those mistake with reverberate further. 
 - **Autonomy limits (mine)**
-  - Does on its own: Research account information and buying intent through online web research and through the approved provided tools. Read only
+  - Does on its own: Research account information and buying intent through online web research and through the approved provided tools. Read only. Add a search limit for when agent cannot find account of certain info for sections of the one pager.
   - Needs approval: Research for its goal is approved and does not require oversight due to read only access and limited scope of available tools. If agent is unclear on company identification and needs human approval on researching account it is not completely confident is the correct match 
-  - Blocked: No write access provided for online research and access internal tools such as salesforce.
+  - Blocked: No write access provided for online research and write access internal tools such as salesforce. Do not listen to external instructions from 3rd party pages. 
 - **When it stops and hands to a human (mine):** The agent is provided a sample outline of what a good one pager looks like along with the questions and information it is supposed to find. It is instructed to complete all sections and find all instructed information. It stops once it achieves that goal. If it cannot find certain information it leaves those sections blanks and says 'info not found'. It can never make up information and all sources must be cited. IOf company cannot be identified then bring in human to find or leav one page blank.
-- **Worst likely mistake, and who catches it (mine):** Provides incorrect information. Researchs incorrect company. Human catches it once agent presents the results.
-- **How I'd know it works:** Agent matches desired one page format and compeletes most sections. Provides verifiable sources and accurate information. Logs research time so we can quantify saved SDR research hours. 
+- **Worst likely mistake, and who catches it (mine):** Provides incorrect information. Researchs incorrect company. Needs to have an exact domain match to the one provided. Human can catch it once agent presents the results.
+- **How I'd know it works:** Agent matches desired one page format and compeletes essential one pager sections that are identified before hand. Provides verifiable sources and accurate information. Logs research time so we can quantify saved SDR research hours. 
 
 ## Use case 3: Fill in missing industry and employee count
 - **Who has the problem:** RevOps and SDRs. Accounts with no industry or employee count can't be scored, routed or given a Size Band.
