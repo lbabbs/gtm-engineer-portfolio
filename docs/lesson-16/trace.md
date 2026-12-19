@@ -51,6 +51,7 @@ Changed Dec 16 for the addendum: A (region and size assignment), D (24-hour aler
 |---|---|---|
 | Step 1 checkpoint | Yes, Q2 and Q3 with a fix | Q3's answer was partly given away beforehand (Claude explained that limits can be enforced outside the prompt) |
 | Step 2 worked example | No, 5 drafts | Hints on 4 labels, then both table labels explained on request. He settled emails and replies as LLM steps himself after the path vs output contrast. Claude condensed section 5 and fixed wording at his request |
+| Step 4 memo | B and C revised once each after review | Claude flagged gaps with questions. At his request Claude applied three suggested edits to C (tools as the real block on page instructions, confirm company from its own site, concrete example of more autonomy) and the "unclear" label to B |
 | Explain check (T8) | Not run | |
 
 ## Checkpoint answers
