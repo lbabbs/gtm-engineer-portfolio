@@ -15,7 +15,7 @@ Evidence required: decision memo with a rules, LLM or agent call for each of 3 u
 | 3. Pick 3 use cases | Done | B (buyer intent), C (account brief), H (missing industry and employee count) |
 | 4. Write the memo | Done | Claude filled context lines at his request; all reasoning lines his, each reviewed once or twice. Final typo pass by Claude |
 | 5. Cold review | Done | 10 findings: #3, #9, #10 accepted, 7 rejected as out of scope. H changed to rules only; Claude rewrote H to match at his OK, keeping his write-rule reasoning. Decision rule permissions sentence written by Claude, accepted by Lukas |
-| 6. Explain check and wrap-up | Next | |
+| 6. Explain check and wrap-up | Done | |
 
 ## Use case menu (Step 3)
 B is required. Pick two more, or bring your own if the answer isn't obvious. Make your call on each before discussing it.
@@ -53,8 +53,8 @@ Changed Dec 16 for the addendum: A (region and size assignment), D (24-hour aler
 | T4 | Not all the same | The 3 use cases cover at least 2 different calls. | Pass: B LLM step, C agent step, H rules only |
 | T5 | Autonomy limits | Each use case lists what runs on its own, what needs approval and what is blocked. No external send or owner change without approval. | Pass: no use case can send or write on its own; writes only by the workflow after checks |
 | T6 | Cold review | A fresh Claude session attacked the memo. Every finding accepted or rejected with a reason. | Pass |
-| T7 | Flip test | Given one changed fact per use case, you keep or change the call and say why. | |
-| T8 | Explain from memory | Workflow vs agent, tools, autonomy limits, and "was it deterministic, or did AI make decisions?" for Qualified. | |
+| T7 | Flip test | Given one changed fact per use case, you keep or change the call and say why. | Pass: B and C pass (B with a better follow-up than the fix); H partial, explained |
+| T8 | Explain from memory | Workflow vs agent, tools, autonomy limits, and "was it deterministic, or did AI make decisions?" for Qualified. | Pass: Q1 and Q2 pass, Q3 and Q4 pass with fixes |
 
 ## Help and first-try record
 | Check | Passed first try? | Help given |
@@ -62,7 +62,7 @@ Changed Dec 16 for the addendum: A (region and size assignment), D (24-hour aler
 | Step 1 checkpoint | Yes, Q2 and Q3 with a fix | Q3's answer was partly given away beforehand (Claude explained that limits can be enforced outside the prompt) |
 | Step 2 worked example | No, 5 drafts | Hints on 4 labels, then both table labels explained on request. He settled emails and replies as LLM steps himself after the path vs output contrast. Claude condensed section 5 and fixed wording at his request |
 | Step 4 memo | B and C revised once each after review | Claude flagged gaps with questions. At his request Claude applied three suggested edits to C (tools as the real block on page instructions, confirm company from its own site, concrete example of more autonomy) and the "unclear" label to B |
-| Explain check (T8) | Not run | |
+| Explain check (T8) | Q1, Q2 yes; Q3, Q4 with fixes | None during the check |
 
 ## Checkpoint answers
 (your words, then the model answer)
@@ -98,5 +98,11 @@ Changed Dec 16 for the addendum: A (region and size assignment), D (24-hour aler
 - B, the system also has to look up the company, check customer status and pick one of three teams, depending on the message. Mine: no change, rules plus an LLM step; the checks can be identified ahead of time and are Salesforce fields. Pass with a fix: it stays a workflow only if the LLM's label picks the branch and rules run the lookups. If the right checks vary too much to script, the model is choosing its next step and it becomes an agent. Follow-up, his: customer status is a Salesforce field kept current by a Flow on opportunity create and close, so a rule reads it after the LLM labels intent and routes to the right team. Pass, stronger than the fix: the lookups don't depend on the label at all.
 - C, SDRs only want employee count, industry and latest funding from a paid database. Mine: no LLM or agent at all, just pull the fields. Pass.
 - H, enrichment misses 40% and the queue gets 300 a week. Mine: bring the agent back. Partial: the volume does justify automating the fallback, but the sources are still the fixed two (company site, LinkedIn), so his own reasoning gives an LLM step, not an agent. After a hint he didn't follow ("what"), Claude explained it: volume changes whether to automate, not how; the sources are the same two, so it's an LLM step.
+
+**Step 6: explain check (T8), from memory**
+- Q1 workflow with an LLM step vs agent. Mine: the workflow's path is set except one step where an LLM makes a judgment, then the path continues; in an agent the model picks the next step and makes several decisions that vary by case. Pass. Fix: the examples were asked for (B buyer intent, C research step).
+- Q2 what stops C from emailing a prospect when a page tells it to. Mine: it has no tools that send email, so even if it tries it can't. Pass. Add the why: a prompt instruction can be overridden by text on the page; a missing tool can't.
+- Q3 Qualified, deterministic or AI decisions. Mine: deterministic, a workflow with an LLM step, not an agent; it followed the workflow until the LLM read Salesforce and wrote emails from the prompt and campaign context. Pass with a fix: "deterministic" is wrong for the whole system. The path was fixed, but the LLM wrote the content, so the emails weren't deterministic. Lead with the reply change: the LLM first answered replies unchecked, and he moved every reply to a human.
+- Q4 new case, AI merging duplicate accounts. Mine: a rules workflow; which record survives (created first, most recent activity) should be criteria the organization sets, not AI judgment, since humans would review AI decisions anyway. Pass with a fix: right on survivor rules. Two parts were missing: finding the duplicates (exact domain match is a rule; "Acme Inc" vs "ACME Corporation" may need an LLM step to propose matches), and the permission: a merge can't be undone, so it needs human approval whatever finds the match.
 
 ## What broke
